@@ -65,7 +65,7 @@
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 28px;
+  gap: 18px;
   min-height: 76px;
 }
 
@@ -76,7 +76,7 @@
 }
 
 .masthead-brand__logo {
-  height: 44px;
+  height: 42px;
   width: auto;
   object-fit: contain;
 }
@@ -98,7 +98,7 @@
 .masthead-nav__list {
   display: flex;
   align-items: center;
-  gap: 4px;
+  gap: 2px;
   list-style: none;
   margin: 0;
   padding: 0;
@@ -117,10 +117,10 @@
   display: inline-flex;
   align-items: center;
   gap: 5px;
-  padding: 10px 13px;
+  padding: 10px 11px;
   min-height: 42px;
-  font-size: 0.9375rem;
-  font-weight: 500;
+  font-size: 0.875rem;
+  font-weight: 600;
   color: var(--heading);
   background: transparent;
   border: 0;
@@ -276,6 +276,43 @@
   line-height: 1.45;
 }
 
+/* Nested Sub-Items inside Mega Menu (e.g. Placements -> Courses) */
+.mega-sublist {
+  list-style: none;
+  margin: 4px 0 4px 14px;
+  padding: 4px 0 4px 12px;
+  border-left: 2px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.mega-sublink {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  padding: 7px 10px;
+  border-radius: 4px;
+  transition: background-color var(--transition);
+}
+
+.mega-sublink:hover,
+.mega-sublink.is-active {
+  background-color: var(--primary-light);
+}
+
+.mega-sublink__title {
+  font-size: 0.8125rem;
+  font-weight: 600;
+  color: var(--primary);
+}
+
+.mega-sublink__desc {
+  font-size: 0.75rem;
+  color: var(--muted);
+  line-height: 1.4;
+}
+
 .mega-featured {
   background-color: var(--surface);
   border: 1px solid var(--border);
@@ -319,6 +356,18 @@
 
 .masthead__cta {
   flex-shrink: 0;
+}
+
+.is-hidden {
+  display: none !important;
+}
+
+.is-visible {
+  display: inline !important;
+}
+
+body.is-locked {
+  overflow: hidden;
 }
 
 /* Mobile Toggle & Drawer */
@@ -431,9 +480,15 @@
 
 .mobile-nav__link:hover,
 .mobile-nav__trigger:hover,
-.mobile-nav__link.is-active {
+.mobile-nav__link.is-active,
+.mobile-nav__trigger.is-active {
   background-color: var(--primary-light);
   color: var(--primary);
+}
+
+.mobile-nav__item.is-open > .mobile-nav__trigger .masthead-nav__chevron,
+.mobile-nav__subitem.is-open > .mobile-nav__nested-row .masthead-nav__chevron {
+  transform: rotate(180deg);
 }
 
 .mobile-nav__sublist {
@@ -454,12 +509,62 @@
   font-size: 0.875rem;
   color: var(--text);
   border-radius: 4px;
+  flex: 1;
 }
 
 .mobile-nav__sublink:hover,
 .mobile-nav__sublink.is-active {
   background-color: var(--surface);
   color: var(--primary);
+  font-weight: 600;
+}
+
+.mobile-nav__nested-row {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.mobile-nav__nested-toggle {
+  width: 36px;
+  height: 36px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: transparent;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--muted);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.mobile-nav__nestedlist {
+  list-style: none;
+  margin: 2px 0 6px 12px;
+  padding: 2px 0 2px 12px;
+  border-left: 1px solid var(--border);
+  display: none;
+}
+
+.mobile-nav__subitem.is-open > .mobile-nav__nestedlist {
+  display: block;
+}
+
+.mobile-nav__nestedlink {
+  display: block;
+  padding: 8px 10px;
+  font-size: 0.8125rem;
+  font-weight: 500;
+  color: var(--text);
+  border-radius: 4px;
+}
+
+.mobile-nav__nestedlink:hover,
+.mobile-nav__nestedlink.is-active {
+  background-color: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
 }
 
 .mobile-drawer__foot {

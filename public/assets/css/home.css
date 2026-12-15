@@ -3,51 +3,82 @@
    Completely re-architected light-theme layout using official TIMS tokens.
    ========================================================================== */
 
-/* ---------- 1. Editorial Architectural Hero ---------- */
+/* ---------- 1. Full-Width Editorial Campus Hero with Navy Gradient Overlay ---------- */
 .editorial-hero {
-  background-color: var(--white);
+  background-color: var(--background);
   border-bottom: 1px solid var(--border);
-  padding-top: 52px;
-  padding-bottom: 64px;
 }
 
-.editorial-hero__head {
-  display: grid;
-  grid-template-columns: minmax(0, 1.45fr) minmax(0, 0.95fr);
-  gap: 44px;
-  align-items: end;
-  margin-bottom: 40px;
+.hero-banner {
+  position: relative;
+  width: 100%;
+  min-height: 540px;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background-color: var(--primary);
+}
+
+.hero-banner__bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 38%;
+  z-index: 0;
+}
+
+.hero-banner__scrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(
+    98deg,
+    rgba(0, 23, 67, 0.9) 0%,
+    rgba(0, 32, 90, 0.78) 48%,
+    rgba(0, 32, 90, 0.45) 100%
+  );
+}
+
+.hero-banner__content {
+  position: relative;
+  z-index: 2;
+  padding-block: 84px 104px;
+}
+
+.hero-banner__inner {
+  max-width: 700px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
 }
 
 .editorial-hero__kicker {
   display: inline-block;
-  font-size: 0.8125rem;
+  width: fit-content;
+  font-size: 0.75rem;
   font-weight: 700;
-  letter-spacing: 0.06em;
+  letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--secondary);
-  margin-bottom: 14px;
+  color: var(--white);
+  padding-bottom: 8px;
+  border-bottom: 2px solid var(--secondary);
 }
 
 .editorial-hero__title {
   font-family: var(--font-display);
-  font-size: clamp(2.35rem, 4.1vw, 3.625rem);
-  line-height: 1.1;
+  font-size: clamp(2.125rem, 4.3vw, 3.625rem);
+  line-height: 1.09;
   letter-spacing: -0.02em;
-  color: var(--heading);
-}
-
-.editorial-hero__aside {
-  display: flex;
-  flex-direction: column;
-  gap: 20px;
-  padding-bottom: 4px;
+  color: var(--white);
 }
 
 .editorial-hero__lead {
-  font-size: 1.0625rem;
+  font-size: clamp(1rem, 1.3vw, 1.125rem);
   line-height: 1.7;
-  color: var(--text);
+  color: rgba(255, 255, 255, 0.92);
+  max-width: 58ch;
   margin: 0;
 }
 
@@ -55,68 +86,69 @@
   display: flex;
   flex-wrap: wrap;
   gap: 12px;
+  margin-top: 6px;
 }
 
-.editorial-hero__call {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-size: 0.875rem;
-  color: var(--muted);
+.btn--hero-outline {
+  background-color: rgba(0, 32, 90, 0.34);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.78);
 }
 
-.editorial-hero__call a {
-  font-weight: 700;
-  color: var(--primary);
-}
-
-/* Panoramic Campus Stage + Integrated Pathway Dock */
-.hero-stage {
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  overflow: hidden;
+.btn--hero-outline:hover {
   background-color: var(--white);
-  box-shadow: var(--shadow);
+  color: var(--primary);
+  border-color: var(--white);
 }
 
-.hero-stage__frame {
-  position: relative;
-  margin: 0;
-  aspect-ratio: 16 / 7.8;
-  overflow: hidden;
-  background-color: var(--surface);
-}
-
-.hero-stage__img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 42%;
-}
-
-.hero-stage__accreditation {
-  padding: 12px 24px;
-  background-color: var(--surface);
-  border-top: 1px solid var(--border);
-  border-bottom: 1px solid var(--border);
+.editorial-hero__meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
-  gap: 10px 24px;
+  gap: 8px 14px;
+  padding-top: 14px;
+  margin-top: 6px;
+  border-top: 1px solid rgba(255, 255, 255, 0.22);
   font-size: 0.8125rem;
-  color: var(--muted);
+  color: rgba(255, 255, 255, 0.88);
 }
 
-.hero-stage__accreditation strong {
-  color: var(--primary);
+.editorial-hero__meta strong {
+  color: var(--white);
   font-weight: 700;
+}
+
+.editorial-hero__meta a {
+  color: var(--white);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.editorial-hero__meta a:hover {
+  color: var(--primary-light);
+}
+
+.editorial-hero__meta-sep {
+  opacity: 0.55;
+}
+
+/* Integrated 3 Quick-Access Pathways Dock */
+.hero-dock-band {
+  position: relative;
+  z-index: 3;
+  margin-top: -48px;
+  padding-bottom: 44px;
 }
 
 .hero-dock {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
   background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: 0 12px 32px rgba(0, 32, 90, 0.1);
+  overflow: hidden;
 }
 
 .hero-dock__item {
@@ -124,7 +156,7 @@
   flex-direction: column;
   justify-content: space-between;
   gap: 10px;
-  padding: 24px 26px;
+  padding: 26px 28px;
   border-right: 1px solid var(--border);
   transition: background-color var(--transition);
 }
@@ -841,7 +873,6 @@
 
 /* ---------- Responsive Rules ---------- */
 @media (max-width: 1080px) {
-  .editorial-hero__head,
   .monograph-grid,
   .ledger-wrap,
   .student-hub,
@@ -855,16 +886,7 @@
   }
 }
 
-@media (max-width: 768px) {
-  .editorial-hero {
-    padding-top: 32px;
-    padding-bottom: 44px;
-  }
-
-  .hero-stage__frame {
-    aspect-ratio: 16 / 10;
-  }
-
+@media (max-width: 900px) {
   .hero-dock {
     grid-template-columns: 1fr;
   }
@@ -876,6 +898,34 @@
 
   .hero-dock__item:last-child {
     border-bottom: 0;
+  }
+}
+
+@media (max-width: 768px) {
+  .hero-banner {
+    min-height: 460px;
+  }
+
+  .hero-banner__scrim {
+    background: linear-gradient(
+      180deg,
+      rgba(0, 23, 67, 0.86) 0%,
+      rgba(0, 32, 90, 0.82) 65%,
+      rgba(0, 23, 67, 0.9) 100%
+    );
+  }
+
+  .hero-banner__content {
+    padding-block: 56px 76px;
+  }
+
+  .hero-dock-band {
+    margin-top: -32px;
+    padding-bottom: 36px;
+  }
+
+  .hero-dock__item {
+    padding: 20px;
   }
 
   .monograph-pillars,
@@ -906,9 +956,21 @@
   }
 }
 
-@media (max-width: 420px) {
+@media (max-width: 480px) {
+  .hero-banner__content {
+    padding-block: 44px 64px;
+  }
+
+  .editorial-hero__title {
+    font-size: 1.95rem;
+  }
+
   .editorial-hero__actions .btn,
   .consultation-band__actions .btn {
     width: 100%;
+  }
+
+  .editorial-hero__meta-sep {
+    display: none;
   }
 }

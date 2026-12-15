@@ -1,7 +1,7 @@
 /**
  * TIMS INDIA — CENTRALIZED SITE CONFIGURATION
- * Verified production details, modern mega-menu navigation structure,
- * and verified official social channels only.
+ * Preserves exact original TIMS India navigation hierarchy, verified
+ * production contact details, and verified official social channels only.
  */
 window.TIMS_CONFIG = {
   brand: {
@@ -62,59 +62,126 @@ window.TIMS_CONFIG = {
     cartPath: "/cart/",
   },
 
+  /**
+   * Complete Original TIMS India Navigation Hierarchy:
+   * 1. Home (/)
+   * 2. About Us (/about-us/ -> Why Us, Why Distance Education)
+   * 3. GDCA & CHM College (/gdca-chm/)
+   * 4. Programmes (Mega Menu: Schooling, BBA, MBA, E-MBA, MSC, PG Diploma, Healthcare)
+   * 5. Student's Corner (Mega Menu: Eligibility Check, Academic Section, Bank Details,
+   *    Pay Online [Razorpay new tab], Placements -> nested Courses [/courses-2/])
+   * 6. FAQs (/faqs/)
+   */
   navigation: [
     {
-      label: "About",
+      label: "Home",
+      href: "/",
+      exactOnly: true,
+    },
+    {
+      label: "About Us",
       href: "/about-us/",
       mega: false,
+      activePrefixes: [
+        "/about-us/",
+        "/why-us/",
+        "/why-ddistance-education/",
+        "/the-importance-of-distance-education/",
+      ],
       columns: [
         {
           heading: "The Institute",
           links: [
-            { label: "About TIMS India", href: "/about-us/", desc: "Vision, mission, and leadership ethos" },
-            { label: "Why Choose Us", href: "/why-us/", desc: "15+ years experience & 11+ accredited universities" },
-            { label: "Why Distance Education", href: "/why-ddistance-education/", desc: "Comprehensive analysis & study flexibility" },
-            { label: "Importance of Distance Education", href: "/the-importance-of-distance-education/", desc: "Accessibility & career value for learners" },
-            { label: "GDCA & CHM College", href: "/gdca-chm/", desc: "Maharashtra Govt. Co-operation & Housing Diploma" },
+            {
+              label: "About Us",
+              href: "/about-us/",
+              desc: "Mission, vision & value education ethos",
+            },
+            {
+              label: "Why Us",
+              href: "/why-us/",
+              desc: "15+ years industry knowledge & 11+ accredited universities",
+            },
+            {
+              label: "Why Distance Education",
+              href: "/why-ddistance-education/",
+              desc: "Comprehensive analysis of flexible accredited learning",
+            },
           ],
         },
       ],
     },
     {
+      label: "GDCA & CHM College",
+      href: "/gdca-chm/",
+      activePrefixes: ["/gdca-chm/", "/about-gdca-chm/"],
+    },
+    {
       label: "Programmes",
-      href: "/courses-2/",
+      href: "/mba/",
       mega: true,
+      activePrefixes: [
+        "/schooling-programmes/",
+        "/bba/",
+        "/mba/",
+        "/mba-",
+        "/e-mba/",
+        "/msc-",
+        "/pgd/",
+      ],
       columns: [
         {
-          heading: "Management & Executive",
+          heading: "Schooling & Management",
           links: [
-            { label: "BBA (All Specializations)", href: "/bba/", desc: "3 Years · 10+2 (50%) · UG Degree" },
-            { label: "MBA (9 Specializations)", href: "/mba/", desc: "Aviation, Finance, HR, IT, IB, LSCM, Marketing, Ops, PM" },
-            { label: "Executive MBA (E-MBA)", href: "/e-mba/", desc: "1 Year · For working professionals (3 yrs exp.)" },
+            {
+              label: "Schooling Programmes",
+              href: "/schooling-programmes/",
+              desc: "10th (X) & 12th (XII – Arts / Commerce / Science)",
+            },
+            {
+              label: "BBA",
+              href: "/bba/",
+              desc: "3 Years · 9 Management Specializations",
+            },
+            {
+              label: "MBA",
+              href: "/mba/",
+              desc: "2 Years · 9 Industry Specializations",
+            },
+            {
+              label: "E-MBA",
+              href: "/e-mba/",
+              desc: "1 Year Executive MBA · 28 Specializations",
+            },
           ],
         },
         {
-          heading: "Healthcare & Science",
+          heading: "Science, Diploma & Healthcare",
           links: [
-            { label: "Healthcare Management (6 Tracks)", href: "/mba-hc-healthcare-management/", desc: "Hospital Mgmt, Admin, Public Health & Pharma" },
-            { label: "M.Sc. (All Specializations)", href: "/msc-all/", desc: "2 Years · 10+2+B.Sc. (55%)" },
-            { label: "M.Sc. Clinical Research", href: "/msc-cr/", desc: "2 Years · B.Sc. Life Science track" },
-            { label: "Post Graduate Diploma (PGD)", href: "/pgd/", desc: "1 Year · Healthcare, Clinical Research & Management" },
-          ],
-        },
-        {
-          heading: "Schooling, Govt. Diploma & Allied",
-          links: [
-            { label: "Open Schooling (10th / 12th)", href: "/schooling-programmes/", desc: "Arts, Commerce & Science · Regular Classes" },
-            { label: "GDCA & CHM College", href: "/gdca-chm/", desc: "G.D.C&A and Cooperative Housing Management" },
-            { label: "B.Tech, Diploma, B.Ed., LLB & B.Com", href: "/courses-2/", desc: "Complete multi-stream degree catalogue" },
+            {
+              label: "MSC",
+              href: "/msc-all/",
+              desc: "2 Years · All Specializations & Clinical Research",
+              activePrefixes: ["/msc-all/", "/msc-cr/"],
+            },
+            {
+              label: "PG Diploma",
+              href: "/pgd/",
+              desc: "1 Year · 20 Specialized Career Tracks",
+            },
+            {
+              label: "Healthcare Programmes",
+              href: "/mba-hc-healthcare-management/",
+              desc: "6 Specialized MBA Healthcare & Hospital Tracks",
+              activePrefixes: ["/mba-hc-"],
+            },
           ],
         },
       ],
       featured: {
         kicker: "Admissions Prospectus",
-        title: "Need the Complete Programme Brochure?",
-        desc: "Request the official TIMS India Information Brochure with course outlines and counselling support.",
+        title: "Need the Information Brochure?",
+        desc: "Request the official TIMS India programme brochure or check your document eligibility online.",
         ctaLabel: "Request Brochure",
         ctaHref: "/brochure/",
       },
@@ -123,60 +190,95 @@ window.TIMS_CONFIG = {
       label: "Student's Corner",
       href: "/eligibility-check/",
       mega: true,
+      activePrefixes: [
+        "/eligibility-check/",
+        "/academic-section/",
+        "/bank-details/",
+        "/placements/",
+        "/courses-2/",
+        "/brochure/",
+        "/generate-your-apaar-abc-id/",
+        "/checkout/",
+        "/cart/",
+      ],
       columns: [
         {
           heading: "Admissions & Academics",
           links: [
-            { label: "Eligibility Check", href: "/eligibility-check/", desc: "8 required documents & online verification portals" },
-            { label: "Academic Section", href: "/academic-section/", desc: "July & January session admission & exam calendar" },
-            { label: "Generate APAAR / ABC ID", href: "/generate-your-apaar-abc-id/", desc: "Mandatory NEP 2020 student ID guide" },
-            { label: "Information Brochure", href: "/brochure/", desc: "Official institutional prospectus enquiry" },
+            {
+              label: "Eligibility Check",
+              href: "/eligibility-check/",
+              desc: "8 required documents & online verification portals",
+            },
+            {
+              label: "Academic Section",
+              href: "/academic-section/",
+              desc: "July & January session admission & exam calendar",
+            },
           ],
         },
         {
-          heading: "Fees, Banking & Policies",
+          heading: "Fees, Banking & Career Outcomes",
           links: [
-            { label: "Bank Details (RTGS / NEFT)", href: "/bank-details/", desc: "Federal Bank & AU Small Finance Bank accounts" },
-            { label: "Fee Payment Portal", href: "/checkout/", desc: "Modular online & bank transfer fee instructions" },
             {
-              label: "Pay Online via Razorpay",
+              label: "Bank Details",
+              href: "/bank-details/",
+              desc: "Federal Bank & AU Small Finance Bank (RTGS / NEFT)",
+            },
+            {
+              label: "Pay Online",
               href: "https://rzp.io/l/cust_FeesPayment",
-              desc: "Official hosted Razorpay payment gateway",
+              desc: "Official Razorpay fee payment portal (new tab)",
               external: true,
               accent: true,
             },
-            { label: "Terms & Conditions", href: "/terms-and-conditions/", desc: "Institutional policies & IT Act electronic record" },
+            {
+              label: "Placements",
+              href: "/placements/",
+              desc: "7 sector placement PDFs & 33 corporate recruiters",
+              children: [
+                {
+                  label: "Courses",
+                  href: "/courses-2/",
+                  desc: "B.Tech, Diploma, B.Ed., LLB & B.Com full catalogue",
+                },
+              ],
+            },
           ],
         },
       ],
     },
-    { label: "Placements", href: "/placements/" },
-    { label: "FAQs", href: "/faqs/" },
-    { label: "Contact", href: "/contact/" },
+    {
+      label: "FAQs",
+      href: "/faqs/",
+      exactOnly: true,
+    },
   ],
 
   footer: {
     featureLinks: [
       { label: "Home", href: "/" },
       { label: "About Us", href: "/about-us/" },
-      { label: "Why Choose Us", href: "/why-us/" },
-      { label: "News & Notices", href: "/blog/" },
+      { label: "Why Us", href: "/why-us/" },
+      { label: "Why Distance Education", href: "/why-ddistance-education/" },
+      { label: "Importance of Distance Education", href: "/the-importance-of-distance-education/" },
       { label: "GDCA & CHM College", href: "/gdca-chm/" },
       { label: "Placements & Alumni", href: "/placements/" },
       { label: "Generate Your APAAR/ABC ID", href: "/generate-your-apaar-abc-id/" },
+      { label: "News & Notices", href: "/blog/" },
       { label: "FAQs", href: "/faqs/" },
       { label: "Terms and Conditions", href: "/terms-and-conditions/" },
       { label: "Contact Us", href: "/contact/" },
     ],
     popularCourses: [
-      { label: "Open Schooling Programmes", href: "/schooling-programmes/" },
+      { label: "Schooling Programmes", href: "/schooling-programmes/" },
       { label: "BBA (All Specializations)", href: "/bba/" },
       { label: "MBA (9 Specializations)", href: "/mba/" },
       { label: "Executive – MBA", href: "/e-mba/" },
-      { label: "Healthcare Management (6 Tracks)", href: "/mba-hc-healthcare-management/" },
+      { label: "Healthcare Programmes (6 Tracks)", href: "/mba-hc-healthcare-management/" },
       { label: "M.Sc. & Clinical Research", href: "/msc-all/" },
       { label: "Post Graduate Diploma", href: "/pgd/" },
-      { label: "B.Tech, Diploma, B.Ed., LLB & B.Com", href: "/courses-2/" },
+      { label: "Courses (B.Tech, Diploma, B.Ed., LLB, B.Com)", href: "/courses-2/" },
     ],
   },
 };

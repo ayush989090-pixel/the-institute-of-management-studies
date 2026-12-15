@@ -1,8 +1,8 @@
 /**
  * TIMS INDIA — REUSABLE UNIVERSITY COMPONENT ENGINE (VANILLA JS)
  * Renders institutional top utility strip, pure-white sticky masthead with
- * accessible Mega Menus, mobile navigation drawer, institutional footer,
- * verified social channels, and shared interactive utilities.
+ * exact original navigation hierarchy, accessible Mega Menus, nested submenus,
+ * nested mobile drawer accordions, institutional footer, and verified socials.
  */
 (function () {
   "use strict";
@@ -20,16 +20,44 @@
 
   const currentPath = normalizePath(window.location.pathname);
 
-  function isPathActive(href) {
+  function isPathActive(href, exactOnly) {
     if (!href || href.startsWith("http")) return false;
-    return normalizePath(href) === currentPath;
+    const normalized = normalizePath(href);
+    if (exactOnly || normalized === "/") {
+      return currentPath === normalized;
+    }
+    return currentPath === normalized;
   }
 
-  function hasActiveColumnLink(columns) {
-    if (!Array.isArray(columns)) return false;
-    return columns.some((col) =>
-      (col.links || []).some((link) => isPathActive(link.href))
-    );
+  function matchesPrefixes(prefixes) {
+    if (!Array.isArray(prefixes)) return false;
+    return prefixes.some((prefix) => {
+      if (prefix.endsWith("/")) {
+        return currentPath === normalizePath(prefix);
+      }
+      return currentPath.startsWith(prefix);
+    });
+  }
+
+  function isLinkOrChildActive(link) {
+    if (isPathActive(link.href, link.exactOnly)) return true;
+    if (matchesPrefixes(link.activePrefixes)) return true;
+    if (Array.isArray(link.children)) {
+      return link.children.some((child) => isLinkOrChildActive(child));
+    }
+    return false;
+  }
+
+  function isTopItemActive(item) {
+    if (item.exactOnly) return isPathActive(item.href, true);
+    if (isPathActive(item.href, false)) return true;
+    if (matchesPrefixes(item.activePrefixes)) return true;
+    if (Array.isArray(item.columns)) {
+      return item.columns.some((col) =>
+        (col.links || []).some((link) => isLinkOrChildActive(link))
+      );
+    }
+    return false;
   }
 
   const ICONS = {
@@ -49,35 +77,66 @@
       '<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>',
   };
 
-  /* ---------- 1. Institutional Masthead + Mega Menus ---------- */
+  /* ---------- 1. Institutional Masthead + Original Hierarchy Mega Menus ---------- */
   function renderHeader() {
     const mount = document.querySelector('[data-component="site-header"]');
     if (!mount) return;
 
     const desktopItemsHtml = CONFIG.navigation
       .map((item, idx) => {
+        const isActive = isTopItemActive(item);
+
         if (item.columns && item.columns.length > 0) {
-          const isActive = isPathActive(item.href) || hasActiveColumnLink(item.columns);
           const colCount = item.columns.length + (item.featured ? 1 : 0);
 
           const colsHtml = item.columns
             .map((col) => {
               const linksHtml = col.links
                 .map((link) => {
-                  const activeCls = isPathActive(link.href) ? " is-active" : "";
+                  const linkActive = isPathActive(link.href) || matchesPrefixes(link.activePrefixes);
+                  const activeCls = linkActive ? " is-active" : "";
                   const accentCls = link.accent ? " mega-link--accent" : "";
                   const extAttrs = link.external
                     ? ' target="_blank" rel="noopener noreferrer"'
                     : "";
+
+                  const nestedHtml =
+                    Array.isArray(link.children) && link.children.length > 0
+                      ? `<ul class="mega-sublist">
+                          ${link.children
+                            .map((child) => {
+                              const childActive = isPathActive(child.href) ? " is-active" : "";
+                              return `
+                                <li>
+                                  <a class="mega-sublink${childActive}" href="${child.href}"${
+                                childActive ? ' aria-current="page"' : ""
+                              }>
+                                    <span class="mega-sublink__title">${child.label}</span>
+                                    ${
+                                      child.desc
+                                        ? `<span class="mega-sublink__desc">${child.desc}</span>`
+                                        : ""
+                                    }
+                                  </a>
+                                </li>
+                              `;
+                            })
+                            .join("")}
+                        </ul>`
+                      : "";
+
                   return `
                     <li>
-                      <a class="mega-link${activeCls}${accentCls}" href="${link.href}"${extAttrs}>
+                      <a class="mega-link${activeCls}${accentCls}" href="${link.href}"${extAttrs}${
+                    linkActive ? ' aria-current="page"' : ""
+                  }>
                         <span class="mega-link__title">
                           <span>${link.label}</span>
                           ${link.external ? ICONS.external : ""}
                         </span>
                         ${link.desc ? `<span class="mega-link__desc">${link.desc}</span>` : ""}
                       </a>
+                      ${nestedHtml}
                     </li>
                   `;
                 })
@@ -106,7 +165,9 @@
             `
             : "";
 
-          const panelType = item.mega ? "mega-panel mega-panel--wide" : "mega-panel mega-panel--compact";
+          const panelType = item.mega
+            ? "mega-panel mega-panel--wide"
+            : "mega-panel mega-panel--compact";
 
           return `
             <li class="masthead-nav__item${item.mega ? " masthead-nav__item--mega" : ""}" data-nav-menu>
@@ -129,10 +190,12 @@
           `;
         }
 
-        const activeCls = isPathActive(item.href) ? " is-active" : "";
+        const activeCls = isActive ? " is-active" : "";
         return `
           <li class="masthead-nav__item">
-            <a class="masthead-nav__link${activeCls}" href="${item.href}">${item.label}</a>
+            <a class="masthead-nav__link${activeCls}" href="${item.href}"${
+          isActive ? ' aria-current="page"' : ""
+        }>${item.label}</a>
           </li>
         `;
       })
@@ -140,25 +203,64 @@
 
     const mobileItemsHtml = CONFIG.navigation
       .map((item, idx) => {
+        const isActive = isTopItemActive(item);
+
         if (item.columns && item.columns.length > 0) {
-          const isOpen = isPathActive(item.href) || hasActiveColumnLink(item.columns);
           const allLinks = item.columns.flatMap((col) => col.links || []);
           const subLinksHtml = allLinks
-            .map((link) => {
-              const activeCls = isPathActive(link.href) ? " is-active" : "";
+            .map((link, subIdx) => {
+              const linkActive = isPathActive(link.href) || matchesPrefixes(link.activePrefixes);
+              const activeCls = linkActive ? " is-active" : "";
               const extAttrs = link.external
                 ? ' target="_blank" rel="noopener noreferrer"'
                 : "";
-              return `<li><a class="mobile-nav__sublink${activeCls}" href="${link.href}"${extAttrs}>${link.label}</a></li>`;
+
+              if (Array.isArray(link.children) && link.children.length > 0) {
+                const nestedOpen = linkActive || link.children.some((c) => isPathActive(c.href));
+                const nestedLinksHtml = link.children
+                  .map((child) => {
+                    const cActive = isPathActive(child.href) ? " is-active" : "";
+                    return `<li><a class="mobile-nav__nestedlink${cActive}" href="${child.href}"${
+                      cActive ? ' aria-current="page"' : ""
+                    }>${child.label}</a></li>`;
+                  })
+                  .join("");
+
+                return `
+                  <li class="mobile-nav__subitem${nestedOpen ? " is-open" : ""}" data-mobile-nested>
+                    <div class="mobile-nav__nested-row">
+                      <a class="mobile-nav__sublink${activeCls}" href="${link.href}"${
+                  linkActive ? ' aria-current="page"' : ""
+                }>${link.label}</a>
+                      <button
+                        type="button"
+                        class="mobile-nav__nested-toggle"
+                        aria-expanded="${nestedOpen ? "true" : "false"}"
+                        aria-controls="mobile-nested-${idx}-${subIdx}"
+                        aria-label="Toggle ${link.label} submenu"
+                      >
+                        ${ICONS.chevronDown}
+                      </button>
+                    </div>
+                    <ul class="mobile-nav__nestedlist" id="mobile-nested-${idx}-${subIdx}">
+                      ${nestedLinksHtml}
+                    </ul>
+                  </li>
+                `;
+              }
+
+              return `<li><a class="mobile-nav__sublink${activeCls}" href="${link.href}"${extAttrs}${
+                linkActive ? ' aria-current="page"' : ""
+              }>${link.label}${link.external ? " &nearr;" : ""}</a></li>`;
             })
             .join("");
 
           return `
-            <li class="mobile-nav__item${isOpen ? " is-open" : ""}" data-mobile-accordion>
+            <li class="mobile-nav__item${isActive ? " is-open" : ""}" data-mobile-accordion>
               <button
                 type="button"
-                class="mobile-nav__trigger"
-                aria-expanded="${isOpen ? "true" : "false"}"
+                class="mobile-nav__trigger${isActive ? " is-active" : ""}"
+                aria-expanded="${isActive ? "true" : "false"}"
                 aria-controls="mobile-sub-${idx}"
               >
                 <span>${item.label}</span>
@@ -171,10 +273,12 @@
           `;
         }
 
-        const activeCls = isPathActive(item.href) ? " is-active" : "";
+        const activeCls = isActive ? " is-active" : "";
         return `
           <li class="mobile-nav__item">
-            <a class="mobile-nav__link${activeCls}" href="${item.href}">${item.label}</a>
+            <a class="mobile-nav__link${activeCls}" href="${item.href}"${
+          isActive ? ' aria-current="page"' : ""
+        }>${item.label}</a>
           </li>
         `;
       })
@@ -193,10 +297,10 @@
           <div class="utility-strip__right">
             <a href="/generate-your-apaar-abc-id/">APAAR / ABC ID</a>
             <span class="utility-strip__sep" aria-hidden="true">&middot;</span>
-            <a href="/bank-details/">Bank Details</a>
+            <a href="/contact/">Contact Us</a>
             <span class="utility-strip__sep" aria-hidden="true">&middot;</span>
             <a href="${CONFIG.payments.razorpayPaymentLink}" target="_blank" rel="noopener noreferrer" class="utility-strip__pay">
-              Pay Fees Online
+              Pay Online
             </a>
           </div>
         </div>
@@ -210,7 +314,7 @@
               alt="TIMS India – The Institute of Management Studies"
               class="masthead-brand__logo"
               referrerpolicy="no-referrer"
-              onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='${CONFIG.brand.logoFallbackUrl}';}else{this.style.display='none';if(this.nextElementSibling)this.nextElementSibling.style.display='inline';}"
+              onerror="if(!this.dataset.triedFallback){this.dataset.triedFallback='1';this.src='${CONFIG.brand.logoFallbackUrl}';}else{this.classList.add('is-hidden');if(this.nextElementSibling)this.nextElementSibling.classList.add('is-visible');}"
             />
             <span class="masthead-brand__fallback">${CONFIG.brand.shortName}</span>
           </a>
@@ -223,7 +327,7 @@
 
           <div class="masthead__cta">
             <a href="/contact/" class="btn btn--primary btn--sm">
-              Admissions Enquiry
+              Contact Us
             </a>
           </div>
 
@@ -257,21 +361,18 @@
           </div>
           <nav class="mobile-nav" aria-label="Mobile Primary Navigation">
             <ul class="mobile-nav__list">
-              <li class="mobile-nav__item">
-                <a class="mobile-nav__link${isPathActive("/") ? " is-active" : ""}" href="/">Home</a>
-              </li>
               ${mobileItemsHtml}
             </ul>
           </nav>
           <div class="mobile-drawer__foot">
-            <a href="/contact/" class="btn btn--primary">Admissions Enquiry</a>
+            <a href="/contact/" class="btn btn--primary">Contact &amp; Admissions Enquiry</a>
             <a
               href="${CONFIG.payments.razorpayPaymentLink}"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn--secondary"
             >
-              Pay Fees Online (Razorpay)
+              Pay Online (Razorpay)
             </a>
             <a href="${CONFIG.contact.phoneHref}" class="btn btn--outline">
               Call ${CONFIG.contact.phoneDisplay}
@@ -287,12 +388,18 @@
   function wireHeaderInteractions() {
     const menus = Array.from(document.querySelectorAll("[data-nav-menu]"));
 
-    function closeAllMenus(except) {
+    function closeAllMenus(except, restoreFocus) {
       menus.forEach((item) => {
         if (item !== except) {
+          const wasOpen = item.classList.contains("is-open");
           item.classList.remove("is-open");
           const trigger = item.querySelector(".masthead-nav__trigger");
-          if (trigger) trigger.setAttribute("aria-expanded", "false");
+          if (trigger) {
+            trigger.setAttribute("aria-expanded", "false");
+            if (restoreFocus && wasOpen && item.contains(document.activeElement)) {
+              trigger.focus();
+            }
+          }
         }
       });
     }
@@ -304,14 +411,25 @@
       trigger.addEventListener("click", (e) => {
         e.stopPropagation();
         const willOpen = !item.classList.contains("is-open");
-        closeAllMenus(item);
+        closeAllMenus(item, false);
         item.classList.toggle("is-open", willOpen);
         trigger.setAttribute("aria-expanded", String(willOpen));
       });
 
+      trigger.addEventListener("keydown", (e) => {
+        if (e.key === "ArrowDown") {
+          e.preventDefault();
+          closeAllMenus(item, false);
+          item.classList.add("is-open");
+          trigger.setAttribute("aria-expanded", "true");
+          const firstLink = item.querySelector(".mega-panel a");
+          if (firstLink) firstLink.focus();
+        }
+      });
+
       item.addEventListener("mouseenter", () => {
         if (window.matchMedia("(hover: hover) and (min-width: 1121px)").matches) {
-          closeAllMenus(item);
+          closeAllMenus(item, false);
           item.classList.add("is-open");
           trigger.setAttribute("aria-expanded", "true");
         }
@@ -319,6 +437,13 @@
 
       item.addEventListener("mouseleave", () => {
         if (window.matchMedia("(hover: hover) and (min-width: 1121px)").matches) {
+          item.classList.remove("is-open");
+          trigger.setAttribute("aria-expanded", "false");
+        }
+      });
+
+      item.addEventListener("focusout", (e) => {
+        if (e.relatedTarget && !item.contains(e.relatedTarget)) {
           item.classList.remove("is-open");
           trigger.setAttribute("aria-expanded", "false");
         }
@@ -334,7 +459,7 @@
       drawer.classList.add("is-open");
       drawer.setAttribute("aria-hidden", "false");
       openBtn.setAttribute("aria-expanded", "true");
-      document.body.style.overflow = "hidden";
+      document.body.classList.add("is-locked");
       const closeBtn = drawer.querySelector(".mobile-drawer__close");
       if (closeBtn) closeBtn.focus();
     }
@@ -345,17 +470,22 @@
       drawer.classList.remove("is-open");
       drawer.setAttribute("aria-hidden", "true");
       openBtn.setAttribute("aria-expanded", "false");
-      document.body.style.overflow = "";
+      document.body.classList.remove("is-locked");
       if (wasOpen) openBtn.focus();
     }
 
     if (openBtn) openBtn.addEventListener("click", openMobileDrawer);
     closeBtns.forEach((btn) => btn.addEventListener("click", closeMobileDrawer));
 
-    document.addEventListener("click", () => closeAllMenus(null));
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest("[data-nav-menu]")) {
+        closeAllMenus(null, false);
+      }
+    });
+
     document.addEventListener("keydown", (e) => {
       if (e.key === "Escape") {
-        closeAllMenus(null);
+        closeAllMenus(null, true);
         closeMobileDrawer();
       }
     });
@@ -366,6 +496,15 @@
       trigger.addEventListener("click", () => {
         const isOpen = item.classList.toggle("is-open");
         trigger.setAttribute("aria-expanded", String(isOpen));
+      });
+    });
+
+    document.querySelectorAll("[data-mobile-nested]").forEach((item) => {
+      const toggle = item.querySelector(".mobile-nav__nested-toggle");
+      if (!toggle) return;
+      toggle.addEventListener("click", () => {
+        const isOpen = item.classList.toggle("is-open");
+        toggle.setAttribute("aria-expanded", String(isOpen));
       });
     });
   }
@@ -490,7 +629,7 @@
     `;
   }
 
-  /* ---------- 3. Shared Accordion & Lightbox Utilities ---------- */
+  /* ---------- 3. Shared Accordion Utilities ---------- */
   function initAccordions() {
     document.querySelectorAll("[data-accordion]").forEach((group) => {
       group.querySelectorAll(".accordion__trigger").forEach((trigger) => {
