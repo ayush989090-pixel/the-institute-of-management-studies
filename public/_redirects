@@ -1,0 +1,8 @@
+# TIMS India — Documented Redirect & Fallback Rules (Static Hosting)
+/new-home           /             301!
+/new-home/          /             301!
+/product/test       /courses-2/   301!
+/product/test/      /courses-2/   301!
+/product-category/uncategorized  /courses-2/  301!
+/product-category/uncategorized/ /courses-2/  301!
+/course_language/*  /courses-2/   301!

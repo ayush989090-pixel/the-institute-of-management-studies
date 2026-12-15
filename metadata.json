@@ -1,0 +1,6 @@
+{
+  "name": "TIMS India",
+  "description": "Official website redevelopment for TIMS India – The Institute of Management Studies, Pune. Complete academic programmes, admissions, student services, placements, and institutional information.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

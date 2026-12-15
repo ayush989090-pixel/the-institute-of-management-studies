@@ -1,0 +1,13 @@
+# TIMS India — Apache / cPanel Redirect & ErrorDocument Configuration
+RewriteEngine On
+
+# Permanent redirect for legacy draft page
+RewriteRule ^new-home/?$ / [R=301,L]
+
+# Permanent redirects for unused legacy WooCommerce / LMS taxonomy endpoints
+RewriteRule ^product/test/?$ /courses-2/ [R=301,L]
+RewriteRule ^product-category/uncategorized/?$ /courses-2/ [R=301,L]
+RewriteRule ^course_language/.*$ /courses-2/ [R=301,L]
+
+# Branded 404 error document
+ErrorDocument 404 /404.html
