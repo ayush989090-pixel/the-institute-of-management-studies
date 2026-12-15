@@ -147,6 +147,18 @@ window.TIMS_CONFIG = {
               label: "MBA",
               href: "/mba/",
               desc: "2 Years · 9 Industry Specializations",
+              activePrefixes: [
+                "/mba/",
+                "/mba-aviation/",
+                "/mba-finance/",
+                "/mba-hrm/",
+                "/mba-it/",
+                "/mba-ib/",
+                "/mba-lscm/",
+                "/mba-mm/",
+                "/mba-om/",
+                "/mba-pm/",
+              ],
             },
             {
               label: "E-MBA",

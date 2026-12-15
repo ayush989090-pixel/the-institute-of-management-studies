@@ -38,10 +38,17 @@
       const detail = customDetail || meta.detail;
 
       container.setAttribute("data-status-tone", meta.tone);
-      container.innerHTML = `
-        <div class="pay-status__title">${meta.title}</div>
-        <p class="pay-status__detail">${detail}</p>
-      `;
+      container.replaceChildren();
+
+      const titleEl = document.createElement("div");
+      titleEl.className = "pay-status__title";
+      titleEl.textContent = meta.title;
+
+      const detailEl = document.createElement("p");
+      detailEl.className = "pay-status__detail";
+      detailEl.textContent = detail;
+
+      container.append(titleEl, detailEl);
     },
   };
 })();

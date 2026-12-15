@@ -5,7 +5,7 @@
 - **Root Cause Found:** While all 41 inner HTML pages were generated inside `public/<slug>/index.html`, Vite's default SPA fallback intercepted internal directory requests (`/about-us/`, `/mba/`, `/bank-details/`, etc.) and returned the root homepage (`index.html`) instead of the page's own static HTML file, and returned the homepage instead of `404.html` on unknown routes.
 - **Architectural Fix:** Implemented static multi-page routing middleware (`tims-static-mpa-routing`) in `vite.config.ts` (for both dev and preview servers) aligned with `public/_redirects` and `public/.htaccess`:
   - Serves `public/<slug>/index.html` directly for both `/slug/` and `/slug` (direct URL access & refresh verified).
-  - Enforces `301` permanent redirects for `/new-home/` → `/`, `/product/test/` → `/checkout/`, `/product-category/uncategorized/` → `/checkout/`, and `/course_language/*` → `/#programmes`.
+  - Enforces `301` permanent redirects for `/new-home/` → `/`, `/product/test/` → `/courses-2/`, `/product-category/uncategorized/` → `/courses-2/`, and `/course_language/*` → `/courses-2/` consistently across `vite.config.ts`, `public/_redirects`, and `public/.htaccess`.
   - Serves `public/404.html` with genuine `HTTP 404` status for unknown routes.
 - **Asset Independence:** Copied all 3 homepage editorial photographs into `public/assets/images/` (`tims-campus-hero.jpg`, `tims-seminar-editorial.jpg`, `tims-library-study.jpg`) so the entire static site resolves cleanly under `/assets/` with zero `/src/` or `uat.sumitkumawat.com` dependencies.
 

@@ -1,7 +1,8 @@
 /**
- * TIMS INDIA — INNER PAGE INTERACTIVE UTILITIES (VANILLA JS)
- * Handles FAQ live search & expand/collapse all, validated Contact & Brochure
- * forms (honest guidance without fake backend claims), and stream filters.
+ * TIMS INDIA — INNER PAGE INTERACTIVE UTILITIES (PHASE 3 ENHANCED)
+ * Handles FAQ live search & expand/collapse all, accessible validated Contact
+ * & Brochure forms (honest email/WhatsApp handoff without fake backend claims),
+ * and scroll-aware course catalogue jump navigation.
  */
 (function () {
   "use strict";
@@ -12,6 +13,7 @@
     if (!items.length) return;
 
     const searchInput = document.getElementById("faq-search-input");
+    const clearBtn = document.getElementById("faq-search-clear");
     const expandAllBtn = document.getElementById("faq-expand-all");
     const collapseAllBtn = document.getElementById("faq-collapse-all");
     const emptyEl = document.getElementById("faq-empty-state");
@@ -48,18 +50,30 @@
       });
     }
 
+    function applyFaqFilter() {
+      if (!searchInput) return;
+      const q = searchInput.value.trim().toLowerCase();
+      let shown = 0;
+      items.forEach((item) => {
+        const text = (item.textContent || "").toLowerCase();
+        const match = !q || text.includes(q);
+        item.hidden = !match;
+        if (match) shown += 1;
+      });
+      if (emptyEl) emptyEl.hidden = shown > 0;
+      if (clearBtn) clearBtn.hidden = q.length === 0;
+      if (countEl) countEl.textContent = `Showing ${shown} of ${items.length} questions`;
+    }
+
     if (searchInput) {
-      searchInput.addEventListener("input", () => {
-        const q = searchInput.value.trim().toLowerCase();
-        let shown = 0;
-        items.forEach((item) => {
-          const text = (item.textContent || "").toLowerCase();
-          const match = !q || text.includes(q);
-          item.hidden = !match;
-          if (match) shown += 1;
-        });
-        if (emptyEl) emptyEl.hidden = shown > 0;
-        if (countEl) countEl.textContent = `Showing ${shown} of ${items.length} questions`;
+      searchInput.addEventListener("input", applyFaqFilter);
+    }
+
+    if (clearBtn && searchInput) {
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        applyFaqFilter();
+        searchInput.focus();
       });
     }
   }
@@ -70,9 +84,31 @@
       const statusBox = form.querySelector("[data-form-status]");
       const formType = form.getAttribute("data-tims-form");
 
+      function setFieldValidity(input, isValid) {
+        if (!input) return;
+        input.classList.toggle("is-invalid", !isValid);
+        if (isValid) {
+          input.removeAttribute("aria-invalid");
+        } else {
+          input.setAttribute("aria-invalid", "true");
+        }
+      }
+
+      form.querySelectorAll("input, select, textarea").forEach((field) => {
+        field.addEventListener("input", () => {
+          if (field.classList.contains("is-invalid")) {
+            setFieldValidity(field, true);
+          }
+        });
+      });
+
       form.addEventListener("submit", (e) => {
         e.preventDefault();
         if (!statusBox) return;
+
+        const firstNameInput = form.querySelector('[name="first_name"]');
+        const emailInput = form.querySelector('[name="email"]');
+        const phoneInput = form.querySelector('[name="phone"]');
 
         const data = new FormData(form);
         const firstName = String(data.get("first_name") || "").trim();
@@ -82,13 +118,32 @@
         const course = String(data.get("course") || "").trim();
         const message = String(data.get("message") || "").trim();
 
+        const firstNameValid = firstName.length > 0;
         const emailValid = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-        const phoneDigits = phone.replace(/\D/g, "");
+        const phoneValid = phone.replace(/\D/g, "").length >= 10;
 
-        if (!firstName || !emailValid || phoneDigits.length < 10) {
+        setFieldValidity(firstNameInput, firstNameValid);
+        setFieldValidity(emailInput, emailValid);
+        setFieldValidity(phoneInput, phoneValid);
+
+        if (!firstNameValid || !emailValid || !phoneValid) {
           statusBox.className = "form-status form-status--error is-visible";
-          statusBox.innerHTML =
-            "<strong>Please check required fields:</strong> Enter your name, a valid email address, and a 10-digit phone number.";
+          statusBox.setAttribute("role", "alert");
+          statusBox.replaceChildren();
+
+          const errLead = document.createElement("strong");
+          errLead.textContent = "Please check required fields:";
+          statusBox.append(
+            errLead,
+            document.createTextNode(
+              " Enter your name, a valid email address, and a 10-digit phone number."
+            )
+          );
+
+          const firstInvalid = [firstNameInput, emailInput, phoneInput].find(
+            (el) => el && el.classList.contains("is-invalid")
+          );
+          if (firstInvalid) firstInvalid.focus();
           return;
         }
 
@@ -119,27 +174,122 @@
         const waHref = `https://wa.me/919766474925?text=${waText}`;
 
         statusBox.className = "form-status form-status--success is-visible";
-        statusBox.innerHTML = `
-          <strong>Enquiry details validated for ${fullName}.</strong>
-          Because this website runs as a fast static portal, send your prepared request directly to our Pune Admissions Desk using one click below:
-          <div class="form-status__actions">
-            <a href="${mailtoHref}" class="btn btn--primary btn--sm">Send via Email (admission@timsindia.com)</a>
-            <a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">Send via WhatsApp</a>
-          </div>
-        `;
+        statusBox.setAttribute("role", "status");
+        statusBox.replaceChildren();
+
+        const leadStrong = document.createElement("strong");
+        leadStrong.textContent = `Enquiry details validated for ${fullName}.`;
+
+        const descText = document.createTextNode(
+          " Because this website runs as a fast static portal, send your prepared request directly to our Pune Admissions Desk using one click below:"
+        );
+
+        const actionsWrap = document.createElement("div");
+        actionsWrap.className = "form-status__actions";
+
+        const mailLink = document.createElement("a");
+        mailLink.className = "btn btn--primary btn--sm";
+        mailLink.href = mailtoHref;
+        mailLink.textContent = "Send via Email (admission@timsindia.com)";
+
+        const waLink = document.createElement("a");
+        waLink.className = "btn btn--outline btn--sm";
+        waLink.href = waHref;
+        waLink.target = "_blank";
+        waLink.rel = "noopener noreferrer";
+        waLink.textContent = "Send via WhatsApp";
+
+        actionsWrap.append(mailLink, waLink);
+        statusBox.append(leadStrong, descText, actionsWrap);
       });
     });
   }
 
-  /* 3. Course Catalogue Active Section Highlight */
+  /* 3. Course Catalogue Active Section Highlight (Click + Scroll-Spy) */
   function initCatalogueJumpNav() {
     const links = Array.from(document.querySelectorAll("[data-catalogue-link]"));
     if (!links.length) return;
+
+    function setActive(targetLink) {
+      links.forEach((l) => l.classList.toggle("is-active", l === targetLink));
+    }
+
     links.forEach((link) => {
-      link.addEventListener("click", () => {
-        links.forEach((l) => l.classList.remove("is-active"));
-        link.classList.add("is-active");
+      link.addEventListener("click", () => setActive(link));
+    });
+
+    if ("IntersectionObserver" in window) {
+      const pairs = links
+        .map((link) => {
+          const href = link.getAttribute("href") || "";
+          if (!href.startsWith("#")) return null;
+          const section = document.getElementById(href.slice(1));
+          return section ? { link, section } : null;
+        })
+        .filter(Boolean);
+
+      if (pairs.length) {
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (!entry.isIntersecting) return;
+              const match = pairs.find((p) => p.section === entry.target);
+              if (match) setActive(match.link);
+            });
+          },
+          { rootMargin: "-20% 0px -65% 0px", threshold: 0 }
+        );
+        pairs.forEach((p) => observer.observe(p.section));
+      }
+    }
+  }
+
+  /* 4. Mobile Programme Switcher — Keep Active Specialization Centered in Horizontal Rail */
+  function initMobileProgrammeNav() {
+    const active = document.querySelector(".programme-mobile-nav__link.is-active");
+    if (!active || typeof active.scrollIntoView !== "function") return;
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (window.matchMedia("(max-width: 991px)").matches) {
+      active.scrollIntoView({
+        behavior: reducedMotion ? "auto" : "smooth",
+        block: "nearest",
+        inline: "center",
       });
+    }
+  }
+
+  /* 5. Subtle Reduced-Motion-Safe Scroll Reveals (Zero-Latency Fallback) */
+  function initInnerReveals() {
+    const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
+    if (!revealEls.length) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      revealEls.forEach((el) => el.classList.add("is-revealed"));
+      return;
+    }
+
+    document.documentElement.classList.add("has-reveal-motion");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.06, rootMargin: "0px 0px -20px 0px" }
+    );
+
+    const vh = window.innerHeight || 800;
+    revealEls.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.94) {
+        el.classList.add("is-revealed");
+      } else {
+        observer.observe(el);
+      }
     });
   }
 
@@ -147,5 +297,7 @@
     initFaqModule();
     initValidatedForms();
     initCatalogueJumpNav();
+    initMobileProgrammeNav();
+    initInnerReveals();
   });
 })();

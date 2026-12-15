@@ -3,25 +3,50 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Information Brochure – TIMS India</title>
+    <title>Information Brochure – Prospectus Request – TIMS India</title>
     <link rel="icon" type="image/png" href="https://timsindia.com/cdn/favicon.png" />
     <meta name="description" content="Request the official TIMS India Information Brochure covering BBA, MBA, Executive MBA, M.Sc., PG Diploma, Healthcare Management, and more." />
-    <meta property="og:title" content="Information Brochure – TIMS India" />
+    <meta property="og:title" content="Information Brochure – Prospectus Request – TIMS India" />
     <meta property="og:description" content="Request the official TIMS India Information Brochure covering BBA, MBA, Executive MBA, M.Sc., PG Diploma, Healthcare Management, and more." />
+    <meta property="og:url" content="https://www.timsindia.com/brochure/" />
+    <meta property="og:site_name" content="TIMS India" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Information Brochure – Prospectus Request – TIMS India" />
+    <meta name="twitter:description" content="Request the official TIMS India Information Brochure covering BBA, MBA, Executive MBA, M.Sc., PG Diploma, Healthcare Management, and more." />
     <link rel="canonical" href="https://www.timsindia.com/brochure/" />
 
+    <!-- Phase 2/3 Institutional Typography: Barlow Semi Condensed + DM Sans + IBM Plex Mono + Noto Sans Devanagari -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
     <link rel="stylesheet" href="/assets/css/design-system.css" />
     <link rel="stylesheet" href="/assets/css/components.css" />
     <link rel="stylesheet" href="/assets/css/pages.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.timsindia.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Information Brochure",
+      "item": "https://www.timsindia.com/brochure/"
+    }
+  ]
+}
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -38,6 +63,7 @@
               <span class="page-hero__kicker">Student's Corner · Prospectus Request</span>
               <h1 class="page-hero__title">Information Brochure</h1>
               <p class="page-hero__lead">The Institute of Management Studies India (TIMS India) is always on the top of making leaders for tomorrow to serve the nation, region, and world.</p>
+              
             </div>
             
           </div>
@@ -46,7 +72,7 @@
       <section class="section">
         <div class="container">
           <div class="form-split">
-            <article class="content-surface">
+            <article class="content-surface" data-reveal>
               <h2>Request the Official Information Brochure</h2>
               <p>Complete your details below to request the latest TIMS India programme brochure from our Pune Admissions Desk.</p>
 
@@ -83,7 +109,10 @@
                   </div>
                 </div>
                 <div class="mt-section">
-                  <button type="submit" class="btn btn--primary">Download / Request Brochure</button>
+                  <button type="submit" class="btn btn--primary">
+                    <span data-icon="send" data-icon-size="15" aria-hidden="true"></span>
+                    <span>Download / Request Brochure</span>
+                  </button>
                 </div>
                 <div data-form-status class="form-status" role="status" aria-live="polite"></div>
               </form>
@@ -95,6 +124,11 @@
                 onerror="this.onerror=null;this.src='/assets/images/logo.webp';"
                 alt="TIMS India Official Logo"
                 class="brochure-brand-card__logo"
+                width="220"
+                height="79"
+                loading="lazy"
+                decoding="async"
+                referrerpolicy="no-referrer"
               />
               <h3>About the Information Brochure</h3>
               <p>The TIMS has recently become operational as offering the best quality higher education in the field of management, international business, IT management, and mass communication.</p>
@@ -111,6 +145,7 @@
     </main>
 
     <div data-component="site-footer"></div>
+    <script src="/assets/js/icons.js" defer></script>
     <script src="/assets/js/site-config.js" defer></script>
     <script src="/assets/js/components.js" defer></script>
     <script src="/assets/js/pages.js" defer></script>

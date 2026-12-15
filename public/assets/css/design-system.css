@@ -1,12 +1,17 @@
 /* ==========================================================================
-   TIMS INDIA — OFFICIAL BRAND DESIGN SYSTEM
-   Pure CSS3 Design Tokens, Typography & Base Styles (Light Theme Only)
+   TIMS INDIA — MOBILE-FIRST DESIGN SYSTEM & TYPOGRAPHY FOUNDATION
+   Mobile-First Breakpoint Scale:
+     Base:    320px – 430px  (Primary Mobile Phones)
+     431px+:  Large Phones
+     601px+:  Tablets
+     992px+:  Desktop & Wide Screens
+   Preserves exact official TIMS India colors & typography (Light Theme Only).
    ========================================================================== */
 
 :root {
   color-scheme: light;
 
-  /* Official Brand Colors */
+  /* Official Brand Colors (Preserved Verbatim) */
   --primary: #00205A;
   --primary-hover: #001743;
   --primary-light: #EEF3FA;
@@ -15,42 +20,94 @@
   --secondary-hover: #780200;
   --secondary-light: #FFF1F1;
 
-  /* Background Colors */
+  /* Background & Surface Colors */
   --white: #FFFFFF;
   --background: #F8FAFC;
   --surface: #F1F5F9;
 
-  /* Text Colors */
+  /* Text Hierarchy */
   --heading: #101828;
   --text: #334155;
   --muted: #64748B;
 
-  /* Borders */
+  /* Hairline Borders */
   --border: #E2E8F0;
+  --border-strong: #CBD5E1;
 
-  /* Status Colors */
+  /* Semantic Status Colors */
   --success: #15803D;
   --warning: #B45309;
   --danger: #B91C1C;
   --info: #0369A1;
 
-  /* Design Properties */
-  --radius: 6px;
-  --shadow: 0 2px 8px rgba(0, 32, 90, 0.06);
-  --shadow-hover: 0 6px 20px rgba(0, 32, 90, 0.09);
-  --transition: 0.2s ease;
+  /* Selective Glassmorphism Tokens (Desktop-Focused, Lightweight on Mobile) */
+  --glass-light-bg: rgba(255, 255, 255, 0.92);
+  --glass-light-bg-strong: rgba(255, 255, 255, 0.95);
+  --glass-light-border: rgba(255, 255, 255, 0.78);
+  --glass-light-rim: rgba(0, 32, 90, 0.1);
+  --glass-dark-bg: rgba(0, 23, 67, 0.68);
+  --glass-dark-border: rgba(255, 255, 255, 0.22);
+  --glass-blur: blur(16px) saturate(155%);
+  --glass-blur-subtle: blur(10px) saturate(140%);
 
-  /* Typography */
-  --font-display: "Playfair Display", Georgia, "Times New Roman", serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Radii, Shadows & Motion Curves */
+  --radius: 8px;
+  --radius-sm: 6px;
+  --radius-lg: 12px;
+  --shadow-xs: 0 1px 2px rgba(0, 32, 90, 0.04);
+  --shadow: 0 2px 10px rgba(0, 32, 90, 0.055), 0 1px 2px rgba(16, 24, 40, 0.03);
+  --shadow-hover: 0 10px 28px rgba(0, 32, 90, 0.095), 0 2px 6px rgba(16, 24, 40, 0.04);
+  --shadow-glass: 0 18px 44px rgba(0, 32, 90, 0.12), 0 2px 8px rgba(16, 24, 40, 0.05);
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --transition: 180ms var(--ease-out);
+
+  /* Architectural Typography System (Matched to Official TIMS Wordmark)
+     - Display: Barlow Semi Condensed (600/700)
+     - Body/UI: DM Sans (400/500/600/700)
+     - Tabular Data: IBM Plex Mono
+     - Marathi Content: Noto Sans Devanagari */
+  --font-display: "Barlow Semi Condensed", "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
-  --font-devanagari: "Noto Sans Devanagari", "Plus Jakarta Sans", sans-serif;
+  --font-devanagari: "Noto Sans Devanagari", "DM Sans", sans-serif;
 
-  /* Layout Rhythm */
+  /* Mobile-First Layout Rhythm (320px–430px primary baseline) */
   --container-max: 1240px;
-  --container-pad: 24px;
-  --section-py: 72px;
-  --header-height: 72px;
+  --container-pad: 16px;
+  --section-py: 48px;
+  --header-height: 60px;
+}
+
+@media (max-width: 359px) {
+  :root {
+    --container-pad: 14px;
+    --section-py: 42px;
+  }
+}
+
+@media (min-width: 431px) {
+  :root {
+    --container-pad: 20px;
+    --section-py: 56px;
+  }
+}
+
+@media (min-width: 601px) {
+  :root {
+    --container-pad: 24px;
+    --section-py: 68px;
+    --header-height: 64px;
+  }
+}
+
+@media (min-width: 992px) {
+  :root {
+    --glass-light-bg: rgba(255, 255, 255, 0.86);
+    --glass-light-bg-strong: rgba(255, 255, 255, 0.92);
+    --glass-dark-bg: rgba(0, 23, 67, 0.44);
+    --section-py: 80px;
+    --header-height: 76px;
+  }
 }
 
 /* Base Reset */
@@ -66,24 +123,32 @@ html {
   -webkit-text-size-adjust: 100%;
   background-color: var(--background);
   color: var(--text);
+  overflow-x: clip;
 }
 
 body {
   margin: 0;
   font-family: var(--font-sans);
   font-size: 1rem;
-  line-height: 1.65;
+  line-height: 1.62;
   color: var(--text);
   background-color: var(--background);
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: clip;
+  min-width: 0;
 }
 
 img,
 picture,
-svg {
+svg,
+iframe {
   display: block;
   max-width: 100%;
+}
+
+img {
+  height: auto;
 }
 
 button,
@@ -98,17 +163,32 @@ a {
   color: var(--primary);
   text-decoration: none;
   transition: color var(--transition);
+  overflow-wrap: break-word;
 }
 
 a:hover {
   color: var(--primary-hover);
 }
 
+/* Consistent Inline SVG Icon Geometry */
+[data-icon] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  line-height: 1;
+}
+
+.tims-icon {
+  display: block;
+  flex-shrink: 0;
+}
+
 /* Accessible Focus Rings */
 :focus-visible {
   outline: 2px solid var(--primary);
   outline-offset: 2px;
-  border-radius: 3px;
+  border-radius: 4px;
 }
 
 /* Skip Link for Keyboard Accessibility */
@@ -122,6 +202,7 @@ a:hover {
   color: var(--white);
   font-weight: 600;
   font-size: 0.875rem;
+  border-radius: var(--radius-sm);
 }
 
 .skip-link:focus {
@@ -130,7 +211,7 @@ a:hover {
   color: var(--white);
 }
 
-/* Typography Hierarchy */
+/* Mobile-First Architectural Typography Hierarchy */
 h1,
 h2,
 h3,
@@ -139,29 +220,33 @@ h5,
 h6 {
   margin: 0;
   color: var(--heading);
-  line-height: 1.2;
+  line-height: 1.18;
   text-wrap: balance;
+  overflow-wrap: break-word;
 }
 
 h1 {
   font-family: var(--font-display);
-  font-size: clamp(2.125rem, 3.6vw, 3.25rem);
+  font-size: clamp(1.75rem, 6vw, 3.625rem);
   font-weight: 700;
-  letter-spacing: -0.015em;
+  letter-spacing: -0.012em;
+  line-height: 1.08;
 }
 
 h2 {
   font-family: var(--font-display);
-  font-size: clamp(1.625rem, 2.5vw, 2.25rem);
+  font-size: clamp(1.4375rem, 4.2vw, 2.4375rem);
   font-weight: 700;
-  letter-spacing: -0.01em;
+  letter-spacing: -0.008em;
+  line-height: 1.14;
 }
 
 h3 {
-  font-family: var(--font-sans);
-  font-size: 1.125rem;
-  font-weight: 700;
-  line-height: 1.35;
+  font-family: var(--font-display);
+  font-size: clamp(1.125rem, 2.4vw, 1.375rem);
+  font-weight: 600;
+  line-height: 1.24;
+  letter-spacing: -0.004em;
 }
 
 h4 {
@@ -172,7 +257,8 @@ h4 {
 }
 
 p {
-  margin: 0 0 1rem;
+  margin: 0 0 0.95rem;
+  overflow-wrap: break-word;
 }
 
 p:last-child {
@@ -184,7 +270,15 @@ p:last-child {
   line-height: 1.75;
 }
 
-/* Utilities */
+[lang="mr"] h1,
+[lang="mr"] h2,
+[lang="mr"] h3,
+[lang="mr"] h4 {
+  font-family: var(--font-devanagari);
+  line-height: 1.32;
+}
+
+/* Mobile-First Layout Containers & Section Rhythm */
 .container {
   width: 100%;
   max-width: var(--container-max);
@@ -210,37 +304,39 @@ p:last-child {
 
 .section-header {
   max-width: 720px;
-  margin-bottom: 40px;
+  margin-bottom: 28px;
 }
 
 .section-header--split {
   max-width: none;
   display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 20px;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 16px;
 }
 
 .section-kicker {
-  display: block;
-  margin-bottom: 10px;
-  font-size: 0.8125rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 8px;
+  font-size: 0.78125rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
+  letter-spacing: 0.03em;
   color: var(--secondary);
 }
 
 .section-lead {
-  margin-top: 12px;
-  font-size: 1.0625rem;
-  line-height: 1.65;
+  margin-top: 10px;
+  font-size: 0.9375rem;
+  line-height: 1.64;
   color: var(--muted);
   max-width: 65ch;
 }
 
 .prose {
   max-width: 68ch;
+  min-width: 0;
 }
 
 .tabular-nums {
@@ -260,8 +356,67 @@ p:last-child {
   border: 0;
 }
 
+@media (min-width: 601px) {
+  body {
+    line-height: 1.65;
+  }
+
+  .section-header {
+    margin-bottom: 36px;
+  }
+
+  .section-header--split {
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .section-kicker {
+    font-size: 0.8125rem;
+    margin-bottom: 10px;
+  }
+
+  .section-lead {
+    margin-top: 12px;
+    font-size: 1.0625rem;
+    line-height: 1.68;
+  }
+}
+
+@media (min-width: 992px) {
+  .section-header {
+    margin-bottom: 44px;
+  }
+}
+
+/* Lightweight Compositor-Only Reveal Motion (Progressive Enhancement) */
+html.has-reveal-motion [data-reveal] {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 360ms var(--ease-out),
+    transform 420ms var(--ease-out);
+}
+
+html.has-reveal-motion [data-reveal="scale"] {
+  transform: translateY(8px) scale(0.99);
+}
+
+html.has-reveal-motion [data-reveal].is-revealed {
+  opacity: 1;
+  transform: none;
+}
+
 /* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
+  html.has-reveal-motion [data-reveal] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
   *,
   *::before,
   *::after {
@@ -269,13 +424,5 @@ p:last-child {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;
-  }
-}
-
-@media (max-width: 768px) {
-  :root {
-    --container-pad: 16px;
-    --section-py: 52px;
-    --header-height: 64px;
   }
 }

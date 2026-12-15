@@ -8,20 +8,51 @@
     <meta name="description" content="Online Fee Payment Desk at TIMS India, Pune. Pay admission and tuition fees securely via Razorpay or direct RTGS/NEFT transfer to Federal Bank or AU Small Finance Bank." />
     <meta property="og:title" content="Online Fee Payment Desk – TIMS India" />
     <meta property="og:description" content="Online Fee Payment Desk at TIMS India, Pune. Pay admission and tuition fees securely via Razorpay or direct RTGS/NEFT transfer to Federal Bank or AU Small Finance Bank." />
+    <meta property="og:url" content="https://www.timsindia.com/checkout/" />
+    <meta property="og:site_name" content="TIMS India" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Online Fee Payment Desk – TIMS India" />
+    <meta name="twitter:description" content="Online Fee Payment Desk at TIMS India, Pune. Pay admission and tuition fees securely via Razorpay or direct RTGS/NEFT transfer to Federal Bank or AU Small Finance Bank." />
     <link rel="canonical" href="https://www.timsindia.com/checkout/" />
 
+    <!-- Phase 2/3 Institutional Typography: Barlow Semi Condensed + DM Sans + IBM Plex Mono + Noto Sans Devanagari -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
     <link rel="stylesheet" href="/assets/css/design-system.css" />
     <link rel="stylesheet" href="/assets/css/components.css" />
     <link rel="stylesheet" href="/assets/css/pages.css" />
+    <script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  "itemListElement": [
+    {
+      "@type": "ListItem",
+      "position": 1,
+      "name": "Home",
+      "item": "https://www.timsindia.com/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 2,
+      "name": "Bank Details",
+      "item": "https://www.timsindia.com/bank-details/"
+    },
+    {
+      "@type": "ListItem",
+      "position": 3,
+      "name": "Online Fee Payment Desk",
+      "item": "https://www.timsindia.com/checkout/"
+    }
+  ]
+}
+    </script>
   </head>
   <body>
     <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -38,9 +69,13 @@
               <span class="page-hero__kicker">Modular Razorpay &amp; RTGS / NEFT Payment Portal</span>
               <h1 class="page-hero__title">Online Fee Payment Desk</h1>
               <p class="page-hero__lead">Settle your TIMS India admission or tuition fees securely using our official Razorpay link or verified Kothrud, Pune bank accounts.</p>
+              
             </div>
             <div class="page-hero__actions">
-          <a href="https://rzp.io/l/cust_FeesPayment" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">Launch Razorpay Portal</a>
+          <a href="https://rzp.io/l/cust_FeesPayment" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
+            <span>Launch Razorpay Portal</span>
+            <span data-icon="external-link" data-icon-size="14" aria-hidden="true"></span>
+          </a>
           <a href="/bank-details/" class="btn btn--outline btn--sm">RTGS / NEFT Table</a>
         </div>
           </div>
@@ -56,13 +91,16 @@
           <div data-component="payment-hub"></div>
 
           
-      <section class="page-cta-strip" aria-label="Admissions Action">
+      <section class="page-cta-strip" aria-label="Admissions Action" data-reveal>
         <div>
           <h2 class="page-cta-strip__title">Need Fee Breakup or Receipt Confirmation?</h2>
           <p class="page-cta-strip__sub">Email your transaction screenshot, student name, course, and academic year to admission@timsindia.com or call +91 97664 74925.</p>
         </div>
         <div class="page-cta-strip__actions">
-          <a href="/eligibility-check/" class="btn btn--primary">Check Eligibility</a>
+          <a href="/eligibility-check/" class="btn btn--primary">
+            <span>Check Eligibility</span>
+            <span data-icon="arrow-right" data-icon-size="15" aria-hidden="true"></span>
+          </a>
           <a href="/contact/" class="btn btn--outline">Contact Admissions</a>
           <a href="/checkout/" class="btn btn--secondary">Pay Fees Online</a>
         </div>
@@ -72,11 +110,13 @@
     </main>
 
     <div data-component="site-footer"></div>
+    <script src="/assets/js/icons.js" defer></script>
     <script src="/assets/js/site-config.js" defer></script>
     <script src="/assets/js/components.js" defer></script>
     <script src="/assets/js/payment/payment-config.js" defer></script>
     <script src="/assets/js/payment/payment-api-client.js" defer></script>
     <script src="/assets/js/payment/payment-status-view.js" defer></script>
     <script src="/assets/js/payment/payment-ui.js" defer></script>
+    <script src="/assets/js/pages.js" defer></script>
   </body>
 </html>

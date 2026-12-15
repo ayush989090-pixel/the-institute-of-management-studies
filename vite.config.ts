@@ -6,22 +6,47 @@ import type {Connect} from 'vite';
 import {defineConfig} from 'vite';
 
 function createStaticMpaMiddleware(staticRoot: string): Connect.NextHandleFunction {
+  const resolvedRoot = path.resolve(staticRoot);
   const redirects: Record<string, string> = {
     '/new-home': '/',
     '/new-home/': '/',
-    '/product/test': '/checkout/',
-    '/product/test/': '/checkout/',
-    '/product-category/uncategorized': '/checkout/',
-    '/product-category/uncategorized/': '/checkout/',
+    '/product/test': '/courses-2/',
+    '/product/test/': '/courses-2/',
+    '/product-category/uncategorized': '/courses-2/',
+    '/product-category/uncategorized/': '/courses-2/',
   };
+
+  function isWithinRoot(candidatePath: string): boolean {
+    const resolved = path.resolve(candidatePath);
+    return resolved.startsWith(resolvedRoot + path.sep);
+  }
 
   return (req, res, next) => {
     if (!req.url || (req.method !== 'GET' && req.method !== 'HEAD')) {
       return next();
     }
 
+    if (/(?:^|[\\/])\.\.(?:[\\/]|$)|%2e%2e|%252e%252e/i.test(req.url)) {
+      res.statusCode = 404;
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      return res.end('Not Found');
+    }
+
     const urlObj = new URL(req.url, 'http://localhost');
-    const pathname = decodeURIComponent(urlObj.pathname);
+    let pathname: string;
+    try {
+      pathname = decodeURIComponent(urlObj.pathname);
+    } catch {
+      res.statusCode = 400;
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      return res.end('Bad Request');
+    }
+
+    if (pathname.includes('..')) {
+      res.statusCode = 404;
+      res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+      return res.end('Not Found');
+    }
 
     if (
       pathname === '/' ||
@@ -41,13 +66,13 @@ function createStaticMpaMiddleware(staticRoot: string): Connect.NextHandleFuncti
     }
     if (pathname.startsWith('/course_language/')) {
       res.statusCode = 301;
-      res.setHeader('Location', '/#programmes');
+      res.setHeader('Location', '/courses-2/');
       return res.end();
     }
 
     if (pathname === '/404.html') {
-      const notFoundPath = path.join(staticRoot, '404.html');
-      if (fs.existsSync(notFoundPath)) {
+      const notFoundPath = path.resolve(resolvedRoot, '404.html');
+      if (isWithinRoot(notFoundPath) && fs.existsSync(notFoundPath)) {
         res.statusCode = 200;
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         return res.end(fs.readFileSync(notFoundPath, 'utf8'));
@@ -55,22 +80,30 @@ function createStaticMpaMiddleware(staticRoot: string): Connect.NextHandleFuncti
     }
 
     const cleanRel = pathname.replace(/^\/+|\/+$/g, '');
-    const candidateIndex = path.join(staticRoot, cleanRel, 'index.html');
-    if (cleanRel && fs.existsSync(candidateIndex)) {
-      res.statusCode = 200;
-      res.setHeader('Content-Type', 'text/html; charset=utf-8');
-      return res.end(fs.readFileSync(candidateIndex, 'utf8'));
-    }
+    if (cleanRel) {
+      const resolvedTarget = path.resolve(resolvedRoot, cleanRel);
+      if (!isWithinRoot(resolvedTarget)) {
+        res.statusCode = 404;
+        res.setHeader('Content-Type', 'text/plain; charset=utf-8');
+        return res.end('Not Found');
+      }
 
-    const directFile = path.join(staticRoot, cleanRel);
-    if (cleanRel && fs.existsSync(directFile) && fs.statSync(directFile).isFile()) {
-      return next();
+      const candidateIndex = path.resolve(resolvedTarget, 'index.html');
+      if (isWithinRoot(candidateIndex) && fs.existsSync(candidateIndex)) {
+        res.statusCode = 200;
+        res.setHeader('Content-Type', 'text/html; charset=utf-8');
+        return res.end(fs.readFileSync(candidateIndex, 'utf8'));
+      }
+
+      if (fs.existsSync(resolvedTarget) && fs.statSync(resolvedTarget).isFile()) {
+        return next();
+      }
     }
 
     const ext = path.extname(pathname).toLowerCase();
     if (!ext || ext === '.html') {
-      const notFoundPath = path.join(staticRoot, '404.html');
-      if (fs.existsSync(notFoundPath)) {
+      const notFoundPath = path.resolve(resolvedRoot, '404.html');
+      if (isWithinRoot(notFoundPath) && fs.existsSync(notFoundPath)) {
         res.statusCode = 404;
         res.setHeader('Content-Type', 'text/html; charset=utf-8');
         return res.end(fs.readFileSync(notFoundPath, 'utf8'));

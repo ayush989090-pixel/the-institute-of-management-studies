@@ -10,11 +10,20 @@
       name="description"
       content="The page you requested could not be found on TIMS India. Navigate to our homepage, academic programmes, student services, or admissions office."
     />
+    <meta property="og:title" content="Page Not Found (404) – TIMS India" />
+    <meta
+      property="og:description"
+      content="The page you requested could not be found on TIMS India. Navigate to our homepage, academic programmes, student services, or admissions office."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="TIMS India" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="canonical" href="https://www.timsindia.com/404.html" />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
       rel="stylesheet"
     />
 
@@ -36,9 +45,15 @@
           </p>
 
           <div class="utility-card__actions">
-            <a href="/" class="btn btn--primary">Return to Homepage</a>
+            <a href="/" class="btn btn--primary">
+              <span>Return to Homepage</span>
+              <span data-icon="arrow-right" data-icon-size="16" aria-hidden="true"></span>
+            </a>
             <a href="/contact/" class="btn btn--outline">Contact Admissions</a>
-            <a href="tel:+919766474925" class="btn btn--outline-subtle">Call +91 97664 74925</a>
+            <a href="tel:+919766474925" class="btn btn--outline-subtle">
+              <span data-icon="phone" data-icon-size="15" aria-hidden="true"></span>
+              <span class="tabular-nums">Call +91 97664 74925</span>
+            </a>
           </div>
 
           <ul class="utility-card__links" aria-label="Popular TIMS India destinations">
@@ -61,6 +76,7 @@
 
     <div data-component="site-footer"></div>
 
+    <script src="/assets/js/icons.js" defer></script>
     <script src="/assets/js/site-config.js" defer></script>
     <script src="/assets/js/components.js" defer></script>
   </body>

@@ -1,7 +1,8 @@
 /**
  * TIMS INDIA — HOMEPAGE INTERACTIVE CONTROLLER (VANILLA JS)
- * Handles programme category filtering + keyword search, NHM dossier lightbox,
- * and subtle metric counter motion (respecting prefers-reduced-motion).
+ * Handles programme category filtering + keyboard tab navigation + keyword search,
+ * accessible NHM dossier lightbox (using shared .is-locked body class),
+ * subtle metric counter motion, and reduced-motion-safe scroll reveals.
  */
 (function () {
   "use strict";
@@ -9,6 +10,7 @@
   function initProgrammeExplorer() {
     const filterButtons = Array.from(document.querySelectorAll("[data-programme-filter]"));
     const searchInput = document.getElementById("programme-search");
+    const clearBtn = document.getElementById("programme-search-clear");
     const cards = Array.from(document.querySelectorAll("[data-programme-category]"));
     const emptyState = document.getElementById("programmes-empty");
     const statusEl = document.getElementById("programmes-filter-status");
@@ -34,20 +36,46 @@
       if (emptyState) {
         emptyState.hidden = visibleCount > 0;
       }
+      if (clearBtn) {
+        clearBtn.hidden = q.length === 0;
+      }
       if (statusEl) {
         statusEl.textContent = `Showing ${visibleCount} academic programme pathway${visibleCount === 1 ? "" : "s"}`;
       }
     }
 
-    filterButtons.forEach((button) => {
+    function activateTab(button, moveFocus) {
+      activeCategory = button.getAttribute("data-programme-filter") || "all";
+      filterButtons.forEach((btn) => {
+        const isActive = btn === button;
+        btn.classList.toggle("is-active", isActive);
+        btn.setAttribute("aria-selected", String(isActive));
+        btn.setAttribute("tabindex", isActive ? "0" : "-1");
+      });
+      if (moveFocus) {
+        button.focus();
+      }
+      applyFilter();
+    }
+
+    filterButtons.forEach((button, index) => {
+      button.setAttribute("tabindex", button.classList.contains("is-active") ? "0" : "-1");
+
       button.addEventListener("click", () => {
-        activeCategory = button.getAttribute("data-programme-filter") || "all";
-        filterButtons.forEach((btn) => {
-          const isActive = btn === button;
-          btn.classList.toggle("is-active", isActive);
-          btn.setAttribute("aria-selected", String(isActive));
-        });
-        applyFilter();
+        activateTab(button, false);
+      });
+
+      button.addEventListener("keydown", (e) => {
+        let nextIndex = -1;
+        if (e.key === "ArrowRight") nextIndex = (index + 1) % filterButtons.length;
+        else if (e.key === "ArrowLeft") nextIndex = (index - 1 + filterButtons.length) % filterButtons.length;
+        else if (e.key === "Home") nextIndex = 0;
+        else if (e.key === "End") nextIndex = filterButtons.length - 1;
+
+        if (nextIndex !== -1) {
+          e.preventDefault();
+          activateTab(filterButtons[nextIndex], true);
+        }
       });
     });
 
@@ -57,6 +85,15 @@
         applyFilter();
       });
     }
+
+    if (clearBtn && searchInput) {
+      clearBtn.addEventListener("click", () => {
+        searchInput.value = "";
+        query = "";
+        applyFilter();
+        searchInput.focus();
+      });
+    }
   }
 
   function initDossierModal() {
@@ -64,13 +101,26 @@
     const modal = document.getElementById("outcome-dossier-modal");
     if (!openBtn || !modal) return;
 
+    const dialog = modal.querySelector(".dossier-modal__dialog");
     const closeTriggers = modal.querySelectorAll("[data-modal-close]");
 
+    function getFocusableElements() {
+      if (!dialog) return [];
+      return Array.from(
+        dialog.querySelectorAll(
+          'button:not([disabled]), a[href], input:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )
+      );
+    }
+
     function openModal() {
+      modal.inert = false;
+      modal.removeAttribute("inert");
       modal.classList.add("is-open");
       modal.setAttribute("aria-hidden", "false");
-      document.body.style.overflow = "hidden";
-      const closeBtn = modal.querySelector(".mobile-drawer__close");
+      document.documentElement.classList.add("is-locked");
+      document.body.classList.add("is-locked");
+      const closeBtn = modal.querySelector("[data-modal-close].mobile-drawer__close") || modal.querySelector(".mobile-drawer__close");
       if (closeBtn) closeBtn.focus();
     }
 
@@ -78,14 +128,37 @@
       if (!modal.classList.contains("is-open")) return;
       modal.classList.remove("is-open");
       modal.setAttribute("aria-hidden", "true");
-      document.body.style.overflow = "";
+      modal.inert = true;
+      document.documentElement.classList.remove("is-locked");
+      document.body.classList.remove("is-locked");
       openBtn.focus();
     }
 
     openBtn.addEventListener("click", openModal);
     closeTriggers.forEach((el) => el.addEventListener("click", closeModal));
+
     document.addEventListener("keydown", (e) => {
-      if (e.key === "Escape") closeModal();
+      if (!modal.classList.contains("is-open")) return;
+
+      if (e.key === "Escape") {
+        closeModal();
+        return;
+      }
+
+      if (e.key === "Tab") {
+        const focusable = getFocusableElements();
+        if (!focusable.length) return;
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
     });
   }
 
@@ -107,7 +180,7 @@
           const suffix = el.getAttribute("data-counter-suffix") || "";
           if (!target) return;
 
-          const duration = 650;
+          const duration = 620;
           const start = performance.now();
 
           function tick(now) {
@@ -123,15 +196,50 @@
           requestAnimationFrame(tick);
         });
       },
-      { threshold: 0.35 }
+      { threshold: 0.3 }
     );
 
     counters.forEach((el) => observer.observe(el));
+  }
+
+  function initScrollReveals() {
+    const revealEls = Array.from(document.querySelectorAll("[data-reveal]"));
+    if (!revealEls.length) return;
+
+    const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if (reducedMotion || !("IntersectionObserver" in window)) {
+      revealEls.forEach((el) => el.classList.add("is-revealed"));
+      return;
+    }
+
+    document.documentElement.classList.add("has-reveal-motion");
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-revealed");
+          observer.unobserve(entry.target);
+        });
+      },
+      { threshold: 0.08, rootMargin: "0px 0px -24px 0px" }
+    );
+
+    const vh = window.innerHeight || 800;
+    revealEls.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top < vh * 0.94) {
+        el.classList.add("is-revealed");
+      } else {
+        observer.observe(el);
+      }
+    });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     initProgrammeExplorer();
     initDossierModal();
     initVerifiedCounters();
+    initScrollReveals();
   });
 })();
