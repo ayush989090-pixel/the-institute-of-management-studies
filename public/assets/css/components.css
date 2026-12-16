@@ -1507,6 +1507,46 @@ body.is-locked .whatsapp-fab {
   animation: timsMarqueeScroll var(--marquee-duration, 42s) linear infinite;
 }
 
+.tims-marquee.is-js-marquee .tims-marquee__track {
+  animation: none;
+}
+
+.tims-marquee.is-interactive .tims-marquee__viewport {
+  cursor: grab;
+  touch-action: pan-y;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.tims-marquee.is-interactive img,
+.tims-marquee.is-interactive a {
+  -webkit-user-drag: none;
+}
+
+.tims-marquee.is-interactive a {
+  cursor: pointer;
+}
+
+body.is-marquee-dragging {
+  cursor: grabbing !important;
+  -webkit-user-select: none !important;
+  user-select: none !important;
+}
+
+.tims-marquee.is-interactive.is-dragging .tims-marquee__viewport,
+.tims-marquee.is-interactive.is-dragging .tims-marquee__viewport * {
+  cursor: grabbing !important;
+}
+
+.tims-marquee.is-dragging .programme-marquee__card:hover,
+.tims-marquee.is-dragging .logo-marquee__tile:hover {
+  transform: none;
+}
+
+.tims-marquee.is-dragging .campus-marquee__card:hover .campus-marquee__img {
+  transform: none;
+}
+
 .tims-marquee--reverse .tims-marquee__track {
   animation-direction: reverse;
 }

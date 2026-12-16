@@ -886,10 +886,494 @@
     window.addEventListener("resize", () => wraps.forEach(updateWrap), { passive: true });
   }
 
+  /* ---------- 4. Interactive Seamless Marquee Controller ---------- */
+  function initMarquees() {
+    const marquees = Array.from(document.querySelectorAll(".tims-marquee"));
+    if (!marquees.length) return;
+
+    const reducedMotionMq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let lastInputWasKeyboard = false;
+
+    document.addEventListener(
+      "keydown",
+      (e) => {
+        if (
+          e.key === "Tab" ||
+          e.key === "Enter" ||
+          e.key === " " ||
+          e.key.startsWith("Arrow")
+        ) {
+          lastInputWasKeyboard = true;
+        }
+      },
+      true
+    );
+
+    document.addEventListener(
+      "pointerdown",
+      () => {
+        lastInputWasKeyboard = false;
+      },
+      true
+    );
+
+    function parseDurationSeconds(el) {
+      const raw = window.getComputedStyle(el).getPropertyValue("--marquee-duration").trim();
+      if (!raw) return 42;
+      if (raw.endsWith("ms")) {
+        const ms = parseFloat(raw);
+        return Number.isFinite(ms) && ms > 0 ? ms / 1000 : 42;
+      }
+      const sec = parseFloat(raw);
+      return Number.isFinite(sec) && sec > 0 ? sec : 42;
+    }
+
+    function wrapOffset(value, period) {
+      if (!period || period <= 0) return 0;
+      let res = value % period;
+      if (res > 0) res -= period;
+      if (Object.is(res, -0)) res = 0;
+      return res;
+    }
+
+    marquees.forEach((marquee) => {
+      const viewport = marquee.querySelector(".tims-marquee__viewport");
+      const track = marquee.querySelector(".tims-marquee__track");
+      const firstGroup = track ? track.querySelector(".tims-marquee__group") : null;
+      if (!viewport || !track || !firstGroup) return;
+
+      const direction = marquee.classList.contains("tims-marquee--reverse") ? 1 : -1;
+
+      let period = 0;
+      let baseSpeed = 0;
+      let currentSpeed = 0;
+      let offset = 0;
+      let inertiaVx = 0;
+
+      let isHovered = false;
+      let isFocusPaused = false;
+      let isPointerDown = false;
+      let isDragging = false;
+      let activePointerId = null;
+      let activePointerType = "mouse";
+      let startX = 0;
+      let startY = 0;
+      let lastX = 0;
+      let lastMoveTime = 0;
+      let dragVelocity = 0;
+      let gestureAxis = null;
+      let dragStartScrollLeft = 0;
+      let suppressNextClick = false;
+      let suppressResetTimer = null;
+      let resumeCooldownUntil = 0;
+      let rafId = 0;
+      let lastFrameTime = 0;
+
+      function ensureCoverage() {
+        if (reducedMotionMq.matches || period <= 0) return;
+        const vpWidth = viewport.clientWidth || 0;
+        if (!vpWidth) return;
+
+        const existingClones = track.querySelectorAll('[data-marquee-extra-clone="true"]');
+        const neededGroups = Math.max(2, Math.ceil(vpWidth / period) + 1);
+        const currentGroups = track.children.length;
+
+        if (currentGroups < neededGroups) {
+          for (let i = currentGroups; i < neededGroups; i++) {
+            const clone = firstGroup.cloneNode(true);
+            clone.setAttribute("aria-hidden", "true");
+            clone.setAttribute("data-marquee-clone", "true");
+            clone.setAttribute("data-marquee-extra-clone", "true");
+            clone.querySelectorAll("a, button, input, [tabindex]").forEach((el) => {
+              el.setAttribute("tabindex", "-1");
+            });
+            track.appendChild(clone);
+          }
+        } else if (currentGroups > neededGroups && existingClones.length > 0) {
+          const excess = Math.min(existingClones.length, currentGroups - neededGroups);
+          for (let i = 0; i < excess; i++) {
+            existingClones[existingClones.length - 1 - i].remove();
+          }
+        }
+      }
+
+      function measure() {
+        if (reducedMotionMq.matches) {
+          const canScroll = viewport.scrollWidth > viewport.clientWidth + 2;
+          marquee.classList.remove("is-js-marquee");
+          marquee.classList.toggle("is-interactive", canScroll);
+          track.style.transform = "";
+          period = 0;
+          baseSpeed = 0;
+          currentSpeed = 0;
+          return;
+        }
+
+        const prevPeriod = period;
+        const nextPeriod = firstGroup.getBoundingClientRect().width;
+        const durationSec = parseDurationSeconds(marquee);
+
+        if (nextPeriod > 0) {
+          period = nextPeriod;
+          baseSpeed = period / durationSec;
+
+          if (prevPeriod > 0 && Math.abs(prevPeriod - period) > 0.5) {
+            offset = (offset / prevPeriod) * period;
+          } else if (prevPeriod === 0 && direction === 1 && offset === 0) {
+            offset = -period * 0.5;
+          }
+
+          offset = wrapOffset(offset, period);
+          if (currentSpeed === 0 && !isHovered && !isPointerDown && !isFocusPaused) {
+            currentSpeed = baseSpeed;
+          }
+          ensureCoverage();
+          track.style.transform = `translate3d(${offset.toFixed(3)}px, 0, 0)`;
+        }
+
+        marquee.classList.add("is-js-marquee", "is-interactive");
+      }
+
+      function applyTransform() {
+        if (reducedMotionMq.matches || period <= 0) return;
+        offset = wrapOffset(offset, period);
+        track.style.transform = `translate3d(${offset.toFixed(3)}px, 0, 0)`;
+      }
+
+      function clearDraggingState() {
+        isPointerDown = false;
+        isDragging = false;
+        activePointerId = null;
+        gestureAxis = null;
+        marquee.classList.remove("is-dragging");
+        document.body.classList.remove("is-marquee-dragging");
+      }
+
+      function updateHoverFromCoords(clientX, clientY) {
+        if (activePointerType === "touch") {
+          isHovered = false;
+          return;
+        }
+        const rect = marquee.getBoundingClientRect();
+        isHovered =
+          clientX >= rect.left &&
+          clientX <= rect.right &&
+          clientY >= rect.top &&
+          clientY <= rect.bottom;
+      }
+
+      function syncLoopState() {
+        measure();
+        if (reducedMotionMq.matches) {
+          if (rafId) {
+            cancelAnimationFrame(rafId);
+            rafId = 0;
+          }
+          return;
+        }
+        if (!rafId) {
+          lastFrameTime = performance.now();
+          rafId = window.requestAnimationFrame(tick);
+        }
+      }
+
+      function tick(now) {
+        if (reducedMotionMq.matches) {
+          rafId = 0;
+          return;
+        }
+
+        const rawDt = lastFrameTime ? now - lastFrameTime : 16.67;
+        lastFrameTime = now;
+        const dt = Math.min(Math.max(rawDt, 0), 64);
+
+        if (document.hidden || period <= 0) {
+          rafId = window.requestAnimationFrame(tick);
+          return;
+        }
+
+        if (!isDragging && Math.abs(inertiaVx) > 0.01) {
+          offset = wrapOffset(offset + inertiaVx * dt, period);
+          inertiaVx *= Math.pow(0.92, dt / 16.67);
+          if (Math.abs(inertiaVx) <= 0.01) {
+            inertiaVx = 0;
+          }
+          track.style.transform = `translate3d(${offset.toFixed(3)}px, 0, 0)`;
+        }
+
+        const shouldPause =
+          isHovered ||
+          isPointerDown ||
+          isFocusPaused ||
+          Math.abs(inertiaVx) > 0.01 ||
+          now < resumeCooldownUntil;
+
+        const targetSpeed = shouldPause ? 0 : baseSpeed;
+
+        if (isPointerDown) {
+          currentSpeed = 0;
+        } else if (targetSpeed === 0) {
+          const decel = 1 - Math.exp(-dt * 0.022);
+          currentSpeed += (0 - currentSpeed) * decel;
+          if (currentSpeed < 0.4) currentSpeed = 0;
+        } else {
+          const accel = 1 - Math.exp(-dt * 0.006);
+          currentSpeed += (targetSpeed - currentSpeed) * accel;
+          if (Math.abs(targetSpeed - currentSpeed) < 0.25) currentSpeed = targetSpeed;
+        }
+
+        if (currentSpeed > 0 && !isDragging) {
+          offset = wrapOffset(offset + direction * currentSpeed * (dt / 1000), period);
+          track.style.transform = `translate3d(${offset.toFixed(3)}px, 0, 0)`;
+        }
+
+        rafId = window.requestAnimationFrame(tick);
+      }
+
+      /* Prevent native HTML5 image/link ghost dragging */
+      marquee.addEventListener("dragstart", (e) => {
+        e.preventDefault();
+      });
+
+      /* Suppress synthetic click strictly after an actual drag gesture */
+      marquee.addEventListener(
+        "click",
+        (e) => {
+          if (suppressNextClick) {
+            e.preventDefault();
+            e.stopPropagation();
+            suppressNextClick = false;
+            if (suppressResetTimer) {
+              clearTimeout(suppressResetTimer);
+              suppressResetTimer = null;
+            }
+          }
+        },
+        true
+      );
+
+      /* Pause on Hover / Resume on Leave (mouse & pen only) */
+      marquee.addEventListener("pointerenter", (e) => {
+        if (e.pointerType === "touch") return;
+        isHovered = true;
+      });
+
+      marquee.addEventListener("pointermove", (e) => {
+        if (e.pointerType === "touch") return;
+        if (!isHovered) isHovered = true;
+      });
+
+      marquee.addEventListener("pointerleave", (e) => {
+        if (e.pointerType === "touch") return;
+        isHovered = false;
+      });
+
+      /* Keyboard Focus Pause + Bring Focused Item Into View */
+      marquee.addEventListener("focusin", (e) => {
+        const target = e.target;
+        const isKeyboard =
+          lastInputWasKeyboard ||
+          (target && typeof target.matches === "function" && target.matches(":focus-visible"));
+        if (!isKeyboard) return;
+
+        isFocusPaused = true;
+        if (!reducedMotionMq.matches && period > 0 && target && marquee.contains(target)) {
+          const vpRect = viewport.getBoundingClientRect();
+          const itemRect = target.getBoundingClientRect();
+          if (itemRect.left < vpRect.left + 12) {
+            offset = wrapOffset(offset + (vpRect.left + 20 - itemRect.left), period);
+            applyTransform();
+          } else if (itemRect.right > vpRect.right - 12) {
+            offset = wrapOffset(offset - (itemRect.right - (vpRect.right - 20)), period);
+            applyTransform();
+          }
+        }
+      });
+
+      marquee.addEventListener("focusout", (e) => {
+        if (!e.relatedTarget || !marquee.contains(e.relatedTarget)) {
+          isFocusPaused = false;
+        }
+      });
+
+      /* Trackpad / Mouse Horizontal Wheel Support (never blocks vertical page scroll) */
+      viewport.addEventListener(
+        "wheel",
+        (e) => {
+          if (reducedMotionMq.matches || period <= 0) return;
+          if (Math.abs(e.deltaX) > Math.abs(e.deltaY) && Math.abs(e.deltaX) > 1) {
+            e.preventDefault();
+            inertiaVx = 0;
+            currentSpeed = 0;
+            offset = wrapOffset(offset - e.deltaX, period);
+            applyTransform();
+            resumeCooldownUntil = performance.now() + 650;
+          }
+        },
+        { passive: false }
+      );
+
+      /* Pointer Down -> Mouse Drag OR Touch Horizontal Swipe */
+      viewport.addEventListener("pointerdown", (e) => {
+        if (e.pointerType === "mouse" && e.button !== 0) return;
+        if (reducedMotionMq.matches && viewport.scrollWidth <= viewport.clientWidth + 2) return;
+
+        suppressNextClick = false;
+        if (suppressResetTimer) {
+          clearTimeout(suppressResetTimer);
+          suppressResetTimer = null;
+        }
+
+        activePointerId = e.pointerId;
+        activePointerType = e.pointerType || "mouse";
+        isPointerDown = true;
+        isDragging = false;
+        gestureAxis = null;
+        startX = e.clientX;
+        startY = e.clientY;
+        lastX = e.clientX;
+        lastMoveTime = performance.now();
+        dragVelocity = 0;
+        inertiaVx = 0;
+        currentSpeed = 0;
+        dragStartScrollLeft = viewport.scrollLeft;
+
+        if (activePointerType === "touch") {
+          isHovered = false;
+        }
+      });
+
+      /* Keep horizontal touch swipes smooth on mobile while leaving vertical page scroll untouched */
+      viewport.addEventListener(
+        "touchmove",
+        (e) => {
+          if (isPointerDown && gestureAxis === "x" && e.cancelable) {
+            e.preventDefault();
+          }
+        },
+        { passive: false }
+      );
+
+      window.addEventListener("pointermove", (e) => {
+        if (!isPointerDown || e.pointerId !== activePointerId) return;
+
+        const now = performance.now();
+        const totalDx = e.clientX - startX;
+        const totalDy = e.clientY - startY;
+        const dx = e.clientX - lastX;
+
+        if (!gestureAxis) {
+          if (Math.abs(totalDx) <= 6 && Math.abs(totalDy) <= 6) {
+            return;
+          }
+          gestureAxis =
+            activePointerType === "touch" && Math.abs(totalDy) > Math.abs(totalDx) ? "y" : "x";
+        }
+
+        if (gestureAxis === "y") {
+          clearDraggingState();
+          return;
+        }
+
+        if (!isDragging) {
+          isDragging = true;
+          marquee.classList.add("is-dragging");
+          if (activePointerType !== "touch") {
+            document.body.classList.add("is-marquee-dragging");
+          }
+        }
+
+        if (reducedMotionMq.matches) {
+          viewport.scrollLeft = dragStartScrollLeft - totalDx;
+        } else if (period > 0) {
+          const dtMove = Math.max(now - lastMoveTime, 6);
+          const instVx = dx / dtMove;
+          dragVelocity = dragVelocity * 0.65 + instVx * 0.35;
+          offset = wrapOffset(offset + dx, period);
+          applyTransform();
+        }
+
+        lastX = e.clientX;
+        lastMoveTime = now;
+      });
+
+      function finishPointer(e, wasCancelled) {
+        if (!isPointerDown || e.pointerId !== activePointerId) return;
+
+        const wasDragging = isDragging;
+        const pointerType = activePointerType;
+        const target = e.target;
+
+        clearDraggingState();
+
+        if (wasDragging) {
+          suppressNextClick = true;
+          if (suppressResetTimer) clearTimeout(suppressResetTimer);
+          suppressResetTimer = setTimeout(() => {
+            suppressNextClick = false;
+            suppressResetTimer = null;
+          }, 120);
+
+          if (!wasCancelled && !reducedMotionMq.matches && period > 0) {
+            const sinceLastMove = performance.now() - lastMoveTime;
+            if (sinceLastMove < 90 && Math.abs(dragVelocity) > 0.04) {
+              inertiaVx = Math.max(-2.2, Math.min(2.2, dragVelocity));
+            }
+          }
+          resumeCooldownUntil = performance.now() + 650;
+        } else if (!wasCancelled && pointerType === "touch") {
+          const isInteractiveLink =
+            target && typeof target.closest === "function" && target.closest("a[href], button");
+          if (!isInteractiveLink) {
+            resumeCooldownUntil = performance.now() + 900;
+          }
+        }
+
+        if (pointerType !== "touch") {
+          updateHoverFromCoords(e.clientX, e.clientY);
+        } else {
+          isHovered = false;
+        }
+      }
+
+      window.addEventListener("pointerup", (e) => finishPointer(e, false));
+      window.addEventListener("pointercancel", (e) => finishPointer(e, true));
+
+      /* Re-measure seamlessly across font loading, image decoding, and viewport resizes */
+      if ("ResizeObserver" in window) {
+        const ro = new ResizeObserver(() => {
+          measure();
+        });
+        ro.observe(firstGroup);
+        ro.observe(viewport);
+      }
+
+      window.addEventListener("resize", measure, { passive: true });
+      if (document.fonts && document.fonts.ready) {
+        document.fonts.ready.then(measure).catch(() => {});
+      }
+
+      if (reducedMotionMq.addEventListener) {
+        reducedMotionMq.addEventListener("change", syncLoopState);
+      } else if (reducedMotionMq.addListener) {
+        reducedMotionMq.addListener(syncLoopState);
+      }
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden) {
+          lastFrameTime = performance.now();
+        }
+      });
+
+      syncLoopState();
+    });
+  }
+
   document.addEventListener("DOMContentLoaded", () => {
     renderHeader();
     renderFooter();
     initAccordions();
     initTableScrollHints();
+    initMarquees();
   });
 })();
