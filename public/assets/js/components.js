@@ -67,6 +67,7 @@
       '<path d="M15 3h6v6"/><path d="M10 14 21 3"/><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>',
     "arrow-right": '<path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>',
     "arrow-up-right": '<path d="M7 7h10v10"/><path d="M7 17 17 7"/>',
+    "arrow-up": '<path d="m5 12 7-7 7 7"/><path d="M12 19V5"/>',
     "x": '<path d="M18 6 6 18"/><path d="m6 6 12 12"/>',
     "map-pin":
       '<path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0"/><circle cx="12" cy="10" r="3"/>',
@@ -695,23 +696,95 @@
     });
   }
 
-  /* ---------- 2. Minimal Institutional Copyright Bar & Floating WhatsApp Desk ---------- */
+  /* ---------- 2. Institutional Footer (Restored Links + Back to Top + Copyright Bar) & Floating WhatsApp Desk ---------- */
+  function renderFooterLinksGroup(heading, links) {
+    const itemsHtml = links
+      .map((link) => {
+        const isExt = Boolean(link.external) || /^https?:\/\//i.test(link.href || "");
+        const active = !isExt && isPathActive(link.href, link.href === "/");
+        const activeAttrs = active ? ' class="site-footer__link is-active" aria-current="page"' : ' class="site-footer__link"';
+        const extAttrs = isExt ? ' target="_blank" rel="noopener noreferrer"' : "";
+        return `
+          <li>
+            <a href="${link.href}"${activeAttrs}${extAttrs}>
+              <span>${link.label}</span>
+              ${isExt ? icon("external-link", 12, "site-footer__ext") : ""}
+            </a>
+          </li>
+        `;
+      })
+      .join("");
+
+    return `
+      <div class="site-footer__col">
+        <h2 class="site-footer__heading">${heading}</h2>
+        <ul class="site-footer__list">
+          ${itemsHtml}
+        </ul>
+      </div>
+    `;
+  }
+
   function renderFooter() {
     const mount = document.querySelector('[data-component="site-footer"]');
     if (!mount) return;
 
+    const featureLinks = Array.isArray(CONFIG.footer && CONFIG.footer.featureLinks)
+      ? CONFIG.footer.featureLinks
+      : [];
+    const popularCourses = Array.isArray(CONFIG.footer && CONFIG.footer.popularCourses)
+      ? CONFIG.footer.popularCourses
+      : [];
+
+    const instituteLinks = featureLinks.slice(0, 6);
+    const remainingFeatureLinks = featureLinks.slice(6);
+    const serviceLinks = [
+      ...remainingFeatureLinks,
+      { label: "Eligibility Check", href: "/eligibility-check/" },
+      { label: "Academic Section", href: "/academic-section/" },
+      { label: "Bank Details (RTGS / NEFT)", href: "/bank-details/" },
+      { label: "Pay Online (Razorpay)", href: CONFIG.payments.razorpayPaymentLink, external: true },
+    ];
+
     mount.innerHTML = `
       <footer class="site-footer" role="contentinfo">
-        <div class="container site-footer__inner">
-          <p class="site-footer__copy">
-            Copyright &copy; 2024 TIMS INDIA <span class="site-footer__sep" aria-hidden="true">|</span> Created &amp; Crafted By
-            <a
-              href="https://www.conzex.com/"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="site-footer__credit"
-            >ConZex&trade; INDIA</a>
-          </p>
+        <div class="site-footer__main">
+          <div class="container">
+            <nav class="site-footer__grid" aria-label="Footer Navigation">
+              ${renderFooterLinksGroup("Institute &amp; About", instituteLinks)}
+              ${renderFooterLinksGroup("Academic Programmes", popularCourses)}
+              ${renderFooterLinksGroup("Student Corner &amp; Services", serviceLinks)}
+            </nav>
+          </div>
+        </div>
+
+        <div class="site-footer__backtop" id="tims-back-to-top-wrap" hidden>
+          <div class="container site-footer__backtop-inner">
+            <button
+              type="button"
+              class="back-to-top-btn"
+              id="tims-back-to-top"
+              aria-label="Back to Top"
+              hidden
+            >
+              ${icon("arrow-up", 15)}
+              <span>Back to Top</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="site-footer__bottom">
+          <div class="container site-footer__inner">
+            <p class="site-footer__copy">
+              Copyright &copy; 2024 TIMS INDIA <span class="site-footer__sep" aria-hidden="true">|</span> Created &amp; Crafted By
+              <a
+                href="https://www.conzex.com/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="site-footer__credit"
+              >CONZEX GLOBAL</a>
+            </p>
+          </div>
         </div>
       </footer>
 
@@ -727,6 +800,45 @@
         <span class="whatsapp-fab__label">WhatsApp</span>
       </a>
     `;
+
+    initBackToTop();
+  }
+
+  function initBackToTop() {
+    const wrap = document.getElementById("tims-back-to-top-wrap");
+    const btn = document.getElementById("tims-back-to-top");
+    if (!wrap || !btn) return;
+
+    const SCROLL_THRESHOLD = 240;
+    let ticking = false;
+
+    function syncVisibility() {
+      const scrolled = (window.scrollY || window.pageYOffset || 0) > SCROLL_THRESHOLD;
+      wrap.hidden = !scrolled;
+      btn.hidden = !scrolled;
+      ticking = false;
+    }
+
+    syncVisibility();
+
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (!ticking) {
+          ticking = true;
+          window.requestAnimationFrame(syncVisibility);
+        }
+      },
+      { passive: true }
+    );
+
+    btn.addEventListener("click", () => {
+      const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      window.scrollTo({
+        top: 0,
+        behavior: reducedMotion ? "auto" : "smooth",
+      });
+    });
   }
 
   /* ---------- 3. Shared Accordion & Responsive Table Scroll Hint ---------- */

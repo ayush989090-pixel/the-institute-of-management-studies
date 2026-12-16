@@ -1942,7 +1942,7 @@ function buildPlacementsPage() {
           <div class="logo-marquee__tile">
             <img src="${src}" alt="${
               isClone ? "" : `TIMS India Placement &amp; Alumni Organization ${startIdx + idx + 1}`
-            }" width="140" height="60" loading="lazy" decoding="async" />
+            }" width="140" height="60" loading="eager" decoding="async" />
           </div>`
           )
           .join("")}
