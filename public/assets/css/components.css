@@ -106,7 +106,7 @@
   align-items: center;
   justify-content: space-between;
   gap: 16px;
-  min-height: 62px;
+  min-height: 70px;
 }
 
 .masthead-brand {
@@ -120,7 +120,7 @@
 
 .masthead-brand__logo {
   display: block;
-  height: 44px;
+  height: 52px;
   width: auto;
   max-width: 100%;
   object-fit: contain;
@@ -288,7 +288,7 @@ body.is-locked {
   justify-content: space-between;
   gap: 12px;
   padding: 12px 16px;
-  min-height: 60px;
+  min-height: 64px;
   border-bottom: 1px solid var(--border);
   background-color: var(--white);
   position: sticky;
@@ -303,9 +303,9 @@ body.is-locked {
 }
 
 .mobile-drawer__logo {
-  height: 30px;
+  height: 38px;
   width: auto;
-  max-width: 175px;
+  max-width: 195px;
   object-fit: contain;
 }
 
@@ -1372,25 +1372,23 @@ a.btn--instagram:hover,
 
 .site-footer__inner {
   display: flex;
-  align-items: center;
+  flex-direction: column;
+  align-items: flex-start;
   justify-content: center;
-  text-align: center;
-  /* Horizontal clearance keeps floating WhatsApp FAB clear on 320px–991px without making footer tall */
-  padding-inline: max(68px, var(--container-pad));
+  gap: 4px;
+  text-align: left;
+  /* Right clearance keeps floating WhatsApp FAB clear on 320px–991px without clipping */
+  padding-left: var(--container-pad);
+  padding-right: max(70px, var(--container-pad));
 }
 
-.site-footer__copy {
+.site-footer__copy,
+.site-footer__credits {
   margin: 0;
   font-size: 0.78125rem;
   font-weight: 500;
   line-height: 1.55;
   color: var(--text);
-  text-wrap: balance;
-}
-
-.site-footer__sep {
-  margin-inline: 5px;
-  color: var(--border-strong);
 }
 
 .site-footer__credit {
@@ -2023,6 +2021,14 @@ body.is-marquee-dragging {
 
 /* Ultra-Compact Phones (320px – 359px) */
 @media (max-width: 359px) {
+  .masthead__inner {
+    min-height: 68px;
+  }
+
+  .masthead-brand__logo {
+    height: 48px;
+  }
+
   .payment-panel {
     padding: 18px 14px;
   }
@@ -2043,6 +2049,14 @@ body.is-marquee-dragging {
 
 /* Tier 2: Large Phones (431px+) */
 @media (min-width: 431px) {
+  .masthead__inner {
+    min-height: 72px;
+  }
+
+  .masthead-brand__logo {
+    height: 54px;
+  }
+
   .payment-panel {
     padding: 24px 20px;
   }
@@ -2055,7 +2069,11 @@ body.is-marquee-dragging {
 /* Tier 3: Tablets (601px – 991px) */
 @media (min-width: 601px) {
   .masthead__inner {
-    min-height: 64px;
+    min-height: 78px;
+  }
+
+  .masthead-brand__logo {
+    height: 58px;
   }
 
   .mobile-drawer__backdrop {
@@ -2165,8 +2183,23 @@ body.is-marquee-dragging {
     min-height: 34px;
   }
 
-  .site-footer__copy {
+  .site-footer__inner {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px 24px;
+    text-align: left;
+    padding-left: var(--container-pad);
+    padding-right: max(76px, var(--container-pad));
+  }
+
+  .site-footer__copy,
+  .site-footer__credits {
     font-size: 0.8125rem;
+  }
+
+  .site-footer__credits {
+    text-align: right;
   }
 }
 
@@ -2185,7 +2218,7 @@ body.is-marquee-dragging {
   }
 
   .masthead__inner {
-    min-height: 76px;
+    min-height: 82px;
     gap: 12px;
   }
 
@@ -2194,7 +2227,7 @@ body.is-marquee-dragging {
   }
 
   .masthead-brand__logo {
-    height: 36px;
+    height: 48px;
     max-width: none;
   }
 
@@ -2647,11 +2680,12 @@ body.is-marquee-dragging {
 /* Tier 5: Wide Desktop (1181px+) */
 @media (min-width: 1181px) {
   .masthead__inner {
+    min-height: 88px;
     gap: 20px;
   }
 
   .masthead-brand__logo {
-    height: 42px;
+    height: 58px;
   }
 
   .masthead-nav__list {

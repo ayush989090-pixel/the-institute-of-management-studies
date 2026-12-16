@@ -775,8 +775,9 @@
 
         <div class="site-footer__bottom">
           <div class="container site-footer__inner">
-            <p class="site-footer__copy">
-              Copyright &copy; 2024 TIMS INDIA <span class="site-footer__sep" aria-hidden="true">|</span> Created &amp; Crafted By
+            <p class="site-footer__copy">Copyright &copy; 2024 TIMS INDIA</p>
+            <p class="site-footer__credits">
+              Created &amp; Crafted By
               <a
                 href="https://www.conzex.com/"
                 target="_blank"
