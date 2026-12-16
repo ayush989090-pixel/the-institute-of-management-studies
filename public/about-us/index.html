@@ -19,6 +19,7 @@
     <!-- Institutional Typography: Barlow Semi Condensed + DM Sans + IBM Plex Mono + Noto Sans Devanagari -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="/assets/images/tims-campus-hero.jpg" fetchpriority="high" />
     <link
       href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
       rel="stylesheet"
@@ -55,7 +56,7 @@
     <main id="main-content">
 
       
-      <header class="page-hero">
+      <header class="page-hero page-hero--photo" style="--hero-photo: url('/assets/images/tims-campus-hero.jpg'); --hero-pos-y: 34%;" data-parallax-bg>
         <div class="container">
           <nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="/">Home</a></li><li aria-hidden="true">/</li><li aria-current="page">About Us</li></ol></nav>
           <div class="page-hero__top">
@@ -75,7 +76,7 @@
       <section class="section">
         <div class="container">
           <div class="editorial-split">
-            <article class="content-surface editorial-split__prose">
+            <article class="content-surface editorial-split__prose" data-reveal="left">
               <div class="about-crest-wrap">
                 <img src="/assets/media/cropped-fav-150x150.png" alt="TIMS India Emblem" width="56" height="56" loading="lazy" decoding="async" />
                 <div>

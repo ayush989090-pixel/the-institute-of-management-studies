@@ -1195,6 +1195,11 @@
   align-items: center;
 }
 
+.consultation-band > * {
+  position: relative;
+  z-index: 1;
+}
+
 .consultation-band__copy {
   min-width: 0;
 }
@@ -1598,7 +1603,7 @@
 @media (min-width: 992px) {
   .hero-banner {
     min-height: 540px;
-    background-position: center 36%;
+    background-position: center calc(36% + var(--parallax-y, 0px));
   }
 
   /* Neutral photographic gradient feather behind text only; right courtyard & students remain bright */
@@ -1769,14 +1774,24 @@
 
   .consultation-band {
     background-image:
-      radial-gradient(circle at 92% 14%, rgba(0, 32, 90, 0.08) 0%, transparent 45%),
-      radial-gradient(circle at 8% 88%, rgba(152, 2, 0, 0.045) 0%, transparent 42%),
-      linear-gradient(to right, rgba(0, 32, 90, 0.035) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 32, 90, 0.035) 1px, transparent 1px);
-    background-size: auto, auto, 36px 36px, 36px 36px;
+      linear-gradient(to right, rgba(0, 32, 90, 0.032) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 32, 90, 0.032) 1px, transparent 1px);
+    background-size: 36px 36px, 36px 36px;
     padding: 48px;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
     gap: 40px;
+  }
+
+  .consultation-band::before {
+    content: "";
+    position: absolute;
+    inset: -25% -12%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(circle at 88% 18%, rgba(0, 32, 90, 0.085) 0%, transparent 46%),
+      radial-gradient(circle at 12% 86%, rgba(152, 2, 0, 0.045) 0%, transparent 44%);
+    animation: ambientSurfaceDrift 16s ease-in-out infinite alternate;
   }
 
   .consultation-office {
@@ -1796,7 +1811,7 @@
 @media (min-width: 1181px) {
   .hero-banner {
     min-height: 580px;
-    background-position: center 38%;
+    background-position: center calc(38% + var(--parallax-y, 0px));
   }
 
   .hero-banner__content {

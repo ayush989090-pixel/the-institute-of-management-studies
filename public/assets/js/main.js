@@ -254,9 +254,55 @@
       }
     });
 
+    let scrollPending = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (scrollPending) return;
+        scrollPending = true;
+        requestAnimationFrame(() => {
+          scrollPending = false;
+          revealVisibleOrPassed();
+        });
+      },
+      { passive: true }
+    );
+
     window.addEventListener("hashchange", () => {
       requestAnimationFrame(revealVisibleOrPassed);
     });
+  }
+
+  function initSubtleParallax() {
+    const targets = Array.from(document.querySelectorAll("[data-parallax-bg]"));
+    if (!targets.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const desktopMq = window.matchMedia("(min-width: 992px)");
+    let ticking = false;
+
+    function updateParallax() {
+      ticking = false;
+      if (!desktopMq.matches) {
+        targets.forEach((el) => el.style.removeProperty("--parallax-y"));
+        return;
+      }
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const offset = Math.max(0, Math.min(20, scrollY * 0.045));
+      targets.forEach((el) => {
+        el.style.setProperty("--parallax-y", `${offset.toFixed(1)}px`);
+      });
+    }
+
+    function scheduleParallax() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateParallax);
+    }
+
+    updateParallax();
+    window.addEventListener("scroll", scheduleParallax, { passive: true });
+    window.addEventListener("resize", scheduleParallax, { passive: true });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -264,5 +310,6 @@
     initDossierModal();
     initVerifiedCounters();
     initScrollReveals();
+    initSubtleParallax();
   });
 })();

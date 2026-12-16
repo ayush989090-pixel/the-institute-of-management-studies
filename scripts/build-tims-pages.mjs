@@ -307,9 +307,29 @@ function renderBreadcrumbs(crumbs) {
   return `<nav aria-label="Breadcrumb"><ol class="breadcrumbs">${items}</ol></nav>`;
 }
 
-function renderHero({ kicker, title, lead, crumbs, actionsHtml = "", metaHtml = "" }) {
+function renderHero({
+  kicker,
+  title,
+  lead,
+  crumbs,
+  actionsHtml = "",
+  metaHtml = "",
+  variant = "default",
+  photoUrl = "",
+  photoPosY = "35%",
+}) {
+  const isPhoto = variant === "photo" && Boolean(photoUrl);
+  const variantCls = isPhoto
+    ? " page-hero--photo"
+    : variant && variant !== "default"
+    ? ` page-hero--${variant}`
+    : "";
+  const styleAttr = isPhoto
+    ? ` style="--hero-photo: url('${escapeHtml(photoUrl)}'); --hero-pos-y: ${escapeHtml(photoPosY)};" data-parallax-bg`
+    : "";
+
   return `
-      <header class="page-hero">
+      <header class="page-hero${variantCls}"${styleAttr}>
         <div class="container">
           ${renderBreadcrumbs(crumbs)}
           <div class="page-hero__top">
@@ -371,6 +391,122 @@ function renderBottomCta(title = "Ready to Enrol or Need Admissions Guidance?", 
       </section>`;
 }
 
+function renderNoticeTicker() {
+  const notices = [
+    {
+      href: "/academic-section/",
+      strong: "Academic Intakes:",
+      text: "1st Session starts July &middot; 2nd Session starts January",
+    },
+    {
+      href: "/generate-your-apaar-abc-id/",
+      strong: "NEP 2020 Compliance:",
+      text: "Mandatory APAAR / ABC ID via DigiLocker",
+    },
+    {
+      href: "/faqs/",
+      strong: "Recognition:",
+      text: "UGC, AICTE, DEB, BCI, PCI &amp; NCTE aligned pathways",
+    },
+    {
+      href: "/eligibility-check/",
+      strong: "Admissions Check:",
+      text: "Original document verification open for 10th, 12th, UG &amp; PG",
+    },
+    {
+      href: "/contact/",
+      strong: "Flagged Circular (Verify with Pune Office):",
+      text: "15% Fee Revision W.E.F. 15th Feb 2025 &middot; 10th/12th Apr/May Exams",
+    },
+  ];
+
+  const renderGroup = (isClone) => `
+    <ul class="tims-marquee__group"${isClone ? ' aria-hidden="true"' : ""}>
+      ${notices
+        .map(
+          (n) => `
+        <li class="notice-ticker__item">
+          <a href="${n.href}" class="notice-ticker__link"${isClone ? ' tabindex="-1"' : ""}>
+            <strong>${n.strong}</strong> ${n.text}
+          </a>
+          <span class="notice-ticker__sep" aria-hidden="true">/</span>
+        </li>`
+        )
+        .join("")}
+    </ul>`;
+
+  return `
+      <div class="notice-ticker-band" role="region" aria-label="TIMS India Official Admission &amp; Academic Notices">
+        <div class="container notice-ticker">
+          <div class="notice-ticker__badge">
+            <span data-icon="calendar" data-icon-size="14" aria-hidden="true"></span>
+            <span>Official Notices</span>
+          </div>
+          <div class="tims-marquee notice-ticker__marquee">
+            <div class="tims-marquee__viewport tims-marquee__viewport--fade">
+              <div class="tims-marquee__track">
+                ${renderGroup(false)}
+                ${renderGroup(true)}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>`;
+}
+
+function renderProgrammeHighlightsMarquee(
+  items,
+  { kicker, title, note, ariaLabel, sectionWrap = true }
+) {
+  const renderGroup = (isClone) => `
+    <div class="tims-marquee__group"${isClone ? ' aria-hidden="true"' : ""}>
+      ${items
+        .map(
+          (item) => `
+        <a href="${escapeHtml(item.href)}" class="programme-marquee__card"${
+            isClone ? ' tabindex="-1"' : ""
+          }>
+          <div>
+            <div class="programme-marquee__meta">${escapeHtml(item.meta)}</div>
+            <div class="programme-marquee__title">${escapeHtml(item.title)}</div>
+            <p class="programme-marquee__desc">${escapeHtml(item.desc)}</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>`
+        )
+        .join("")}
+    </div>`;
+
+  const innerHtml = `
+      <div class="container">
+        <div class="marquee-section-head">
+          <span class="section-kicker">${escapeHtml(kicker)}</span>
+          <h2 class="marquee-section-head__title">${escapeHtml(title)}</h2>
+          ${note ? `<p class="marquee-section-head__note">${escapeHtml(note)}</p>` : ""}
+        </div>
+      </div>
+      <div class="tims-marquee programme-marquee">
+        <div class="tims-marquee__viewport tims-marquee__viewport--fade">
+          <div class="tims-marquee__track">
+            ${renderGroup(false)}
+            ${renderGroup(true)}
+          </div>
+        </div>
+      </div>`;
+
+  if (!sectionWrap) {
+    return `<div class="mt-section" role="region" aria-label="${escapeHtml(ariaLabel)}">${innerHtml}</div>`;
+  }
+
+  return `
+      <section class="programme-highlights-band" aria-label="${escapeHtml(ariaLabel)}">
+        ${innerHtml}
+      </section>`;
+}
+
 function buildBreadcrumbJsonLd(crumbs = []) {
   if (!crumbs.length) return null;
   return {
@@ -396,6 +532,7 @@ function renderDocument({
   crumbs = [],
   extraJsonLd = [],
   includePayment = false,
+  heroPreloadUrl = "",
 }) {
   const canonical = `https://www.timsindia.com${slug}`;
   const fullTitle = `${title} – TIMS India`;
@@ -427,6 +564,10 @@ function renderDocument({
     )
     .join("\n");
 
+  const preloadTag = heroPreloadUrl
+    ? `\n    <link rel="preload" as="image" href="${escapeHtml(heroPreloadUrl)}" fetchpriority="high" />`
+    : "";
+
   return `<!doctype html>
 <html lang="${lang}">
   <head>
@@ -447,7 +588,7 @@ function renderDocument({
 
     <!-- Institutional Typography: Barlow Semi Condensed + DM Sans + IBM Plex Mono + Noto Sans Devanagari -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />${preloadTag}
     <link
       href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
       rel="stylesheet"
@@ -487,7 +628,19 @@ function writePage(slug, html) {
    ========================================================================== */
 
 /* Template A: Sidebar Programme Layout (MBA 10 pages, Healthcare 6 pages, M.Sc. 2 pages) */
-function buildSidebarProgramme(slug, { kicker, sidebarTitle, sidebarItems, parentCrumb, displayTitleOverride }) {
+function buildSidebarProgramme(
+  slug,
+  {
+    kicker,
+    sidebarTitle,
+    sidebarItems,
+    parentCrumb,
+    displayTitleOverride,
+    heroVariant = "executive",
+    heroPhoto = "",
+    heroPosY = "32%",
+  }
+) {
   const page = bySlug[slug];
   const rawTitle = displayTitleOverride || decodeEntities(page.title);
   const specs = extractIconBoxSpecs(page.html);
@@ -541,11 +694,37 @@ function buildSidebarProgramme(slug, { kicker, sidebarTitle, sidebarItems, paren
         lead: `${kicker} offered through TIMS India, Pune with structured academic guidance and transparent fee details.`,
         crumbs,
         metaHtml: feeMetaParts,
+        variant: heroVariant,
+        photoUrl: heroPhoto,
+        photoPosY: heroPosY,
         actionsHtml: `
           <a href="/eligibility-check/" class="btn btn--primary btn--sm">Eligibility Check</a>
           <a href="/brochure/" class="btn btn--outline btn--sm">Request Brochure</a>
         `,
       })}
+      ${
+        slug === "/mba/"
+          ? renderProgrammeHighlightsMarquee(
+              [
+                { href: "/mba-aviation/", meta: "MBA Track 01", title: "Aviation Management", desc: "Airport operations, airline business & aviation logistics." },
+                { href: "/mba-finance/", meta: "MBA Track 02", title: "Finance Management", desc: "Corporate finance, financial markets & accounting leadership." },
+                { href: "/mba-hrm/", meta: "MBA Track 03", title: "HR Management", desc: "Talent strategy, industrial relations & people operations." },
+                { href: "/mba-it/", meta: "MBA Track 04", title: "IT Management", desc: "Enterprise technology leadership & digital systems." },
+                { href: "/mba-ib/", meta: "MBA Track 05", title: "International Business", desc: "Cross-border trade, export-import & global operations." },
+                { href: "/mba-lscm/", meta: "MBA Track 06", title: "Logistics & Supply Chain", desc: "Procurement, warehousing, distribution & supply networks." },
+                { href: "/mba-mm/", meta: "MBA Track 07", title: "Marketing Management", desc: "Brand leadership, consumer strategy & market growth." },
+                { href: "/mba-om/", meta: "MBA Track 08", title: "Operation Management", desc: "Production quality, process efficiency & service delivery." },
+                { href: "/mba-pm/", meta: "MBA Track 09", title: "Project Management", desc: "Project planning, execution control & risk delivery." },
+              ],
+              {
+                kicker: "MBA Portfolio · 9 Specializations",
+                title: "Browse All Officially Offered MBA Tracks",
+                note: "Hover to pause or swipe horizontally to explore each MBA specialization.",
+                ariaLabel: "MBA Specializations Highlights",
+              }
+            )
+          : ""
+      }
       <nav class="programme-mobile-nav" aria-label="${escapeHtml(sidebarTitle)} Quick Switcher">
         <div class="container">
           <div class="programme-mobile-nav__label">
@@ -568,7 +747,7 @@ function buildSidebarProgramme(slug, { kicker, sidebarTitle, sidebarItems, paren
             </aside>
             <div class="programme-main">
               ${renderSpecLedger(specs)}
-              <article class="content-surface" data-reveal>
+              <article class="content-surface" data-reveal="fade">
                 <h2>${escapeHtml(sectionTitle)}</h2>
                 ${bodyHtml}
               </article>
@@ -578,7 +757,14 @@ function buildSidebarProgramme(slug, { kicker, sidebarTitle, sidebarItems, paren
         </div>
       </section>`;
 
-  return renderDocument({ slug, title: rawTitle, description: desc, crumbs, mainHtml });
+  return renderDocument({
+    slug,
+    title: rawTitle,
+    description: desc,
+    crumbs,
+    mainHtml,
+    heroPreloadUrl: heroVariant === "photo" ? heroPhoto : "",
+  });
 }
 
 /* Template B: Open Schooling Programmes (/schooling-programmes/) */
@@ -609,6 +795,7 @@ function buildSchoolingPage() {
         title: "Open Schooling Programmes",
         lead: "Complete 10th (X) and 12th (XII – Arts, Commerce & Science) through regular guidance and recognized open schooling admissions at TIMS India, Pune.",
         crumbs,
+        variant: "reference",
         actionsHtml: `
           <a href="/eligibility-check/" class="btn btn--primary btn--sm">Eligibility &amp; Verification</a>
           <a href="/contact/" class="btn btn--outline btn--sm">Contact Admissions</a>
@@ -618,7 +805,7 @@ function buildSchoolingPage() {
         <div class="container">
           <div class="track-grid" data-reveal-stagger>${trackCardsHtml}</div>
           <div class="mb-section">${renderSpecLedger(specs)}</div>
-          <article class="content-surface" data-reveal>
+          <article class="content-surface" data-reveal="fade">
             <h2>Admissions &amp; Verification</h2>
             <p>Students applying for 10th (X) or 12th (XII – Arts, Commerce, or Science) Open Schooling Programmes can complete online document verification and review the required mark sheet and certificate checklist through our Student's Corner.</p>
             <div class="page-hero__actions">
@@ -642,7 +829,10 @@ function buildSchoolingPage() {
 }
 
 /* Template C: Standalone Multi-Specialization Programmes (/bba/, /e-mba/, /pgd/) */
-function buildStandaloneMatrixProgramme(slug, { displayTitle, kicker, noticeText, matrixHeading }) {
+function buildStandaloneMatrixProgramme(
+  slug,
+  { displayTitle, kicker, noticeText, matrixHeading, heroVariant = "executive" }
+) {
   const page = bySlug[slug];
   const specs = extractIconBoxSpecs(page.html);
   const specializations = extractSimpleMenuItems(page.html);
@@ -662,6 +852,7 @@ function buildStandaloneMatrixProgramme(slug, { displayTitle, kicker, noticeText
         title: displayTitle,
         lead: `${displayTitle} offered at TIMS India, Pune with ${specializations.length} available specialization tracks.`,
         crumbs,
+        variant: heroVariant,
         actionsHtml: `
           <a href="/eligibility-check/" class="btn btn--primary btn--sm">Check Eligibility</a>
           <a href="/brochure/" class="btn btn--outline btn--sm">Download Brochure</a>
@@ -675,7 +866,7 @@ function buildStandaloneMatrixProgramme(slug, { displayTitle, kicker, noticeText
               : ""
           }
           <div class="mb-section">${renderSpecLedger(specs)}</div>
-          <article class="content-surface" data-reveal>
+          <article class="content-surface" data-reveal="fade">
             <h2>${escapeHtml(matrixHeading)} (${specializations.length})</h2>
             <p>All specializations listed below are available for admission counselling and academic registration through TIMS India, Pune:</p>
             <ul class="specializations-grid">${matrixHtml}</ul>
@@ -734,7 +925,7 @@ function buildCoursesCataloguePage() {
               <span data-icon="phone" data-icon-size="14" aria-hidden="true"></span>
               <span class="tabular-nums">Call +91 97664 74925</span>
             </a>
-            <a href="https://wa.me/919766474925?text=Hi" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
+            <a href="https://wa.me/919766474925?text=Hi" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm">
               <span data-icon="whatsapp" data-icon-size="14" aria-hidden="true"></span>
               <span>WhatsApp Enquiry</span>
             </a>
@@ -750,6 +941,7 @@ function buildCoursesCataloguePage() {
         title: "Engineering, Education, Law & Commerce Courses",
         lead: "Complete programme specifications, eligibility requirements, career pathways, and admission guidance for B.Tech / B.E., Diploma in Engineering, B.Ed., LLB, and B.Com.",
         crumbs,
+        variant: "reference",
         actionsHtml: `
           <a href="/contact/" class="btn btn--primary btn--sm">Enquire Now</a>
           <a href="/mba/" class="btn btn--outline btn--sm">View MBA Programmes</a>
@@ -791,12 +983,16 @@ function buildAboutUsPage() {
     { label: "Home", href: "/" },
     { label: "About Us", href: slug },
   ];
+  const heroPhoto = "/assets/images/tims-campus-hero.jpg";
   const mainHtml = `
       ${renderHero({
         kicker: "Welcome to The TIMS · Pune, India",
         title: "About Us",
         lead: "TIMS has been at the forefront in imparting value education with a global outlook—training students to respond to the needs of society and business enterprises at large.",
         crumbs,
+        variant: "photo",
+        photoUrl: heroPhoto,
+        photoPosY: "34%",
         actionsHtml: `
           <a href="/why-us/" class="btn btn--outline btn--sm">Why Choose TIMS</a>
           <a href="/contact/" class="btn btn--primary btn--sm">Contact Pune Office</a>
@@ -805,7 +1001,7 @@ function buildAboutUsPage() {
       <section class="section">
         <div class="container">
           <div class="editorial-split">
-            <article class="content-surface editorial-split__prose">
+            <article class="content-surface editorial-split__prose" data-reveal="left">
               <div class="about-crest-wrap">
                 <img src="/assets/media/cropped-fav-150x150.png" alt="TIMS India Emblem" width="56" height="56" loading="lazy" decoding="async" />
                 <div>
@@ -883,6 +1079,7 @@ function buildAboutUsPage() {
       "Learn about The Institute of Management Studies (TIMS India), Pune—our institutional mission, vision, teaching approach, and industry-aligned management education.",
     crumbs,
     mainHtml,
+    heroPreloadUrl: heroPhoto,
   });
 }
 
@@ -918,12 +1115,16 @@ function buildWhyUsPage() {
     )
     .join("");
 
+  const heroPhoto = "/assets/images/tims-seminar-editorial.jpg";
   const mainHtml = `
       ${renderHero({
         kicker: "Institutional Strengths · TIMS India",
         title: "Why Choose Us?",
         lead: "Discover how TIMS India connects working professionals and students with accredited universities, flexible learning modes, and dedicated academic support.",
         crumbs,
+        variant: "photo",
+        photoUrl: heroPhoto,
+        photoPosY: "30%",
         actionsHtml: `
           <a href="/faqs/" class="btn btn--outline btn--sm">Read FAQs</a>
           <a href="/eligibility-check/" class="btn btn--primary btn--sm">Check Eligibility</a>
@@ -931,24 +1132,11 @@ function buildWhyUsPage() {
       })}
       <section class="section">
         <div class="container">
-          <figure class="editorial-banner" data-reveal="image">
-            <img
-              src="/assets/images/tims-campus-hero.jpg"
-              alt="Students walking across an Indian higher-education campus courtyard"
-              class="editorial-banner__img"
-              width="1376"
-              height="768"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption class="editorial-banner__caption">Accredited Regular, Distance, and Online learning pathways facilitated through TIMS India, Kothrud, Pune.</figcaption>
-          </figure>
-
           <div class="article-shell">
-            <article class="content-surface" data-reveal>
+            <article class="content-surface" data-reveal="fade">
               <h2>Key Reasons Students Choose TIMS India</h2>
               <p>Every commitment below reflects TIMS India&rsquo;s documented academic and student support framework:</p>
-              <ol class="strengths-grid">${strengthsHtml}</ol>
+              <ol class="strengths-grid" data-reveal-stagger>${strengthsHtml}</ol>
 
               <div class="notice-callout mt-section">
                 <span class="notice-callout__title">Course Scope Note</span>
@@ -973,6 +1161,29 @@ function buildWhyUsPage() {
               </div>
             </aside>
           </div>
+        </div>
+      </section>
+      ${renderProgrammeHighlightsMarquee(
+        [
+          { href: "/mba/", meta: "Postgraduate · 9 Tracks", title: "MBA Programmes", desc: "Aviation, Finance, HR, IT, IB, LSCM, Marketing, Operations & Project." },
+          { href: "/mba-hc-healthcare-management/", meta: "Healthcare · 6 Tracks", title: "MBA Healthcare & PH", desc: "Healthcare, Hospital Admin, Public Health & Pharmaceutical tracks." },
+          { href: "/e-mba/", meta: "Executive · 1 Year", title: "Executive – MBA", desc: "28 accelerated specializations for experienced professionals." },
+          { href: "/bba/", meta: "Undergraduate · 3 Years", title: "BBA Programmes", desc: "9 foundation business administration tracks after 10+2." },
+          { href: "/msc-all/", meta: "Science · 2 Years", title: "M.Sc. & Clinical Research", desc: "Postgraduate science and clinical research degree pathways." },
+          { href: "/pgd/", meta: "Diploma · 1 Year", title: "Post Graduate Diploma", desc: "20 career-focused postgraduate specialization diplomas." },
+          { href: "/schooling-programmes/", meta: "Schooling · X & XII", title: "Open Schooling", desc: "Structured 10th and 12th completion in Arts, Commerce & Science." },
+          { href: "/gdca-chm/", meta: "Govt. Diploma · Pune", title: "GDCA & CHM College", desc: "Maharashtra Co-operation & Cooperative Housing Management." },
+          { href: "/courses-2/", meta: "5 Complete Streams", title: "B.Tech, Diploma, B.Ed., LLB & B.Com", desc: "Full eligibility and career pathways across engineering, law & commerce." },
+        ],
+        {
+          kicker: "Accredited Academic Portfolio",
+          title: "Officially Offered TIMS India Programmes",
+          note: "Select any programme pathway below for verified duration, eligibility, and fee details.",
+          ariaLabel: "Officially Offered TIMS India Programmes",
+        }
+      )}
+      <section class="section">
+        <div class="container">
           ${renderBottomCta()}
         </div>
       </section>`;
@@ -984,11 +1195,23 @@ function buildWhyUsPage() {
       "Why Choose TIMS India: 15+ years of industry knowledge, 11+ government-accredited universities, UGC/AICTE/DEB/BCI/PCI/NCTE recognized programmes, and flexible study modes.",
     crumbs,
     mainHtml,
+    heroPreloadUrl: heroPhoto,
   });
 }
 
 /* Template G: Editorial Distance Education Articles (/the-importance-of-distance-education/ & /why-ddistance-education/) */
-function buildEditorialArticle(slug, { title, kicker, lead }) {
+function buildEditorialArticle(
+  slug,
+  {
+    title,
+    kicker,
+    lead,
+    heroVariant = "reference",
+    heroPhoto = "",
+    heroPosY = "32%",
+    includeMidBand = false,
+  }
+) {
   const page = bySlug[slug];
   const editors = extractTextEditors(page.html);
   const toggleSections = extractToggleItems(page.html);
@@ -1015,31 +1238,33 @@ function buildEditorialArticle(slug, { title, kicker, lead }) {
     )
     .join("");
 
+  const midBandHtml = includeMidBand
+    ? `
+      <aside class="editorial-photo-band" style="--band-photo: url('/assets/images/tims-library-study.jpg');" data-reveal="image" aria-label="Flexible Academic Perspective">
+        <div class="editorial-photo-band__inner">
+          <span class="editorial-photo-band__kicker">Academic Continuity &amp; Lifelong Learning</span>
+          <p class="editorial-photo-band__quote">&ldquo;Accredited distance learning empowers working professionals and regional scholars to advance academically without pausing career momentum.&rdquo;</p>
+        </div>
+      </aside>`
+    : "";
+
   const mainHtml = `
       ${renderHero({
         kicker,
         title,
         lead,
         crumbs,
+        variant: heroVariant,
+        photoUrl: heroPhoto,
+        photoPosY: heroPosY,
         metaHtml: `<span>Editorial Guide</span><span class="page-hero__meta-sep" aria-hidden="true">&middot;</span><span>${toggleSections.length} Key Themes</span><span class="page-hero__meta-sep" aria-hidden="true">&middot;</span><span>TIMS India Academic Desk</span>`,
       })}
       <section class="section">
         <div class="container">
           <div class="article-shell">
             <article class="content-surface">
-              <figure class="editorial-banner" data-reveal="image">
-                <img
-                  src="/assets/images/tims-library-study.jpg"
-                  alt="Student studying management textbooks and digital course materials in a quiet academic library"
-                  class="editorial-banner__img"
-                  width="896"
-                  height="1200"
-                  loading="lazy"
-                  decoding="async"
-                />
-                <figcaption class="editorial-banner__caption">Flexible distance and online education pathways designed for working professionals and lifelong learners.</figcaption>
-              </figure>
               ${introHtml}
+              ${midBandHtml}
               <div class="editorial-chapters">${structuredSectionsHtml}</div>
               ${conclusionHtml ? `<div class="mt-section">${conclusionHtml}</div>` : ""}
             </article>
@@ -1069,7 +1294,14 @@ function buildEditorialArticle(slug, { title, kicker, lead }) {
         </div>
       </section>`;
 
-  return renderDocument({ slug, title, description: lead, crumbs, mainHtml });
+  return renderDocument({
+    slug,
+    title,
+    description: lead,
+    crumbs,
+    mainHtml,
+    heroPreloadUrl: heroVariant === "photo" ? heroPhoto : "",
+  });
 }
 
 /* Template H1: GDCA & CHM College (/gdca-chm/) */
@@ -1085,6 +1317,7 @@ function buildGdcaChmPage() {
         title: "GDCA & CHM College",
         lead: "Government Diploma in Co-operation and Accountancy (G.D.C&A) and Certificate in Cooperative Housing Management (CHM) admissions conducted through TIMS Pune.",
         crumbs,
+        variant: "civic",
         actionsHtml: `
           <a href="/about-gdca-chm/" class="btn btn--outline btn--sm">About GDCA &amp; CHM (Marathi)</a>
           <a href="/assets/docs/GDCA-Admossion-Form-2024.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
@@ -1198,6 +1431,7 @@ function buildAboutGdcaChmMarathiPage() {
         title: "GDCA & CHM College – संपूर्ण माहिती",
         lead: "गव्हर्नमेंट डिप्लोमा इन को.ऑपरेशन अँण्ड अकौन्टन्सी (G.D.C&A) व को.ऑप हौसिंग सोसायटी मॅनेजमेंट (CHM)",
         crumbs,
+        variant: "civic",
         actionsHtml: `
           <a href="/gdca-chm/" class="btn btn--outline btn--sm">Eligibility &amp; Process (English)</a>
           <a href="/assets/docs/GDCA-Admossion-Form-2024.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">Admission Form (PDF)</a>
@@ -1402,6 +1636,7 @@ function buildAcademicSectionPage() {
           <a href="/generate-your-apaar-abc-id/" class="btn btn--outline btn--sm">APAAR / ABC ID Guide</a>
         `,
       })}
+      ${renderNoticeTicker()}
       <section class="section">
         <div class="container">
           <div class="session-cards" data-reveal-stagger>
@@ -1694,21 +1929,46 @@ function buildPlacementsPage() {
       </a>`
   ).join("");
 
-  const logoTilesHtml = recruiterLogos
-    .map(
-      (src, i) => `
-      <div class="recruiter-tile">
-        <img src="${src}" alt="TIMS India Placement &amp; Alumni Organization ${i + 1}" width="140" height="60" loading="lazy" decoding="async" />
-      </div>`
-    )
-    .join("");
+  const midpoint = Math.ceil(recruiterLogos.length / 2);
+  const rowOneLogos = recruiterLogos.slice(0, midpoint);
+  const rowTwoLogos = recruiterLogos.slice(midpoint);
 
+  const renderLogoRow = (logos, startIdx, reverse) => {
+    const group = (isClone) => `
+      <div class="tims-marquee__group"${isClone ? ' aria-hidden="true"' : ""}>
+        ${logos
+          .map(
+            (src, idx) => `
+          <div class="logo-marquee__tile">
+            <img src="${src}" alt="${
+              isClone ? "" : `TIMS India Placement &amp; Alumni Organization ${startIdx + idx + 1}`
+            }" width="140" height="60" loading="lazy" decoding="async" />
+          </div>`
+          )
+          .join("")}
+      </div>`;
+
+    return `
+      <div class="tims-marquee logo-marquee${reverse ? " tims-marquee--reverse logo-marquee--slow-reverse" : ""}">
+        <div class="tims-marquee__viewport tims-marquee__viewport--fade">
+          <div class="tims-marquee__track">
+            ${group(false)}
+            ${group(true)}
+          </div>
+        </div>
+      </div>`;
+  };
+
+  const heroPhoto = "/assets/images/hero-campus.jpg";
   const mainHtml = `
       ${renderHero({
         kicker: "Career Outcomes & Alumni Records",
         title: "Placements",
         lead: "Download verified sector-wise student placement reports and alumni records across MNC, Logistics & Supply Chain, Healthcare, Clinical Research, Aviation, and allied industries.",
         crumbs,
+        variant: "photo",
+        photoUrl: heroPhoto,
+        photoPosY: "28%",
         actionsHtml: `
           <a href="/assets/docs/allumini.pdf" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm">
             <span data-icon="download" data-icon-size="15" aria-hidden="true"></span>
@@ -1719,18 +1979,21 @@ function buildPlacementsPage() {
       })}
       <section class="section">
         <div class="container">
-          <div class="section-header">
+          <div class="section-header" data-reveal="heading">
             <span class="section-kicker">Official Sector Reports (7 PDF Documents)</span>
             <h2>Placement &amp; Alumni Downloads</h2>
           </div>
           <div class="pdf-library-grid" data-reveal-stagger>${pdfCardsHtml}</div>
 
-          <div class="section-header">
+          <div class="section-header" data-reveal="heading">
             <span class="section-kicker">Corporate &amp; Industry Footprint</span>
             <h2>Recruiters &amp; Alumni Organizations (${recruiterLogos.length})</h2>
             <p class="section-lead">Organizations represented across TIMS India student placements and alumni networks.</p>
           </div>
-          <div class="recruiters-grid" data-reveal-stagger>${logoTilesHtml}</div>
+          <div class="logo-marquee-stack" aria-label="Recruiters and Alumni Organizations Showcase">
+            ${renderLogoRow(rowOneLogos, 0, false)}
+            ${renderLogoRow(rowTwoLogos, midpoint, true)}
+          </div>
 
           ${renderBottomCta()}
         </div>
@@ -1743,6 +2006,7 @@ function buildPlacementsPage() {
       "TIMS India Placements: Download official PDF placement reports for MNC, LSCM, Healthcare, Clinical Research, Aviation, Other Placements, and Student Alumni.",
     crumbs,
     mainHtml,
+    heroPreloadUrl: heroPhoto,
   });
 }
 
@@ -1886,27 +2150,31 @@ function buildContactPage() {
     { label: "Home", href: "/" },
     { label: "Contact Us", href: slug },
   ];
+  const heroPhoto = "/assets/images/tims-campus-hero.jpg";
   const mainHtml = `
       ${renderHero({
         kicker: "Keep in Touch · Pune Admissions Office",
         title: "Contact Us",
         lead: "Connect with The Institute of Management Studies (TIMS India), Kothrud, Pune for programme counselling, eligibility verification, and fee assistance.",
         crumbs,
+        variant: "photo",
+        photoUrl: heroPhoto,
+        photoPosY: "42%",
         actionsHtml: `
           <a href="tel:+919766474925" class="btn btn--primary btn--sm">
             <span data-icon="phone" data-icon-size="14" aria-hidden="true"></span>
             <span class="tabular-nums">Call +91 97664 74925</span>
           </a>
-          <a href="https://wa.me/919766474925" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
-            <span data-icon="whatsapp" data-icon-size="14" aria-hidden="true"></span>
-            <span>WhatsApp</span>
+          <a href="https://wa.me/919766474925" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm" aria-label="Chat with TIMS India Admissions Desk on WhatsApp" title="Chat on WhatsApp">
+            <span data-icon="whatsapp" data-icon-size="15" aria-hidden="true"></span>
+            <span>WhatsApp Desk</span>
           </a>
         `,
       })}
       <section class="section">
         <div class="container">
           <div class="form-split">
-            <article class="content-surface" data-reveal>
+            <article class="content-surface" data-reveal="left">
               <h2>Send an Admissions Enquiry</h2>
               <p>Fill out the form below to prepare a direct enquiry for our Kothrud, Pune admissions team.</p>
               <form data-tims-form="contact" novalidate>
@@ -1957,7 +2225,7 @@ function buildContactPage() {
               </form>
             </article>
 
-            <aside class="rail-card" aria-label="Official Address and Contact Information">
+            <aside class="rail-card" aria-label="Official Address and Contact Information" data-reveal="right">
               <h2 class="rail-card__title">Address &amp; Official Contacts</h2>
               <ul class="contact-info-list">
                 <li class="contact-info-list__item">
@@ -1995,15 +2263,31 @@ function buildContactPage() {
                   </div>
                 </li>
                 <li class="contact-info-list__item">
-                  <div class="contact-info-list__row">
-                    <span class="contact-info-list__icon" data-icon="globe" data-icon-size="16" aria-hidden="true"></span>
-                    <div>
-                      <span class="contact-info-list__label">Verified Official Channels</span>
-                      <div class="contact-info-list__value">
-                        <a href="https://www.instagram.com/tims.info/" target="_blank" rel="noopener noreferrer">Instagram (@tims.info)</a>
-                        &middot;
-                        <a href="https://wa.me/919766474925" target="_blank" rel="noopener noreferrer">WhatsApp Desk</a>
-                      </div>
+                  <div>
+                    <span class="contact-info-list__label">Verified Official Channels</span>
+                    <div class="contact-channels-row">
+                      <a
+                        href="https://www.instagram.com/tims.info/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn--instagram btn--sm"
+                        aria-label="Follow TIMS India on Instagram"
+                        title="TIMS India on Instagram (@tims.info)"
+                      >
+                        <span data-icon="instagram" data-icon-size="16" aria-hidden="true"></span>
+                        <span>Instagram (@tims.info)</span>
+                      </a>
+                      <a
+                        href="https://wa.me/919766474925"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn--whatsapp btn--sm"
+                        aria-label="Message TIMS India on WhatsApp"
+                        title="Chat on WhatsApp Desk"
+                      >
+                        <span data-icon="whatsapp" data-icon-size="16" aria-hidden="true"></span>
+                        <span>WhatsApp Desk</span>
+                      </a>
                     </div>
                   </div>
                 </li>
@@ -2011,7 +2295,7 @@ function buildContactPage() {
             </aside>
           </div>
 
-          <section class="map-frame-wrap" aria-label="TIMS Pune Office Location Map" data-reveal>
+          <section class="map-frame-wrap" aria-label="TIMS Pune Office Location Map" data-reveal="scale">
             <iframe
               class="map-frame"
               title="The Institute Of Management Studies, Siddhivinayak Building, Kothrud, Pune"
@@ -2030,6 +2314,7 @@ function buildContactPage() {
       "Contact TIMS India in Kothrud, Pune. Call +91 97664 74925, email info@timsindia.com or admission@timsindia.com, or submit an online admissions enquiry.",
     crumbs,
     mainHtml,
+    heroPreloadUrl: heroPhoto,
   });
 }
 
@@ -2152,6 +2437,7 @@ function buildBankDetailsPage() {
         title: "Details For RTGS / NEFT / Bank Transfer",
         lead: "Verified institutional bank accounts for fee remittance to The Institute of Management Studies, Kothrud, Pune, alongside our online Razorpay fee payment option.",
         crumbs,
+        variant: "banking",
         actionsHtml: `
           <a href="https://rzp.io/l/cust_FeesPayment" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
             <span>Pay Online (Razorpay)</span>
@@ -2233,6 +2519,7 @@ function buildPaymentDeskPage(slug, { title, kicker, lead }) {
         title,
         lead,
         crumbs,
+        variant: "banking",
         actionsHtml: `
           <a href="https://rzp.io/l/cust_FeesPayment" target="_blank" rel="noopener noreferrer" class="btn btn--secondary btn--sm">
             <span>Launch Razorpay Portal</span>
@@ -2283,6 +2570,8 @@ emit(
     title: "The Importance of Distance Education",
     kicker: "Academic Perspectives · Distance Learning",
     lead: "Distance education has become an essential aspect of modern learning, providing a flexible and accessible alternative to traditional in-person education.",
+    heroVariant: "reference",
+    includeMidBand: true,
   })
 );
 emit(
@@ -2291,6 +2580,10 @@ emit(
     title: "Why Distance Education?",
     kicker: "Comprehensive Analysis · Modern Education",
     lead: "A comprehensive analysis of why distance education has emerged as a transformative approach for learners, working professionals, and educational institutions.",
+    heroVariant: "photo",
+    heroPhoto: "/assets/images/tims-library-study.jpg",
+    heroPosY: "32%",
+    includeMidBand: false,
   })
 );
 
@@ -2303,24 +2596,29 @@ emit(
     kicker: "Undergraduate Management Degree",
     noticeText: "",
     matrixHeading: "Available BBA Specializations",
+    heroVariant: "executive",
   })
 );
 emit("/courses-2/", buildCoursesCataloguePage());
 
 // 3. MBA Overview + 9 Specializations + Executive MBA (11)
 for (const item of MBA_SIDEBAR) {
+  const isOverview = item.slug === "/mba/";
   emit(
     item.slug,
     buildSidebarProgramme(item.slug, {
       kicker: "Postgraduate Management · MBA",
       sidebarTitle: "MBA Programmes",
       sidebarItems: MBA_SIDEBAR,
-      parentCrumb:
-        item.slug === "/mba/"
-          ? { label: "Programmes", href: "/#programmes" }
-          : { label: "MBA", href: "/mba/" },
-      displayTitleOverride:
-        item.slug === "/mba/" ? "Master of Business Administration (MBA)" : undefined,
+      parentCrumb: isOverview
+        ? { label: "Programmes", href: "/#programmes" }
+        : { label: "MBA", href: "/mba/" },
+      displayTitleOverride: isOverview
+        ? "Master of Business Administration (MBA)"
+        : undefined,
+      heroVariant: isOverview ? "photo" : "executive",
+      heroPhoto: isOverview ? "/assets/images/tims-seminar-editorial.jpg" : "",
+      heroPosY: "30%",
     })
   );
 }
@@ -2332,6 +2630,7 @@ emit(
     noticeText:
       "Eligibility: Bachelor's degree with a minimum of 55% marks from a recognized university and 3 years of work experience mandatory in a relevant field.",
     matrixHeading: "Available Executive MBA Specializations",
+    heroVariant: "executive",
   })
 );
 
@@ -2351,6 +2650,7 @@ for (const item of HEALTHCARE_SIDEBAR) {
         item.slug === "/mba-hc-healthcare-management/"
           ? "MBA – Healthcare Management"
           : undefined,
+      heroVariant: "healthcare",
     })
   );
 }
@@ -2368,6 +2668,7 @@ for (const item of MSC_SIDEBAR) {
         item.slug === "/msc-all/"
           ? "Master of Science (M.Sc.) – All Specializations"
           : "Master of Science (M.Sc.) – Clinical Research",
+      heroVariant: "healthcare",
     })
   );
 }
@@ -2379,6 +2680,7 @@ emit(
     noticeText:
       'For "Clinical Research" and "Healthcare Programmes", a relevant degree with a minimum of 50% marks from a recognized university is required.',
     matrixHeading: "Available Post Graduate Diploma Specializations",
+    heroVariant: "reference",
   })
 );
 

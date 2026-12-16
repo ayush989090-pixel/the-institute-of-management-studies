@@ -41,7 +41,7 @@
     <main id="main-content">
       <!-- 1. FULL-BACKGROUND EDITORIAL CAMPUS HERO -->
       <section class="editorial-hero" aria-labelledby="hero-heading">
-        <div class="hero-banner" role="region" aria-label="TIMS India Campus Hero">
+        <div class="hero-banner" role="region" aria-label="TIMS India Campus Hero" data-parallax-bg>
           <div class="hero-banner__scrim" aria-hidden="true"></div>
 
           <div class="container hero-banner__content">
@@ -176,10 +176,90 @@
         </div>
       </section>
 
+      <!-- 1B. SLIM INSTITUTIONAL ANNOUNCEMENT TICKER (Verified Updates Only) -->
+      <div class="notice-ticker-band" role="region" aria-label="TIMS India Official Admission & Academic Notices">
+        <div class="container notice-ticker">
+          <div class="notice-ticker__badge">
+            <span data-icon="calendar" data-icon-size="14" aria-hidden="true"></span>
+            <span>Official Notices</span>
+          </div>
+          <div class="tims-marquee notice-ticker__marquee">
+            <div class="tims-marquee__viewport tims-marquee__viewport--fade">
+              <div class="tims-marquee__track">
+                <ul class="tims-marquee__group">
+                  <li class="notice-ticker__item">
+                    <a href="/academic-section/" class="notice-ticker__link">
+                      <strong>Academic Intakes:</strong> 1st Session starts July &middot; 2nd Session starts January
+                    </a>
+                    <span class="notice-ticker__sep" aria-hidden="true">/</span>
+                  </li>
+                  <li class="notice-ticker__item">
+                    <a href="/generate-your-apaar-abc-id/" class="notice-ticker__link">
+                      <strong>NEP 2020 Compliance:</strong> Mandatory APAAR / ABC ID via DigiLocker
+                    </a>
+                    <span class="notice-ticker__sep" aria-hidden="true">/</span>
+                  </li>
+                  <li class="notice-ticker__item">
+                    <a href="/faqs/" class="notice-ticker__link">
+                      <strong>Recognition:</strong> UGC, AICTE, DEB, BCI, PCI &amp; NCTE aligned pathways
+                    </a>
+                    <span class="notice-ticker__sep" aria-hidden="true">/</span>
+                  </li>
+                  <li class="notice-ticker__item">
+                    <a href="/eligibility-check/" class="notice-ticker__link">
+                      <strong>Admissions Check:</strong> Original document verification open for 10th, 12th, UG &amp; PG
+                    </a>
+                    <span class="notice-ticker__sep" aria-hidden="true">/</span>
+                  </li>
+                  <li class="notice-ticker__item">
+                    <a href="/contact/" class="notice-ticker__link">
+                      <strong>Flagged Circular (Verify with Pune Office):</strong> 15% Fee Revision W.E.F. 15th Feb 2025 &middot; 10th/12th Apr/May Exams
+                    </a>
+                    <span class="notice-ticker__sep" aria-hidden="true">/</span>
+                  </li>
+                </ul>
+                <ul class="tims-marquee__group" aria-hidden="true">
+                  <li class="notice-ticker__item">
+                    <a href="/academic-section/" class="notice-ticker__link" tabindex="-1">
+                      <strong>Academic Intakes:</strong> 1st Session starts July &middot; 2nd Session starts January
+                    </a>
+                    <span class="notice-ticker__sep" aria-hidden="true">/</span>
+                  </li>
+                  <li class="notice-ticker__item">
+                    <a href="/generate-your-apaar-abc-id/" class="notice-ticker__link" tabindex="-1">
+                      <strong>NEP 2020 Compliance:</strong> Mandatory APAAR / ABC ID via DigiLocker
+                    </a>
+                    <span class="notice-ticker__sep" aria-hidden="true">/</span>
+                  </li>
+                  <li class="notice-ticker__item">
+                    <a href="/faqs/" class="notice-ticker__link" tabindex="-1">
+                      <strong>Recognition:</strong> UGC, AICTE, DEB, BCI, PCI &amp; NCTE aligned pathways
+                    </a>
+                    <span class="notice-ticker__sep" aria-hidden="true">/</span>
+                  </li>
+                  <li class="notice-ticker__item">
+                    <a href="/eligibility-check/" class="notice-ticker__link" tabindex="-1">
+                      <strong>Admissions Check:</strong> Original document verification open for 10th, 12th, UG &amp; PG
+                    </a>
+                    <span class="notice-ticker__sep" aria-hidden="true">/</span>
+                  </li>
+                  <li class="notice-ticker__item">
+                    <a href="/contact/" class="notice-ticker__link" tabindex="-1">
+                      <strong>Flagged Circular (Verify with Pune Office):</strong> 15% Fee Revision W.E.F. 15th Feb 2025 &middot; 10th/12th Apr/May Exams
+                    </a>
+                    <span class="notice-ticker__sep" aria-hidden="true">/</span>
+                  </li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- 2. EDITORIAL ABOUT TIMS MONOGRAPH & VERIFIED OUTCOME DOSSIER -->
       <section class="section" aria-labelledby="about-heading">
         <div class="container monograph-grid">
-          <div class="monograph-visuals" data-reveal>
+          <div class="monograph-visuals">
             <figure class="editorial-photo" data-reveal="image">
               <div class="editorial-photo__media">
                 <img
@@ -197,7 +277,7 @@
               </figcaption>
             </figure>
 
-            <div class="outcome-dossier">
+            <div class="outcome-dossier" data-reveal="scale">
               <div>
                 <div class="outcome-dossier__kicker">
                   <span data-icon="award" data-icon-size="14" aria-hidden="true"></span>
@@ -228,7 +308,7 @@
             </div>
           </div>
 
-          <div class="prose monograph-prose" data-reveal>
+          <div class="prose monograph-prose" data-reveal="right">
             <span class="section-kicker">About TIMS India</span>
             <h2 id="about-heading">Welcome to The TIMS INDIA</h2>
 
@@ -284,7 +364,7 @@
       <!-- 3. ARCHITECTURAL INSTITUTIONAL SCALE LEDGER (Source-Verified Data) -->
       <section class="section section--surface" aria-labelledby="ledger-heading">
         <div class="container ledger-wrap">
-          <div class="ledger-intro" data-reveal>
+          <div class="ledger-intro" data-reveal="left">
             <span class="section-kicker">Institutional Reach &amp; Standing</span>
             <h2 id="ledger-heading">Built on Over 15 Years of Higher-Education Counselling</h2>
             <p class="section-lead">
@@ -357,10 +437,72 @@
         </div>
       </section>
 
+      <!-- 3B. SUBTLE SCROLLING EDITORIAL TYPOGRAPHY STRIP -->
+      <div class="editorial-strip-band" role="region" aria-label="TIMS India Institutional Pillars">
+        <div class="tims-marquee editorial-strip__marquee">
+          <div class="tims-marquee__viewport tims-marquee__viewport--fade">
+            <div class="tims-marquee__track">
+              <ul class="tims-marquee__group">
+                <li class="editorial-strip__item">
+                  <span>Learn Today, Lead Tomorrow</span>
+                  <span class="editorial-strip__mark" aria-hidden="true"></span>
+                </li>
+                <li class="editorial-strip__item">
+                  <span>15+ Years Academic Counselling</span>
+                  <span class="editorial-strip__mark" aria-hidden="true"></span>
+                </li>
+                <li class="editorial-strip__item">
+                  <span>11+ Government-Accredited Universities</span>
+                  <span class="editorial-strip__mark" aria-hidden="true"></span>
+                </li>
+                <li class="editorial-strip__item">
+                  <span>Regular &middot; Distance &middot; Online Modes</span>
+                  <span class="editorial-strip__mark" aria-hidden="true"></span>
+                </li>
+                <li class="editorial-strip__item">
+                  <span>Books, E-Books, PPTs, PDFs &amp; Videos</span>
+                  <span class="editorial-strip__mark" aria-hidden="true"></span>
+                </li>
+                <li class="editorial-strip__item">
+                  <span>Kothrud, Pune &mdash; 411038</span>
+                  <span class="editorial-strip__mark" aria-hidden="true"></span>
+                </li>
+              </ul>
+              <ul class="tims-marquee__group" aria-hidden="true">
+                <li class="editorial-strip__item">
+                  <span>Learn Today, Lead Tomorrow</span>
+                  <span class="editorial-strip__mark" aria-hidden="true"></span>
+                </li>
+                <li class="editorial-strip__item">
+                  <span>15+ Years Academic Counselling</span>
+                  <span class="editorial-strip__mark" aria-hidden="true"></span>
+                </li>
+                <li class="editorial-strip__item">
+                  <span>11+ Government-Accredited Universities</span>
+                  <span class="editorial-strip__mark" aria-hidden="true"></span>
+                </li>
+                <li class="editorial-strip__item">
+                  <span>Regular &middot; Distance &middot; Online Modes</span>
+                  <span class="editorial-strip__mark" aria-hidden="true"></span>
+                </li>
+                <li class="editorial-strip__item">
+                  <span>Books, E-Books, PPTs, PDFs &amp; Videos</span>
+                  <span class="editorial-strip__mark" aria-hidden="true"></span>
+                </li>
+                <li class="editorial-strip__item">
+                  <span>Kothrud, Pune &mdash; 411038</span>
+                  <span class="editorial-strip__mark" aria-hidden="true"></span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+
       <!-- 4. INTERACTIVE PROGRAMME DISCOVERY EXPLORER -->
       <section id="programmes" class="section section--white" aria-labelledby="programmes-heading">
         <div class="container">
-          <div class="section-header" data-reveal>
+          <div class="section-header" data-reveal="heading">
             <span class="section-kicker">Academic Programmes</span>
             <h2 id="programmes-heading">Explore Accredited Degrees, Diplomas &amp; Specializations</h2>
             <p class="section-lead">
@@ -368,7 +510,7 @@
             </p>
           </div>
 
-          <div class="explorer-toolbar" data-reveal>
+          <div class="explorer-toolbar" data-reveal="fade">
             <div class="explorer-tabs-scroll">
               <div class="explorer-tabs" role="tablist" aria-label="Filter programmes by category">
                 <button type="button" role="tab" aria-selected="true" class="explorer-tab is-active" data-programme-filter="all">
@@ -695,7 +837,7 @@
       <!-- 5. STUDENT'S CORNER ACADEMIC HUB -->
       <section class="section" aria-labelledby="student-corner-heading">
         <div class="container">
-          <div class="section-header" data-reveal>
+          <div class="section-header" data-reveal="heading">
             <span class="section-kicker">Student's Corner</span>
             <h2 id="student-corner-heading">Admissions Compliance, Academic Calendar &amp; Resources</h2>
             <p class="section-lead">
@@ -704,7 +846,7 @@
           </div>
 
           <div class="student-hub">
-            <div class="student-hub__rail" data-reveal>
+            <div class="student-hub__rail">
               <figure class="library-frame" data-reveal="image">
                 <img
                   src="/assets/images/tims-library-study.jpg"
@@ -718,7 +860,7 @@
               </figure>
 
               <!-- Transparently Flagged Legacy Circular (Pending Current Session Confirmation) -->
-              <aside class="circular-notice" aria-label="Published Institutional Circular Notice">
+              <aside class="circular-notice" aria-label="Published Institutional Circular Notice" data-reveal="fade">
                 <div class="circular-notice__flag">
                   <span data-icon="alert-triangle" data-icon-size="14" aria-hidden="true"></span>
                   <span>Published Circular &middot; Pending Confirmation</span>
@@ -841,10 +983,186 @@
         </div>
       </section>
 
+      <!-- 5B. GENUINE CAMPUS & LEARNING ENVIRONMENT PHOTOGRAPHY MARQUEE -->
+      <section class="campus-gallery-band" aria-labelledby="campus-gallery-heading">
+        <div class="container">
+          <div class="marquee-section-head" data-reveal="heading">
+            <span class="section-kicker">Campus &amp; Learning Environment</span>
+            <h2 id="campus-gallery-heading" class="marquee-section-head__title">
+              Built for Working Professionals &amp; Management Scholars
+            </h2>
+            <p class="marquee-section-head__note">
+              Collaborative campus courtyard, seminar mentoring, modern research commons, and career-focused graduate cohorts.
+            </p>
+          </div>
+        </div>
+        <div class="tims-marquee campus-marquee">
+          <div class="tims-marquee__viewport tims-marquee__viewport--fade">
+            <div class="tims-marquee__track">
+              <div class="tims-marquee__group">
+                <figure class="campus-marquee__card">
+                  <div class="campus-marquee__media">
+                    <img
+                      src="/assets/images/tims-campus-hero.jpg"
+                      alt="Students collaborating across the landscaped sandstone TIMS India campus courtyard"
+                      class="campus-marquee__img"
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                    />
+                  </div>
+                  <figcaption class="campus-marquee__caption">
+                    <span class="campus-marquee__tag">Campus Life</span>
+                    <span class="campus-marquee__title">Student Courtyard &amp; Academic Commons</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="campus-marquee__card">
+                  <div class="campus-marquee__media">
+                    <img
+                      src="/assets/images/tims-seminar-editorial.jpg"
+                      alt="Faculty mentoring postgraduate management scholars in an interactive seminar"
+                      class="campus-marquee__img"
+                      width="1200"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                    />
+                  </div>
+                  <figcaption class="campus-marquee__caption">
+                    <span class="campus-marquee__tag">Executive Mentoring</span>
+                    <span class="campus-marquee__title">Case-Based Faculty Counselling</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="campus-marquee__card">
+                  <div class="campus-marquee__media">
+                    <img
+                      src="/assets/images/tims-library-study.jpg"
+                      alt="Students preparing assignments inside the sunlit university library study hall"
+                      class="campus-marquee__img"
+                      width="900"
+                      height="1200"
+                      loading="lazy"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                    />
+                  </div>
+                  <figcaption class="campus-marquee__caption">
+                    <span class="campus-marquee__tag">Academic Study</span>
+                    <span class="campus-marquee__title">Library &amp; Multi-Format Resources</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="campus-marquee__card">
+                  <div class="campus-marquee__media">
+                    <img
+                      src="/assets/images/hero-campus.jpg"
+                      alt="TIMS India graduates and management students holding academic textbooks"
+                      class="campus-marquee__img"
+                      width="1024"
+                      height="500"
+                      loading="lazy"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                    />
+                  </div>
+                  <figcaption class="campus-marquee__caption">
+                    <span class="campus-marquee__tag">Graduate Readiness</span>
+                    <span class="campus-marquee__title">Industry-Aligned Career Preparation</span>
+                  </figcaption>
+                </figure>
+              </div>
+
+              <div class="tims-marquee__group" aria-hidden="true">
+                <figure class="campus-marquee__card">
+                  <div class="campus-marquee__media">
+                    <img
+                      src="/assets/images/tims-campus-hero.jpg"
+                      alt=""
+                      class="campus-marquee__img"
+                      width="1280"
+                      height="720"
+                      loading="lazy"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                    />
+                  </div>
+                  <figcaption class="campus-marquee__caption">
+                    <span class="campus-marquee__tag">Campus Life</span>
+                    <span class="campus-marquee__title">Student Courtyard &amp; Academic Commons</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="campus-marquee__card">
+                  <div class="campus-marquee__media">
+                    <img
+                      src="/assets/images/tims-seminar-editorial.jpg"
+                      alt=""
+                      class="campus-marquee__img"
+                      width="1200"
+                      height="900"
+                      loading="lazy"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                    />
+                  </div>
+                  <figcaption class="campus-marquee__caption">
+                    <span class="campus-marquee__tag">Executive Mentoring</span>
+                    <span class="campus-marquee__title">Case-Based Faculty Counselling</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="campus-marquee__card">
+                  <div class="campus-marquee__media">
+                    <img
+                      src="/assets/images/tims-library-study.jpg"
+                      alt=""
+                      class="campus-marquee__img"
+                      width="900"
+                      height="1200"
+                      loading="lazy"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                    />
+                  </div>
+                  <figcaption class="campus-marquee__caption">
+                    <span class="campus-marquee__tag">Academic Study</span>
+                    <span class="campus-marquee__title">Library &amp; Multi-Format Resources</span>
+                  </figcaption>
+                </figure>
+
+                <figure class="campus-marquee__card">
+                  <div class="campus-marquee__media">
+                    <img
+                      src="/assets/images/hero-campus.jpg"
+                      alt=""
+                      class="campus-marquee__img"
+                      width="1024"
+                      height="500"
+                      loading="lazy"
+                      decoding="async"
+                      referrerpolicy="no-referrer"
+                    />
+                  </div>
+                  <figcaption class="campus-marquee__caption">
+                    <span class="campus-marquee__tag">Graduate Readiness</span>
+                    <span class="campus-marquee__title">Industry-Aligned Career Preparation</span>
+                  </figcaption>
+                </figure>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <!-- 6. SECURITY-FIRST FEE PAYMENT CENTER (DECOUPLED RAZORPAY + RTGS/NEFT) -->
       <section id="fee-payment" class="section section--surface" aria-labelledby="payment-heading">
         <div class="container">
-          <div class="section-header" data-reveal>
+          <div class="section-header" data-reveal="heading">
             <span class="section-kicker">Authorized Fee Remittance</span>
             <h2 id="payment-heading">Fee Payment &amp; Official Bank Transfer Desk</h2>
             <p class="section-lead">
@@ -853,14 +1171,14 @@
           </div>
 
           <!-- Interactive Fee Payment & Official Bank Transfer Desk -->
-          <div data-component="payment-hub" data-reveal></div>
+          <div data-component="payment-hub" data-reveal="scale"></div>
         </div>
       </section>
 
       <!-- 7. ADMISSIONS CONSULTATION BAND WITH SELECTIVE GLASSMORPHIC OFFICE CARD -->
       <section class="section section--white" aria-labelledby="consultation-heading">
         <div class="container">
-          <div class="consultation-band" data-reveal>
+          <div class="consultation-band" data-reveal="scale">
             <div class="consultation-band__copy">
               <span class="section-kicker">Admissions &amp; Career Counselling</span>
               <h2 id="consultation-heading" class="consultation-band__title">
@@ -902,6 +1220,30 @@
               <div class="consultation-office__row">
                 <span class="consultation-office__icon" data-icon="globe" data-icon-size="16" aria-hidden="true"></span>
                 <span>Website: <a href="https://www.timsindia.com/" target="_blank" rel="noopener noreferrer">www.timsindia.com</a></span>
+              </div>
+              <div class="channel-btn-row" aria-label="Verified TIMS India Channels">
+                <a
+                  href="https://www.instagram.com/tims.info?igsh=MXA2OGlzZzZuOXh2Ng%3D%3D&utm_source=qr"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--instagram btn--sm"
+                  aria-label="Follow TIMS India on Instagram"
+                  title="TIMS India on Instagram (@tims.info)"
+                >
+                  <span data-icon="instagram" data-icon-size="16" aria-hidden="true"></span>
+                  <span>Instagram (@tims.info)</span>
+                </a>
+                <a
+                  href="https://wa.me/919766474925?text=Hi"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  class="btn btn--whatsapp btn--sm"
+                  aria-label="Message TIMS India Admissions Desk on WhatsApp"
+                  title="Message TIMS India on WhatsApp"
+                >
+                  <span data-icon="whatsapp" data-icon-size="16" aria-hidden="true"></span>
+                  <span>WhatsApp Desk</span>
+                </a>
               </div>
             </div>
           </div>

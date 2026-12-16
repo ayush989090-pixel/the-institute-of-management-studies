@@ -192,11 +192,19 @@
         mailLink.textContent = "Send via Email (admission@timsindia.com)";
 
         const waLink = document.createElement("a");
-        waLink.className = "btn btn--outline btn--sm";
+        waLink.className = "btn btn--whatsapp btn--sm";
         waLink.href = waHref;
         waLink.target = "_blank";
         waLink.rel = "noopener noreferrer";
-        waLink.textContent = "Send via WhatsApp";
+        if (window.TIMS_ICONS && typeof window.TIMS_ICONS.render === "function") {
+          const iconWrap = document.createElement("span");
+          iconWrap.setAttribute("aria-hidden", "true");
+          iconWrap.innerHTML = window.TIMS_ICONS.render("whatsapp", { size: 15 });
+          waLink.appendChild(iconWrap);
+        }
+        const waLabel = document.createElement("span");
+        waLabel.textContent = "Send via WhatsApp";
+        waLink.appendChild(waLabel);
 
         actionsWrap.append(mailLink, waLink);
         statusBox.append(leadStrong, descText, actionsWrap);
@@ -310,9 +318,56 @@
       }
     });
 
+    let scrollPending = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (scrollPending) return;
+        scrollPending = true;
+        requestAnimationFrame(() => {
+          scrollPending = false;
+          revealVisibleOrPassed();
+        });
+      },
+      { passive: true }
+    );
+
     window.addEventListener("hashchange", () => {
       requestAnimationFrame(revealVisibleOrPassed);
     });
+  }
+
+  /* 6. Desktop-Only Gentle Photographic Hero Parallax */
+  function initInnerParallax() {
+    const targets = Array.from(document.querySelectorAll("[data-parallax-bg]"));
+    if (!targets.length) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    const desktopMq = window.matchMedia("(min-width: 992px)");
+    let ticking = false;
+
+    function updateParallax() {
+      ticking = false;
+      if (!desktopMq.matches) {
+        targets.forEach((el) => el.style.removeProperty("--parallax-y"));
+        return;
+      }
+      const scrollY = window.scrollY || window.pageYOffset || 0;
+      const offset = Math.max(0, Math.min(18, scrollY * 0.04));
+      targets.forEach((el) => {
+        el.style.setProperty("--parallax-y", `${offset.toFixed(1)}px`);
+      });
+    }
+
+    function scheduleParallax() {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(updateParallax);
+    }
+
+    updateParallax();
+    window.addEventListener("scroll", scheduleParallax, { passive: true });
+    window.addEventListener("resize", scheduleParallax, { passive: true });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
@@ -321,5 +376,6 @@
     initCatalogueJumpNav();
     initMobileProgrammeNav();
     initInnerReveals();
+    initInnerParallax();
   });
 })();

@@ -19,6 +19,7 @@
     <!-- Institutional Typography: Barlow Semi Condensed + DM Sans + IBM Plex Mono + Noto Sans Devanagari -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="/assets/images/tims-campus-hero.jpg" fetchpriority="high" />
     <link
       href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
       rel="stylesheet"
@@ -55,7 +56,7 @@
     <main id="main-content">
 
       
-      <header class="page-hero">
+      <header class="page-hero page-hero--photo" style="--hero-photo: url('/assets/images/tims-campus-hero.jpg'); --hero-pos-y: 42%;" data-parallax-bg>
         <div class="container">
           <nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="/">Home</a></li><li aria-hidden="true">/</li><li aria-current="page">Contact Us</li></ol></nav>
           <div class="page-hero__top">
@@ -70,9 +71,9 @@
             <span data-icon="phone" data-icon-size="14" aria-hidden="true"></span>
             <span class="tabular-nums">Call +91 97664 74925</span>
           </a>
-          <a href="https://wa.me/919766474925" target="_blank" rel="noopener noreferrer" class="btn btn--outline btn--sm">
-            <span data-icon="whatsapp" data-icon-size="14" aria-hidden="true"></span>
-            <span>WhatsApp</span>
+          <a href="https://wa.me/919766474925" target="_blank" rel="noopener noreferrer" class="btn btn--whatsapp btn--sm" aria-label="Chat with TIMS India Admissions Desk on WhatsApp" title="Chat on WhatsApp">
+            <span data-icon="whatsapp" data-icon-size="15" aria-hidden="true"></span>
+            <span>WhatsApp Desk</span>
           </a>
         </div>
           </div>
@@ -81,7 +82,7 @@
       <section class="section">
         <div class="container">
           <div class="form-split">
-            <article class="content-surface" data-reveal>
+            <article class="content-surface" data-reveal="left">
               <h2>Send an Admissions Enquiry</h2>
               <p>Fill out the form below to prepare a direct enquiry for our Kothrud, Pune admissions team.</p>
               <form data-tims-form="contact" novalidate>
@@ -132,7 +133,7 @@
               </form>
             </article>
 
-            <aside class="rail-card" aria-label="Official Address and Contact Information">
+            <aside class="rail-card" aria-label="Official Address and Contact Information" data-reveal="right">
               <h2 class="rail-card__title">Address &amp; Official Contacts</h2>
               <ul class="contact-info-list">
                 <li class="contact-info-list__item">
@@ -170,15 +171,31 @@
                   </div>
                 </li>
                 <li class="contact-info-list__item">
-                  <div class="contact-info-list__row">
-                    <span class="contact-info-list__icon" data-icon="globe" data-icon-size="16" aria-hidden="true"></span>
-                    <div>
-                      <span class="contact-info-list__label">Verified Official Channels</span>
-                      <div class="contact-info-list__value">
-                        <a href="https://www.instagram.com/tims.info/" target="_blank" rel="noopener noreferrer">Instagram (@tims.info)</a>
-                        &middot;
-                        <a href="https://wa.me/919766474925" target="_blank" rel="noopener noreferrer">WhatsApp Desk</a>
-                      </div>
+                  <div>
+                    <span class="contact-info-list__label">Verified Official Channels</span>
+                    <div class="contact-channels-row">
+                      <a
+                        href="https://www.instagram.com/tims.info/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn--instagram btn--sm"
+                        aria-label="Follow TIMS India on Instagram"
+                        title="TIMS India on Instagram (@tims.info)"
+                      >
+                        <span data-icon="instagram" data-icon-size="16" aria-hidden="true"></span>
+                        <span>Instagram (@tims.info)</span>
+                      </a>
+                      <a
+                        href="https://wa.me/919766474925"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        class="btn btn--whatsapp btn--sm"
+                        aria-label="Message TIMS India on WhatsApp"
+                        title="Chat on WhatsApp Desk"
+                      >
+                        <span data-icon="whatsapp" data-icon-size="16" aria-hidden="true"></span>
+                        <span>WhatsApp Desk</span>
+                      </a>
                     </div>
                   </div>
                 </li>
@@ -186,7 +203,7 @@
             </aside>
           </div>
 
-          <section class="map-frame-wrap" aria-label="TIMS Pune Office Location Map" data-reveal>
+          <section class="map-frame-wrap" aria-label="TIMS Pune Office Location Map" data-reveal="scale">
             <iframe
               class="map-frame"
               title="The Institute Of Management Studies, Siddhivinayak Building, Kothrud, Pune"

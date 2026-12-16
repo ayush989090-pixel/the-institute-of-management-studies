@@ -291,9 +291,16 @@ p:last-child {
 }
 
 .section--surface {
+  position: relative;
+  overflow: clip;
   background-color: var(--surface);
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
+}
+
+.section--surface > .container {
+  position: relative;
+  z-index: 1;
 }
 
 .section--white {
@@ -392,32 +399,82 @@ p:last-child {
 
   /* Restrained Architectural Surface Depth on Desktop Only */
   .section--surface {
-    background-image:
-      radial-gradient(ellipse 60% 50% at 88% 10%, rgba(0, 32, 90, 0.035) 0%, transparent 70%),
-      radial-gradient(rgba(0, 32, 90, 0.048) 1px, transparent 1px);
-    background-size: auto, 28px 28px;
+    background-image: radial-gradient(rgba(0, 32, 90, 0.045) 1px, transparent 1px);
+    background-size: 28px 28px;
+  }
+
+  .section--surface::before {
+    content: "";
+    position: absolute;
+    inset: -24% -10%;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(ellipse 46% 42% at 86% 18%, rgba(0, 32, 90, 0.05) 0%, transparent 72%),
+      radial-gradient(ellipse 40% 38% at 14% 82%, rgba(152, 2, 0, 0.032) 0%, transparent 70%);
+    will-change: transform;
+    animation: ambientSurfaceDrift 18s ease-in-out infinite alternate;
+  }
+}
+
+@keyframes ambientSurfaceDrift {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  100% {
+    transform: translate3d(-1.5%, 1.2%, 0) scale(1.03);
   }
 }
 
 /* Lightweight Compositor-Only Reveal Motion (Progressive Enhancement) */
 html.has-reveal-motion [data-reveal] {
   opacity: 0;
-  transform: translateY(14px);
+  transform: translate3d(0, 14px, 0);
   transition:
-    opacity 420ms var(--ease-out),
-    transform 480ms var(--ease-out);
+    opacity 460ms var(--ease-out),
+    transform 520ms var(--ease-out);
+}
+
+html.has-reveal-motion [data-reveal="heading"] {
+  opacity: 0;
+  transform: translate3d(0, 12px, 0);
+  transition:
+    opacity 440ms var(--ease-out),
+    transform 500ms var(--ease-out);
+}
+
+html.has-reveal-motion [data-reveal="fade"] {
+  opacity: 0;
+  transform: none;
+  transition: opacity 480ms var(--ease-out);
 }
 
 html.has-reveal-motion [data-reveal="scale"] {
-  transform: translateY(10px) scale(0.988);
+  transform: translate3d(0, 10px, 0) scale(0.985);
 }
 
 html.has-reveal-motion [data-reveal="image"] {
   opacity: 0;
-  transform: translateY(10px) scale(1.018);
+  transform: translate3d(0, 10px, 0) scale(1.018);
   transition:
-    opacity 500ms var(--ease-out),
-    transform 620ms var(--ease-out);
+    opacity 540ms var(--ease-out),
+    transform 660ms var(--ease-out);
+}
+
+html.has-reveal-motion [data-reveal="left"],
+html.has-reveal-motion [data-reveal="right"] {
+  opacity: 0;
+  transform: translate3d(0, 14px, 0);
+}
+
+@media (min-width: 768px) {
+  html.has-reveal-motion [data-reveal="left"] {
+    transform: translate3d(-18px, 0, 0);
+  }
+
+  html.has-reveal-motion [data-reveal="right"] {
+    transform: translate3d(18px, 0, 0);
+  }
 }
 
 html.has-reveal-motion [data-reveal].is-revealed {
@@ -425,16 +482,36 @@ html.has-reveal-motion [data-reveal].is-revealed {
   transform: none;
 }
 
+/* Subtle architectural accent line reveal on section kickers */
+.section-kicker::after {
+  content: "";
+  display: inline-block;
+  width: 24px;
+  height: 1.5px;
+  border-radius: 2px;
+  background-color: rgba(152, 2, 0, 0.45);
+  transform-origin: left center;
+  transition: transform 520ms var(--ease-out);
+}
+
+html.has-reveal-motion [data-reveal]:not(.is-revealed) .section-kicker::after {
+  transform: scaleX(0);
+}
+
+html.has-reveal-motion [data-reveal].is-revealed .section-kicker::after {
+  transform: scaleX(1);
+}
+
 html.has-reveal-motion [data-reveal-stagger] > * {
   opacity: 0;
-  transform: translateY(12px);
+  transform: translate3d(0, 14px, 0);
   transition:
-    opacity 400ms var(--ease-out),
-    transform 460ms var(--ease-out),
+    opacity 420ms var(--ease-out),
+    transform 480ms var(--ease-out),
     border-color var(--transition),
     box-shadow var(--transition),
     background-color var(--transition);
-  transition-delay: calc(var(--stagger-index, 0) * 48ms), calc(var(--stagger-index, 0) * 48ms), 0ms, 0ms, 0ms;
+  transition-delay: calc(var(--stagger-index, 0) * 52ms), calc(var(--stagger-index, 0) * 52ms), 0ms, 0ms, 0ms;
 }
 
 html.has-reveal-motion [data-reveal-stagger].is-revealed > * {
@@ -444,11 +521,20 @@ html.has-reveal-motion [data-reveal-stagger].is-revealed > * {
 
 /* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
+  .section--surface::before {
+    animation: none !important;
+    transform: none !important;
+  }
+
   html.has-reveal-motion [data-reveal],
   html.has-reveal-motion [data-reveal-stagger] > * {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;
+  }
+
+  html.has-reveal-motion [data-reveal] .section-kicker::after {
+    transform: scaleX(1) !important;
   }
 
   *,

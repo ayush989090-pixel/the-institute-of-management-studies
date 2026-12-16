@@ -19,6 +19,7 @@
     <!-- Institutional Typography: Barlow Semi Condensed + DM Sans + IBM Plex Mono + Noto Sans Devanagari -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="image" href="/assets/images/tims-seminar-editorial.jpg" fetchpriority="high" />
     <link
       href="https://fonts.googleapis.com/css2?family=Barlow+Semi+Condensed:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500;600&family=Noto+Sans+Devanagari:wght@400;500;600;700&display=swap"
       rel="stylesheet"
@@ -61,7 +62,7 @@
     <main id="main-content">
 
       
-      <header class="page-hero">
+      <header class="page-hero page-hero--photo" style="--hero-photo: url('/assets/images/tims-seminar-editorial.jpg'); --hero-pos-y: 30%;" data-parallax-bg>
         <div class="container">
           <nav aria-label="Breadcrumb"><ol class="breadcrumbs"><li><a href="/">Home</a></li><li aria-hidden="true">/</li><li><a href="/about-us/">About Us</a></li><li aria-hidden="true">/</li><li aria-current="page">Why Us</li></ol></nav>
           <div class="page-hero__top">
@@ -80,24 +81,11 @@
       </header>
       <section class="section">
         <div class="container">
-          <figure class="editorial-banner" data-reveal="image">
-            <img
-              src="/assets/images/tims-campus-hero.jpg"
-              alt="Students walking across an Indian higher-education campus courtyard"
-              class="editorial-banner__img"
-              width="1376"
-              height="768"
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption class="editorial-banner__caption">Accredited Regular, Distance, and Online learning pathways facilitated through TIMS India, Kothrud, Pune.</figcaption>
-          </figure>
-
           <div class="article-shell">
-            <article class="content-surface" data-reveal>
+            <article class="content-surface" data-reveal="fade">
               <h2>Key Reasons Students Choose TIMS India</h2>
               <p>Every commitment below reflects TIMS India&rsquo;s documented academic and student support framework:</p>
-              <ol class="strengths-grid">
+              <ol class="strengths-grid" data-reveal-stagger>
         <li class="strength-item">
           <span class="strength-item__num">01</span>
           <span class="strength-item__text">Leveraging more than 15+ years of industry knowledge</span>
@@ -162,6 +150,233 @@
               </div>
             </aside>
           </div>
+        </div>
+      </section>
+      
+      <section class="programme-highlights-band" aria-label="Officially Offered TIMS India Programmes">
+        
+      <div class="container">
+        <div class="marquee-section-head">
+          <span class="section-kicker">Accredited Academic Portfolio</span>
+          <h2 class="marquee-section-head__title">Officially Offered TIMS India Programmes</h2>
+          <p class="marquee-section-head__note">Select any programme pathway below for verified duration, eligibility, and fee details.</p>
+        </div>
+      </div>
+      <div class="tims-marquee programme-marquee">
+        <div class="tims-marquee__viewport tims-marquee__viewport--fade">
+          <div class="tims-marquee__track">
+            
+    <div class="tims-marquee__group">
+      
+        <a href="/mba/" class="programme-marquee__card">
+          <div>
+            <div class="programme-marquee__meta">Postgraduate · 9 Tracks</div>
+            <div class="programme-marquee__title">MBA Programmes</div>
+            <p class="programme-marquee__desc">Aviation, Finance, HR, IT, IB, LSCM, Marketing, Operations &amp; Project.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+        <a href="/mba-hc-healthcare-management/" class="programme-marquee__card">
+          <div>
+            <div class="programme-marquee__meta">Healthcare · 6 Tracks</div>
+            <div class="programme-marquee__title">MBA Healthcare &amp; PH</div>
+            <p class="programme-marquee__desc">Healthcare, Hospital Admin, Public Health &amp; Pharmaceutical tracks.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+        <a href="/e-mba/" class="programme-marquee__card">
+          <div>
+            <div class="programme-marquee__meta">Executive · 1 Year</div>
+            <div class="programme-marquee__title">Executive – MBA</div>
+            <p class="programme-marquee__desc">28 accelerated specializations for experienced professionals.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+        <a href="/bba/" class="programme-marquee__card">
+          <div>
+            <div class="programme-marquee__meta">Undergraduate · 3 Years</div>
+            <div class="programme-marquee__title">BBA Programmes</div>
+            <p class="programme-marquee__desc">9 foundation business administration tracks after 10+2.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+        <a href="/msc-all/" class="programme-marquee__card">
+          <div>
+            <div class="programme-marquee__meta">Science · 2 Years</div>
+            <div class="programme-marquee__title">M.Sc. &amp; Clinical Research</div>
+            <p class="programme-marquee__desc">Postgraduate science and clinical research degree pathways.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+        <a href="/pgd/" class="programme-marquee__card">
+          <div>
+            <div class="programme-marquee__meta">Diploma · 1 Year</div>
+            <div class="programme-marquee__title">Post Graduate Diploma</div>
+            <p class="programme-marquee__desc">20 career-focused postgraduate specialization diplomas.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+        <a href="/schooling-programmes/" class="programme-marquee__card">
+          <div>
+            <div class="programme-marquee__meta">Schooling · X &amp; XII</div>
+            <div class="programme-marquee__title">Open Schooling</div>
+            <p class="programme-marquee__desc">Structured 10th and 12th completion in Arts, Commerce &amp; Science.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+        <a href="/gdca-chm/" class="programme-marquee__card">
+          <div>
+            <div class="programme-marquee__meta">Govt. Diploma · Pune</div>
+            <div class="programme-marquee__title">GDCA &amp; CHM College</div>
+            <p class="programme-marquee__desc">Maharashtra Co-operation &amp; Cooperative Housing Management.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+        <a href="/courses-2/" class="programme-marquee__card">
+          <div>
+            <div class="programme-marquee__meta">5 Complete Streams</div>
+            <div class="programme-marquee__title">B.Tech, Diploma, B.Ed., LLB &amp; B.Com</div>
+            <p class="programme-marquee__desc">Full eligibility and career pathways across engineering, law &amp; commerce.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+    </div>
+            
+    <div class="tims-marquee__group" aria-hidden="true">
+      
+        <a href="/mba/" class="programme-marquee__card" tabindex="-1">
+          <div>
+            <div class="programme-marquee__meta">Postgraduate · 9 Tracks</div>
+            <div class="programme-marquee__title">MBA Programmes</div>
+            <p class="programme-marquee__desc">Aviation, Finance, HR, IT, IB, LSCM, Marketing, Operations &amp; Project.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+        <a href="/mba-hc-healthcare-management/" class="programme-marquee__card" tabindex="-1">
+          <div>
+            <div class="programme-marquee__meta">Healthcare · 6 Tracks</div>
+            <div class="programme-marquee__title">MBA Healthcare &amp; PH</div>
+            <p class="programme-marquee__desc">Healthcare, Hospital Admin, Public Health &amp; Pharmaceutical tracks.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+        <a href="/e-mba/" class="programme-marquee__card" tabindex="-1">
+          <div>
+            <div class="programme-marquee__meta">Executive · 1 Year</div>
+            <div class="programme-marquee__title">Executive – MBA</div>
+            <p class="programme-marquee__desc">28 accelerated specializations for experienced professionals.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+        <a href="/bba/" class="programme-marquee__card" tabindex="-1">
+          <div>
+            <div class="programme-marquee__meta">Undergraduate · 3 Years</div>
+            <div class="programme-marquee__title">BBA Programmes</div>
+            <p class="programme-marquee__desc">9 foundation business administration tracks after 10+2.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+        <a href="/msc-all/" class="programme-marquee__card" tabindex="-1">
+          <div>
+            <div class="programme-marquee__meta">Science · 2 Years</div>
+            <div class="programme-marquee__title">M.Sc. &amp; Clinical Research</div>
+            <p class="programme-marquee__desc">Postgraduate science and clinical research degree pathways.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+        <a href="/pgd/" class="programme-marquee__card" tabindex="-1">
+          <div>
+            <div class="programme-marquee__meta">Diploma · 1 Year</div>
+            <div class="programme-marquee__title">Post Graduate Diploma</div>
+            <p class="programme-marquee__desc">20 career-focused postgraduate specialization diplomas.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+        <a href="/schooling-programmes/" class="programme-marquee__card" tabindex="-1">
+          <div>
+            <div class="programme-marquee__meta">Schooling · X &amp; XII</div>
+            <div class="programme-marquee__title">Open Schooling</div>
+            <p class="programme-marquee__desc">Structured 10th and 12th completion in Arts, Commerce &amp; Science.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+        <a href="/gdca-chm/" class="programme-marquee__card" tabindex="-1">
+          <div>
+            <div class="programme-marquee__meta">Govt. Diploma · Pune</div>
+            <div class="programme-marquee__title">GDCA &amp; CHM College</div>
+            <p class="programme-marquee__desc">Maharashtra Co-operation &amp; Cooperative Housing Management.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+        <a href="/courses-2/" class="programme-marquee__card" tabindex="-1">
+          <div>
+            <div class="programme-marquee__meta">5 Complete Streams</div>
+            <div class="programme-marquee__title">B.Tech, Diploma, B.Ed., LLB &amp; B.Com</div>
+            <p class="programme-marquee__desc">Full eligibility and career pathways across engineering, law &amp; commerce.</p>
+          </div>
+          <span class="programme-marquee__cta">
+            <span>View Details</span>
+            <span data-icon="arrow-right" data-icon-size="14" aria-hidden="true"></span>
+          </span>
+        </a>
+    </div>
+          </div>
+        </div>
+      </div>
+      </section>
+      <section class="section">
+        <div class="container">
           
       <section class="page-cta-strip" aria-label="Admissions Action" data-reveal>
         <div>

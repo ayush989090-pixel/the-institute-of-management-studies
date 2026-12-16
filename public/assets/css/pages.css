@@ -9,11 +9,123 @@
    Light Theme Only · Official TIMS Brand Palette Preserved Verbatim.
    ========================================================================== */
 
-/* ---------- 1. Mobile-First Editorial Page Hero ---------- */
+/* ---------- 1. Mobile-First Editorial & Photographic Page Heroes ---------- */
 .page-hero {
+  position: relative;
+  overflow: hidden;
   background: linear-gradient(180deg, var(--primary-light) 0%, var(--white) 100%);
   border-bottom: 1px solid var(--border);
   padding-block: 24px 24px;
+}
+
+.page-hero > .container {
+  position: relative;
+  z-index: 2;
+}
+
+/* Domain-specific architectural variants for non-photo pages */
+.page-hero--executive {
+  background:
+    radial-gradient(rgba(0, 32, 90, 0.05) 1px, transparent 1px),
+    linear-gradient(180deg, #eef3fa 0%, #ffffff 100%);
+  background-size: 24px 24px, auto;
+  border-top: 2px solid var(--primary);
+}
+
+.page-hero--healthcare {
+  background: linear-gradient(180deg, #eff7fb 0%, #ffffff 100%);
+  border-top: 2px solid var(--info);
+}
+
+.page-hero--civic {
+  background: linear-gradient(180deg, #f8f6f2 0%, #ffffff 100%);
+  border-top: 2px solid var(--secondary);
+}
+
+.page-hero--banking {
+  background: linear-gradient(180deg, #f2f6fb 0%, #ffffff 100%);
+  border-top: 2px solid var(--primary);
+}
+
+.page-hero--reference {
+  background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+}
+
+/* Genuine photographic inner-page heroes with natural neutral scrim (zero blue overlay) */
+.page-hero--photo {
+  background-color: #1f2630;
+  background-image: var(--hero-photo);
+  background-repeat: no-repeat;
+  background-size: cover;
+  background-position: center var(--hero-pos-y, 35%);
+  border-bottom: 1px solid rgba(15, 23, 42, 0.28);
+  padding-block: 32px 34px;
+}
+
+.page-hero--photo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(
+    180deg,
+    rgba(11, 15, 22, 0.72) 0%,
+    rgba(11, 15, 22, 0.56) 52%,
+    rgba(11, 15, 22, 0.78) 100%
+  );
+}
+
+.page-hero--photo .breadcrumbs {
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.page-hero--photo .breadcrumbs a {
+  color: rgba(255, 255, 255, 0.94);
+}
+
+.page-hero--photo .breadcrumbs a:hover {
+  color: var(--white);
+}
+
+.page-hero--photo .page-hero__kicker {
+  width: fit-content;
+  max-width: 100%;
+  color: rgba(255, 255, 255, 0.96);
+  padding-bottom: 5px;
+  border-bottom: 2px solid var(--secondary);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
+}
+
+.page-hero--photo .page-hero__title {
+  color: var(--white);
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.36);
+}
+
+.page-hero--photo .page-hero__lead {
+  color: rgba(255, 255, 255, 0.92);
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.34);
+}
+
+.page-hero--photo .page-hero__meta {
+  color: rgba(255, 255, 255, 0.88);
+  border-top-color: rgba(255, 255, 255, 0.24);
+}
+
+.page-hero--photo .page-hero__meta strong {
+  color: var(--white);
+}
+
+.page-hero--photo .btn--outline {
+  background-color: rgba(15, 20, 29, 0.38);
+  color: var(--white);
+  border-color: rgba(255, 255, 255, 0.74);
+}
+
+.page-hero--photo .btn--outline:hover {
+  background-color: var(--white);
+  color: var(--primary);
+  border-color: var(--white);
 }
 
 .page-hero__top {
@@ -90,6 +202,71 @@
 .page-hero__actions .btn {
   width: 100%;
   min-height: 46px;
+}
+
+/* Clean WhatsApp & Instagram focus inside contact rail */
+.contact-channels-row {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 6px;
+}
+
+.contact-channels-row .btn {
+  width: 100%;
+}
+
+/* Full-bleed atmospheric photographic quote band used inside editorial feature articles */
+.editorial-photo-band {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius-lg);
+  margin-block: 22px;
+  padding: 28px 18px;
+  background-color: #1f2630;
+  background-image: var(--band-photo);
+  background-size: cover;
+  background-position: center 34%;
+  border: 1px solid rgba(15, 23, 42, 0.18);
+  box-shadow: var(--shadow);
+}
+
+.editorial-photo-band::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    96deg,
+    rgba(11, 15, 22, 0.82) 0%,
+    rgba(11, 15, 22, 0.62) 60%,
+    rgba(11, 15, 22, 0.34) 100%
+  );
+}
+
+.editorial-photo-band__inner {
+  position: relative;
+  z-index: 1;
+  max-width: 52ch;
+}
+
+.editorial-photo-band__kicker {
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.71875rem;
+  font-weight: 600;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, 0.9);
+  margin-bottom: 8px;
+}
+
+.editorial-photo-band__quote {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(1.25rem, 3.8vw, 1.625rem);
+  font-weight: 700;
+  line-height: 1.24;
+  color: var(--white);
 }
 
 /* Mobile-First Horizontal Programme Switcher (< 992px only; desktop uses sticky sidebar) */
@@ -1926,6 +2103,53 @@ input[type="radio"] {
     padding-block: 44px 42px;
   }
 
+  .page-hero--executive {
+    background:
+      radial-gradient(rgba(0, 32, 90, 0.05) 1px, transparent 1px),
+      radial-gradient(ellipse 68% 72% at 90% 8%, rgba(0, 32, 90, 0.05) 0%, transparent 72%),
+      linear-gradient(180deg, #eef3fa 0%, #ffffff 100%);
+    background-size: 24px 24px, auto, auto;
+  }
+
+  .page-hero--healthcare {
+    background:
+      radial-gradient(ellipse 60% 65% at 88% 10%, rgba(3, 105, 161, 0.055) 0%, transparent 72%),
+      linear-gradient(180deg, #eff7fb 0%, #ffffff 100%);
+  }
+
+  .page-hero--civic {
+    background:
+      radial-gradient(ellipse 62% 65% at 88% 12%, rgba(152, 2, 0, 0.04) 0%, transparent 72%),
+      linear-gradient(180deg, #f8f6f2 0%, #ffffff 100%);
+  }
+
+  .page-hero--banking {
+    background: linear-gradient(180deg, #f2f6fb 0%, #ffffff 100%);
+  }
+
+  .page-hero--reference {
+    background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
+  }
+
+  .page-hero--photo {
+    background-color: #1f2630;
+    background-image: var(--hero-photo);
+    background-repeat: no-repeat;
+    background-size: cover;
+    background-position: center calc(var(--hero-pos-y, 35%) + var(--parallax-y, 0px));
+    padding-block: 56px 54px;
+  }
+
+  .page-hero--photo::before {
+    background: linear-gradient(
+      94deg,
+      rgba(11, 15, 22, 0.78) 0%,
+      rgba(11, 15, 22, 0.6) 48%,
+      rgba(11, 15, 22, 0.24) 84%,
+      rgba(11, 15, 22, 0.14) 100%
+    );
+  }
+
   .page-hero__top {
     flex-direction: row;
     flex-wrap: wrap;
@@ -1940,6 +2164,10 @@ input[type="radio"] {
 
   .page-hero__actions {
     flex-shrink: 0;
+  }
+
+  .editorial-photo-band {
+    padding: 36px 32px;
   }
 
   /* Hide mobile specialization strip on desktop where the sticky sidebar is shown */
