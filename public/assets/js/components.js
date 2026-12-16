@@ -1,9 +1,8 @@
 /**
- * TIMS INDIA — REUSABLE UNIVERSITY COMPONENT ENGINE (PHASE 3 REDESIGN)
- * Renders institutional top utility strip, translucent-on-scroll sticky masthead
- * with exact original 6-item navigation hierarchy, accessible glassmorphic Mega Menus,
- * nested submenus, smooth mobile drawer with animated icon + focus trap + accordion
- * transitions, institutional footer, and floating WhatsApp Admissions Desk.
+ * TIMS INDIA — REUSABLE UNIVERSITY COMPONENT ENGINE
+ * Renders institutional top utility strip, sticky masthead with the 6-item
+ * navigation hierarchy, accessible Mega Menus, nested submenus, mobile drawer
+ * with accordion transitions, institutional footer, and floating WhatsApp desk.
  */
 (function () {
   "use strict";
@@ -61,8 +60,7 @@
     return false;
   }
 
-  /* Lucide-compatible fallback paths so inner pages that do not yet load icons.js
-     render identical 1.75px minimal SVG geometry without broken icons. */
+  /* Inline vector icon fallbacks for shared navigation and UI controls. */
   const FALLBACK_PATHS = {
     "chevron-down": '<path d="m6 9 6 6 6-6"/>',
     "external-link":

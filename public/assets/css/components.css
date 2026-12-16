@@ -574,6 +574,19 @@ body.is-locked {
     transform 150ms var(--ease-out);
 }
 
+.btn [data-icon] {
+  transition: transform var(--transition);
+}
+
+.btn:hover [data-icon="arrow-right"] {
+  transform: translateX(3px);
+}
+
+.btn:hover [data-icon="external-link"],
+.btn:hover [data-icon="arrow-up-right"] {
+  transform: translate(2px, -2px);
+}
+
 .btn:active {
   transform: translateY(0) scale(0.985);
 }
@@ -921,12 +934,17 @@ body.is-locked {
   transition:
     background-color var(--transition),
     border-color var(--transition),
-    color var(--transition);
+    color var(--transition),
+    transform 150ms var(--ease-out);
 }
 
 .copy-btn:hover {
   background-color: var(--primary-light);
   border-color: var(--primary);
+}
+
+.copy-btn:active {
+  transform: scale(0.97);
 }
 
 .copy-btn.is-copied {

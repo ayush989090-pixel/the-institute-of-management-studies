@@ -537,6 +537,11 @@
   object-fit: cover;
   object-position: center 26%;
   display: block;
+  transition: transform 480ms var(--ease-out);
+}
+
+.editorial-figure:hover .editorial-figure__img:not(.editorial-figure__img--doc) {
+  transform: scale(1.02);
 }
 
 .editorial-figure__img--doc {
@@ -569,6 +574,11 @@
   object-fit: cover;
   object-position: center 32%;
   display: block;
+  transition: transform 480ms var(--ease-out);
+}
+
+.editorial-banner:hover .editorial-banner__img {
+  transform: scale(1.018);
 }
 
 .editorial-banner__caption {
@@ -750,6 +760,16 @@
   display: inline-flex;
   align-items: center;
   gap: 6px;
+}
+
+.portal-card__cta [data-icon],
+.pdf-card__cta [data-icon] {
+  transition: transform var(--transition);
+}
+
+.portal-card:hover .portal-card__cta [data-icon],
+.pdf-card:hover .pdf-card__cta [data-icon] {
+  transform: translate(2px, -2px);
 }
 
 .faq-search-wrap {
@@ -1900,6 +1920,9 @@ input[type="radio"] {
 /* Tier 4: Desktop (992px+) — Restore Sticky Sidebars & Full Multi-Column Layouts */
 @media (min-width: 992px) {
   .page-hero {
+    background:
+      radial-gradient(ellipse 68% 72% at 90% 8%, rgba(0, 32, 90, 0.045) 0%, transparent 72%),
+      linear-gradient(180deg, var(--primary-light) 0%, var(--white) 100%);
     padding-block: 44px 42px;
   }
 

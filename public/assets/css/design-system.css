@@ -389,19 +389,35 @@ p:last-child {
   .section-header {
     margin-bottom: 44px;
   }
+
+  /* Restrained Architectural Surface Depth on Desktop Only */
+  .section--surface {
+    background-image:
+      radial-gradient(ellipse 60% 50% at 88% 10%, rgba(0, 32, 90, 0.035) 0%, transparent 70%),
+      radial-gradient(rgba(0, 32, 90, 0.048) 1px, transparent 1px);
+    background-size: auto, 28px 28px;
+  }
 }
 
 /* Lightweight Compositor-Only Reveal Motion (Progressive Enhancement) */
 html.has-reveal-motion [data-reveal] {
   opacity: 0;
-  transform: translateY(10px);
+  transform: translateY(14px);
   transition:
-    opacity 360ms var(--ease-out),
-    transform 420ms var(--ease-out);
+    opacity 420ms var(--ease-out),
+    transform 480ms var(--ease-out);
 }
 
 html.has-reveal-motion [data-reveal="scale"] {
-  transform: translateY(8px) scale(0.99);
+  transform: translateY(10px) scale(0.988);
+}
+
+html.has-reveal-motion [data-reveal="image"] {
+  opacity: 0;
+  transform: translateY(10px) scale(1.018);
+  transition:
+    opacity 500ms var(--ease-out),
+    transform 620ms var(--ease-out);
 }
 
 html.has-reveal-motion [data-reveal].is-revealed {
@@ -409,9 +425,27 @@ html.has-reveal-motion [data-reveal].is-revealed {
   transform: none;
 }
 
+html.has-reveal-motion [data-reveal-stagger] > * {
+  opacity: 0;
+  transform: translateY(12px);
+  transition:
+    opacity 400ms var(--ease-out),
+    transform 460ms var(--ease-out),
+    border-color var(--transition),
+    box-shadow var(--transition),
+    background-color var(--transition);
+  transition-delay: calc(var(--stagger-index, 0) * 48ms), calc(var(--stagger-index, 0) * 48ms), 0ms, 0ms, 0ms;
+}
+
+html.has-reveal-motion [data-reveal-stagger].is-revealed > * {
+  opacity: 1;
+  transform: none;
+}
+
 /* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
-  html.has-reveal-motion [data-reveal] {
+  html.has-reveal-motion [data-reveal],
+  html.has-reveal-motion [data-reveal-stagger] > * {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

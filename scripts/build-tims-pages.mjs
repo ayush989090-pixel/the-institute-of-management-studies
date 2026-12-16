@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 /**
- * TIMS INDIA — STATIC PAGE BUILDER (PHASE 6)
- * Generates all 41 remaining WordPress-audited HTML5 pages into /public/<slug>/index.html
- * using 12 content-appropriate institutional layouts with zero content loss.
+ * TIMS INDIA — STATIC PAGE GENERATOR
+ * Generates all 41 institutional HTML5 pages into /public/<slug>/index.html
+ * using content-appropriate layouts with full original content preserved.
  */
 import fs from "node:fs";
 import path from "node:path";
@@ -350,7 +350,7 @@ function renderSpecLedger(specs) {
         </div>`;
     })
     .join("");
-  return `<section class="spec-ledger" aria-label="Programme Specifications" data-reveal>${cells}</section>`;
+  return `<section class="spec-ledger" aria-label="Programme Specifications" data-reveal-stagger>${cells}</section>`;
 }
 
 function renderBottomCta(title = "Ready to Enrol or Need Admissions Guidance?", sub = "Speak directly with our Pune Admissions Desk for eligibility verification, university details, and fee assistance.") {
@@ -445,7 +445,7 @@ function renderDocument({
     <meta name="twitter:description" content="${escapeHtml(description)}" />
     <link rel="canonical" href="${canonical}" />
 
-    <!-- Phase 2/3 Institutional Typography: Barlow Semi Condensed + DM Sans + IBM Plex Mono + Noto Sans Devanagari -->
+    <!-- Institutional Typography: Barlow Semi Condensed + DM Sans + IBM Plex Mono + Noto Sans Devanagari -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -616,7 +616,7 @@ function buildSchoolingPage() {
       })}
       <section class="section">
         <div class="container">
-          <div class="track-grid" data-reveal>${trackCardsHtml}</div>
+          <div class="track-grid" data-reveal-stagger>${trackCardsHtml}</div>
           <div class="mb-section">${renderSpecLedger(specs)}</div>
           <article class="content-surface" data-reveal>
             <h2>Admissions &amp; Verification</h2>
@@ -819,7 +819,7 @@ function buildAboutUsPage() {
             </article>
 
             <aside class="editorial-split__media" aria-label="TIMS Institutional Imagery & Verified Outcomes">
-              <figure class="editorial-figure">
+              <figure class="editorial-figure" data-reveal="image">
                 <img
                   src="/assets/images/tims-seminar-editorial.jpg"
                   alt="Faculty mentoring postgraduate management students in an interactive academic seminar at TIMS India"
@@ -831,7 +831,7 @@ function buildAboutUsPage() {
                 />
                 <figcaption class="editorial-figure__caption">Academic counselling and industry-aligned management guidance in Kothrud, Pune.</figcaption>
               </figure>
-              <figure class="editorial-figure">
+              <figure class="editorial-figure" data-reveal="image">
                 <img
                   src="/assets/images/about-tims.jpg"
                   alt="TIMS India Master of Public Health (2020–2022 Batch) student selections in National Health Mission, Maharashtra"
@@ -846,7 +846,7 @@ function buildAboutUsPage() {
             </aside>
           </div>
 
-          <section class="pillars-grid" aria-label="TIMS Institutional Pillars" data-reveal>
+          <section class="pillars-grid" aria-label="TIMS Institutional Pillars" data-reveal-stagger>
             <article class="pillar-card">
               <span class="pillar-card__num">01</span>
               <h2 class="pillar-card__title">Why Choose Us?</h2>
@@ -931,7 +931,7 @@ function buildWhyUsPage() {
       })}
       <section class="section">
         <div class="container">
-          <figure class="editorial-banner">
+          <figure class="editorial-banner" data-reveal="image">
             <img
               src="/assets/images/tims-campus-hero.jpg"
               alt="Students walking across an Indian higher-education campus courtyard"
@@ -1027,7 +1027,7 @@ function buildEditorialArticle(slug, { title, kicker, lead }) {
         <div class="container">
           <div class="article-shell">
             <article class="content-surface">
-              <figure class="editorial-banner">
+              <figure class="editorial-banner" data-reveal="image">
                 <img
                   src="/assets/images/tims-library-study.jpg"
                   alt="Student studying management textbooks and digital course materials in a quiet academic library"
@@ -1115,8 +1115,8 @@ function buildGdcaChmPage() {
             </div>
           </div>
 
-          <div class="gdca-grid">
-            <article class="content-surface" data-reveal>
+          <div class="gdca-grid" data-reveal-stagger>
+            <article class="content-surface">
               <h2>Eligibility Check &mdash; G.D.C&amp;A / C.H.M</h2>
               <p>Documents required for G.D.C&amp;A / C.H.M registration:</p>
               <ul class="check-list">
@@ -1299,7 +1299,7 @@ function buildEligibilityCheckPage() {
 
               <h2 class="mt-section">Online Verification Process</h2>
               <p>Choose your applicable academic qualification below to proceed to the official Google Form verification portal:</p>
-              <div class="portal-cards">
+              <div class="portal-cards" data-reveal-stagger>
                 <a href="https://forms.gle/Zui2dTFqtPVARBYW9" target="_blank" rel="noopener noreferrer" class="portal-card">
                   <div class="portal-card__top">
                     <span class="portal-card__tier">Portal 01 · Secondary</span>
@@ -1404,7 +1404,7 @@ function buildAcademicSectionPage() {
       })}
       <section class="section">
         <div class="container">
-          <div class="session-cards" data-reveal>
+          <div class="session-cards" data-reveal-stagger>
             <article class="session-card">
               <span class="session-card__kicker">
                 <span data-icon="calendar" data-icon-size="14" aria-hidden="true"></span>
@@ -1723,14 +1723,14 @@ function buildPlacementsPage() {
             <span class="section-kicker">Official Sector Reports (7 PDF Documents)</span>
             <h2>Placement &amp; Alumni Downloads</h2>
           </div>
-          <div class="pdf-library-grid" data-reveal>${pdfCardsHtml}</div>
+          <div class="pdf-library-grid" data-reveal-stagger>${pdfCardsHtml}</div>
 
           <div class="section-header">
             <span class="section-kicker">Corporate &amp; Industry Footprint</span>
             <h2>Recruiters &amp; Alumni Organizations (${recruiterLogos.length})</h2>
             <p class="section-lead">Organizations represented across TIMS India student placements and alumni networks.</p>
           </div>
-          <div class="recruiters-grid" data-reveal>${logoTilesHtml}</div>
+          <div class="recruiters-grid" data-reveal-stagger>${logoTilesHtml}</div>
 
           ${renderBottomCta()}
         </div>
@@ -2115,7 +2115,7 @@ function buildBlogPage() {
 
             <aside class="rail-card">
               <h3 class="rail-card__title">Editorial Articles &amp; Academic Guides</h3>
-              <p>No separate WordPress blog posts were published on the previous site. Read our verified long-form academic articles and institutional resources below:</p>
+              <p>No separate news articles are currently archived in this feed. Read our verified long-form academic articles and institutional resources below:</p>
               <ul class="rail-card__list">
                 <li><a href="/the-importance-of-distance-education/">The Importance of Distance Education &rarr;</a></li>
                 <li><a href="/why-ddistance-education/">Why Distance Education? A Comprehensive Analysis &rarr;</a></li>

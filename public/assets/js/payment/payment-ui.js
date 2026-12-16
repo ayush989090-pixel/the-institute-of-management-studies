@@ -1,5 +1,5 @@
 /**
- * TIMS INDIA — MODULAR FEE PAYMENT UI RENDERER (PHASE 3 VISUAL POLISH)
+ * TIMS INDIA — MODULAR FEE PAYMENT UI RENDERER
  * Cleanly separates UI rendering from payment configuration, API client, and status view.
  * Preserves all verified bank account details, Razorpay hosted link, and zero-secret rules.
  */

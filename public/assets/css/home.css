@@ -10,8 +10,9 @@
    Light Theme Only · Official TIMS Brand Palette & All Content Preserved.
    ========================================================================== */
 
-/* ---------- 1. Mobile-First Editorial Campus Hero ---------- */
+/* ---------- 1. Mobile-First Full-Background Editorial Campus Hero ---------- */
 .editorial-hero {
+  position: relative;
   background-color: var(--background);
   border-bottom: 1px solid var(--border);
 }
@@ -19,51 +20,41 @@
 .hero-banner {
   position: relative;
   width: 100%;
-  min-height: 0;
+  min-height: 410px;
   display: flex;
   align-items: center;
   overflow: hidden;
-  background-color: var(--primary);
+  background-color: #1f2630;
+  background-image: url("/assets/images/tims-campus-hero.jpg");
+  background-repeat: no-repeat;
+  background-size: cover;
+  /* Portrait crop focuses on central sandstone courtyard & students */
+  background-position: 62% 34%;
 }
 
-.hero-banner__bg {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  /* Portrait-optimized focal crop showing sunlit campus architecture & students */
-  object-position: 62% 28%;
-  z-index: 0;
-}
-
+/* Neutral photographic dark-to-transparent scrim (Zero blue overlay) */
 .hero-banner__scrim {
   position: absolute;
   inset: 0;
   z-index: 1;
+  pointer-events: none;
   background: linear-gradient(
     180deg,
-    rgba(0, 23, 67, 0.88) 0%,
-    rgba(0, 32, 90, 0.84) 52%,
-    rgba(0, 23, 67, 0.94) 100%
+    rgba(11, 15, 22, 0.58) 0%,
+    rgba(11, 15, 22, 0.44) 48%,
+    rgba(11, 15, 22, 0.68) 100%
   );
 }
 
 .hero-banner__content {
   position: relative;
   z-index: 2;
-  padding-block: 22px 24px;
-}
-
-.hero-banner__grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 16px;
-  align-items: start;
+  padding-block: 34px 36px;
 }
 
 .hero-banner__inner {
   min-width: 0;
+  max-width: 640px;
   display: flex;
   flex-direction: column;
   gap: 12px;
@@ -78,35 +69,38 @@
   font-size: 0.75rem;
   font-weight: 600;
   letter-spacing: 0.03em;
-  color: rgba(255, 255, 255, 0.94);
+  color: rgba(255, 255, 255, 0.96);
   padding-bottom: 6px;
   border-bottom: 2px solid var(--secondary);
   line-height: 1.35;
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.35);
 }
 
 .editorial-hero__title {
   font-family: var(--font-display);
-  font-size: clamp(1.75rem, 6.8vw, 2.35rem);
+  font-size: clamp(1.8125rem, 6.8vw, 2.5rem);
   font-weight: 700;
   line-height: 1.07;
-  letter-spacing: -0.012em;
+  letter-spacing: -0.015em;
   color: var(--white);
   max-width: 19ch;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.34);
 }
 
 .editorial-hero__lead {
   font-size: 0.9375rem;
-  line-height: 1.6;
-  color: rgba(255, 255, 255, 0.92);
-  max-width: 56ch;
+  line-height: 1.62;
+  color: rgba(255, 255, 255, 0.94);
+  max-width: 54ch;
   margin: 0;
+  text-shadow: 0 1px 10px rgba(0, 0, 0, 0.34);
 }
 
 .editorial-hero__actions {
   display: flex;
   flex-direction: column;
   gap: 10px;
-  margin-top: 4px;
+  margin-top: 6px;
 }
 
 .editorial-hero__actions .btn {
@@ -119,15 +113,16 @@
 }
 
 .btn--hero-outline {
-  background-color: rgba(255, 255, 255, 0.14);
+  background-color: rgba(15, 20, 29, 0.34);
   color: var(--white);
-  border-color: rgba(255, 255, 255, 0.56);
+  border-color: rgba(255, 255, 255, 0.74);
 }
 
 .btn--hero-outline:hover {
   background-color: var(--white);
   color: var(--primary);
   border-color: var(--white);
+  transform: translateY(-1px);
 }
 
 .editorial-hero__meta {
@@ -136,11 +131,12 @@
   align-items: flex-start;
   gap: 6px;
   padding-top: 12px;
-  margin-top: 2px;
-  border-top: 1px solid rgba(255, 255, 255, 0.22);
+  margin-top: 4px;
+  border-top: 1px solid rgba(255, 255, 255, 0.24);
   font-size: 0.78125rem;
   line-height: 1.5;
-  color: rgba(255, 255, 255, 0.88);
+  color: rgba(255, 255, 255, 0.9);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.32);
 }
 
 .editorial-hero__meta strong {
@@ -161,131 +157,121 @@
 
 .editorial-hero__meta-sep {
   display: none;
-  opacity: 0.5;
+  opacity: 0.55;
 }
 
-/* Institutional Snapshot Card (Crisp Translucent Navy on Mobile, Frosted Glass on Desktop) */
-.hero-glass-panel {
-  min-width: 0;
-  background-color: var(--glass-dark-bg);
-  border: 1px solid var(--glass-dark-border);
-  border-radius: var(--radius-lg);
-  padding: 14px;
-  box-shadow: 0 14px 32px rgba(0, 14, 42, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.14);
-  color: var(--white);
+/* 3-Pathway Quick-Access Dock + Clean Institutional Overview Bar */
+.hero-dock-band {
+  position: relative;
+  z-index: 3;
+  margin-top: 0;
+  padding-block: 16px 26px;
+}
+
+.hero-dock-stack {
   display: flex;
   flex-direction: column;
-  gap: 10px;
+  gap: 14px;
 }
 
-.hero-glass-panel__head {
+.hero-overview-bar {
+  min-width: 0;
+  background-color: var(--white);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 16px;
+  box-shadow: var(--shadow-xs);
   display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.hero-overview-bar__head {
+  display: flex;
+  flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
-  gap: 10px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.16);
+  gap: 6px 12px;
+  padding-bottom: 10px;
+  border-bottom: 1px solid var(--border);
 }
 
-.hero-glass-panel__eyebrow {
-  font-size: 0.75rem;
+.hero-overview-bar__eyebrow {
+  font-family: var(--font-mono);
+  font-size: 0.6875rem;
   font-weight: 600;
-  letter-spacing: 0.04em;
-  color: rgba(255, 255, 255, 0.86);
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  color: var(--secondary);
 }
 
-.hero-glass-panel__icon {
-  width: 30px;
-  height: 30px;
-  border-radius: var(--radius-sm);
-  background-color: rgba(255, 255, 255, 0.12);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  color: var(--white);
+.hero-overview-bar__campus {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78125rem;
+  color: var(--muted);
+}
+
+.hero-overview-bar__link {
   display: inline-flex;
   align-items: center;
-  justify-content: center;
-  flex-shrink: 0;
+  gap: 4px;
+  font-weight: 600;
+  color: var(--primary);
+  white-space: nowrap;
 }
 
-.hero-glass-panel__list {
+.hero-overview-bar__link:hover {
+  color: var(--secondary);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero-overview-bar__list {
   list-style: none;
   margin: 0;
   padding: 0;
   display: grid;
   grid-template-columns: 1fr;
-  gap: 9px;
+  gap: 12px;
 }
 
-.hero-glass-panel__item {
+.hero-overview-bar__item {
   display: flex;
   align-items: flex-start;
   gap: 10px;
   min-width: 0;
 }
 
-.hero-glass-panel__item-icon {
-  width: 28px;
-  height: 28px;
+.hero-overview-bar__icon {
+  width: 30px;
+  height: 30px;
   border-radius: var(--radius-sm);
-  background-color: rgba(255, 255, 255, 0.12);
-  color: var(--white);
+  background-color: var(--primary-light);
+  border: 1px solid rgba(0, 32, 90, 0.1);
+  color: var(--primary);
   display: inline-flex;
   align-items: center;
   justify-content: center;
   flex-shrink: 0;
-  margin-top: 2px;
+  margin-top: 1px;
 }
 
-.hero-glass-panel__item-title {
+.hero-overview-bar__title {
   font-family: var(--font-display);
-  font-size: 0.96875rem;
-  font-weight: 600;
-  color: var(--white);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--heading);
   line-height: 1.22;
 }
 
-.hero-glass-panel__item-desc {
+.hero-overview-bar__desc {
   margin-top: 2px;
-  font-size: 0.75rem;
-  color: rgba(255, 255, 255, 0.82);
-  line-height: 1.44;
-}
-
-.hero-glass-panel__foot {
-  padding-top: 10px;
-  border-top: 1px solid rgba(255, 255, 255, 0.16);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 6px 12px;
   font-size: 0.8125rem;
-}
-
-.hero-glass-panel__foot-label {
-  color: rgba(255, 255, 255, 0.82);
-}
-
-.hero-glass-panel__foot-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 36px;
-  font-weight: 600;
-  color: var(--white);
-  white-space: nowrap;
-}
-
-.hero-glass-panel__foot-link:hover {
-  color: var(--primary-light);
-}
-
-/* 3-Pathway Quick-Access Dock (Clean Stacked Cards on Mobile, Floating Frosted Dock on Desktop) */
-.hero-dock-band {
-  position: relative;
-  z-index: 3;
-  margin-top: 0;
-  padding-block: 16px 28px;
+  color: var(--muted);
+  line-height: 1.48;
 }
 
 .hero-dock {
@@ -1387,8 +1373,13 @@
 
 /* Tier 2: Large Phones (431px+) */
 @media (min-width: 431px) {
+  .hero-banner {
+    min-height: 430px;
+    background-position: 60% 34%;
+  }
+
   .hero-banner__content {
-    padding-block: 36px 40px;
+    padding-block: 44px 48px;
   }
 
   .editorial-hero__actions {
@@ -1403,8 +1394,8 @@
     flex: 1 1 180px;
   }
 
-  .hero-glass-panel {
-    padding: 20px;
+  .hero-overview-bar {
+    padding: 18px 20px;
   }
 
   .outcome-dossier {
@@ -1442,11 +1433,25 @@
 /* Tier 3: Tablets (601px – 991px) */
 @media (min-width: 601px) {
   .hero-banner {
-    min-height: 460px;
+    min-height: 450px;
+    background-position: 56% 36%;
+  }
+
+  .hero-banner__scrim {
+    background: linear-gradient(
+      96deg,
+      rgba(11, 15, 22, 0.72) 0%,
+      rgba(11, 15, 22, 0.52) 56%,
+      rgba(11, 15, 22, 0.18) 100%
+    );
   }
 
   .hero-banner__content {
-    padding-block: 48px 54px;
+    padding-block: 54px 60px;
+  }
+
+  .hero-banner__inner {
+    max-width: 580px;
   }
 
   .editorial-hero__kicker {
@@ -1479,17 +1484,21 @@
     display: inline;
   }
 
-  .hero-glass-panel__list {
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    gap: 14px 16px;
-  }
-
   .hero-dock-band {
-    padding-block: 24px 36px;
+    padding-block: 20px 36px;
   }
 
   .hero-dock__item {
     padding: 22px 24px;
+  }
+
+  .hero-overview-bar {
+    padding: 20px 24px;
+  }
+
+  .hero-overview-bar__list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 16px;
   }
 
   .monograph-pillars {
@@ -1585,52 +1594,48 @@
   }
 }
 
-/* Tier 4: Desktop (992px+) — Approved Editorial Splits, Floating Glass Dock & Frosted Panels */
+/* Tier 4: Desktop (992px+) — Full-Background Campus Hero, Neutral Scrim & Floating Frosted Dock */
 @media (min-width: 992px) {
   .hero-banner {
-    min-height: 560px;
+    min-height: 540px;
+    background-position: center 36%;
   }
 
-  .hero-banner__bg {
-    object-position: center 36%;
-  }
-
+  /* Neutral photographic gradient feather behind text only; right courtyard & students remain bright */
   .hero-banner__scrim {
     background:
       linear-gradient(
-        102deg,
-        rgba(0, 23, 67, 0.93) 0%,
-        rgba(0, 32, 90, 0.84) 46%,
-        rgba(0, 23, 67, 0.62) 100%
+        92deg,
+        rgba(11, 15, 22, 0.74) 0%,
+        rgba(11, 15, 22, 0.58) 38%,
+        rgba(11, 15, 22, 0.24) 62%,
+        rgba(11, 15, 22, 0.04) 86%,
+        rgba(11, 15, 22, 0) 100%
       ),
-      radial-gradient(
-        circle at 86% 24%,
-        rgba(152, 2, 0, 0.22) 0%,
-        transparent 48%
+      linear-gradient(
+        180deg,
+        rgba(11, 15, 22, 0.08) 0%,
+        transparent 28%,
+        rgba(11, 15, 22, 0.28) 100%
       );
   }
 
   .hero-banner__content {
-    padding-block: 72px 112px;
-  }
-
-  .hero-banner__grid {
-    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-    gap: 36px;
-    align-items: center;
+    padding-block: 68px 108px;
   }
 
   .hero-banner__inner {
-    gap: 20px;
+    max-width: 610px;
+    gap: 18px;
   }
 
   .editorial-hero__title {
-    font-size: clamp(2.65rem, 4.4vw, 4rem);
+    font-size: clamp(2.625rem, 4.1vw, 3.65rem);
     line-height: 1.04;
   }
 
   .editorial-hero__lead {
-    font-size: clamp(1rem, 1.25vw, 1.125rem);
+    font-size: clamp(1rem, 1.22vw, 1.125rem);
     line-height: 1.68;
   }
 
@@ -1639,22 +1644,13 @@
     backdrop-filter: var(--glass-blur-subtle);
   }
 
-  .hero-glass-panel {
-    padding: 26px 26px 24px;
-    gap: 18px;
-    -webkit-backdrop-filter: var(--glass-blur);
-    backdrop-filter: var(--glass-blur);
-    box-shadow: 0 24px 48px rgba(0, 14, 42, 0.34), inset 0 1px 0 rgba(255, 255, 255, 0.18);
-  }
-
-  .hero-glass-panel__list {
-    grid-template-columns: 1fr;
-    gap: 14px;
-  }
-
   .hero-dock-band {
-    margin-top: -54px;
-    padding-block: 0 48px;
+    margin-top: -48px;
+    padding-block: 0 46px;
+  }
+
+  .hero-dock-stack {
+    gap: 16px;
   }
 
   .hero-dock {
@@ -1668,10 +1664,25 @@
   }
 
   .hero-dock__item {
+    position: relative;
     padding: 24px;
     gap: 14px;
     border-bottom: 0;
     border-right: 1px solid var(--border);
+    transition: background-color var(--transition), transform var(--transition);
+  }
+
+  .hero-dock__item::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: 0;
+    height: 3px;
+    background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform 240ms var(--ease-out);
   }
 
   .hero-dock__item:last-child {
@@ -1679,7 +1690,15 @@
   }
 
   .hero-dock__item:hover {
-    background-color: rgba(238, 243, 250, 0.78);
+    background-color: rgba(238, 243, 250, 0.76);
+  }
+
+  .hero-dock__item:hover::before {
+    transform: scaleX(1);
+  }
+
+  .hero-overview-bar {
+    padding: 20px 26px;
   }
 
   /* Restore desktop left-visuals / right-monograph asymmetric composition */
@@ -1751,9 +1770,10 @@
   .consultation-band {
     background-image:
       radial-gradient(circle at 92% 14%, rgba(0, 32, 90, 0.08) 0%, transparent 45%),
-      linear-gradient(to right, rgba(0, 32, 90, 0.04) 1px, transparent 1px),
-      linear-gradient(to bottom, rgba(0, 32, 90, 0.04) 1px, transparent 1px);
-    background-size: auto, 36px 36px, 36px 36px;
+      radial-gradient(circle at 8% 88%, rgba(152, 2, 0, 0.045) 0%, transparent 42%),
+      linear-gradient(to right, rgba(0, 32, 90, 0.035) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(0, 32, 90, 0.035) 1px, transparent 1px);
+    background-size: auto, auto, 36px 36px, 36px 36px;
     padding: 48px;
     grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.95fr);
     gap: 40px;
@@ -1776,26 +1796,30 @@
 @media (min-width: 1181px) {
   .hero-banner {
     min-height: 580px;
+    background-position: center 38%;
   }
 
-  .hero-banner__grid {
-    grid-template-columns: minmax(0, 1.24fr) minmax(0, 0.76fr);
-    gap: 44px;
+  .hero-banner__content {
+    padding-block: 80px 116px;
+  }
+
+  .hero-banner__inner {
+    max-width: 640px;
   }
 
   .hero-dock__item {
-    padding: 26px 28px;
+    padding: 24px 28px;
   }
 }
 
 /* Landscape Mobile Adaptation (short viewport height) */
-@media (max-height: 520px) and (orientation: landscape) {
+@media (max-height: 520px) and (max-width: 991px) and (orientation: landscape) {
   .hero-banner {
     min-height: 0;
   }
 
   .hero-banner__content {
-    padding-block: 24px 30px;
+    padding-block: 26px 32px;
   }
 
   .editorial-hero__title {
