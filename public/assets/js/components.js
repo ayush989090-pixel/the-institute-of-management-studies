@@ -458,6 +458,7 @@
     const masthead = document.getElementById("site-header");
     const menus = Array.from(document.querySelectorAll("[data-nav-menu]"));
     const closeTimers = new WeakMap();
+    const hoverOpenedItems = new WeakSet();
 
     /* Sticky Header Scroll State (rAF-throttled, zero layout shift) */
     if (masthead) {
@@ -491,6 +492,7 @@
       menus.forEach((item) => {
         if (item !== except) {
           cancelCloseTimer(item);
+          hoverOpenedItems.delete(item);
           const wasOpen = item.classList.contains("is-open");
           item.classList.remove("is-open");
           const trigger = item.querySelector(".masthead-nav__trigger");
@@ -512,6 +514,14 @@
       trigger.addEventListener("click", (e) => {
         e.stopPropagation();
         cancelCloseTimer(item);
+        if (hoverOpenedItems.has(item) && item.classList.contains("is-open")) {
+          hoverOpenedItems.delete(item);
+          closeAllMenus(item, false);
+          item.classList.add("is-open");
+          trigger.setAttribute("aria-expanded", "true");
+          return;
+        }
+        hoverOpenedItems.delete(item);
         const willOpen = !item.classList.contains("is-open");
         closeAllMenus(item, false);
         item.classList.toggle("is-open", willOpen);
@@ -550,7 +560,11 @@
       item.addEventListener("mouseenter", () => {
         if (window.matchMedia("(hover: hover) and (min-width: 992px)").matches) {
           cancelCloseTimer(item);
+          const wasOpen = item.classList.contains("is-open");
           closeAllMenus(item, false);
+          if (!wasOpen) {
+            hoverOpenedItems.add(item);
+          }
           item.classList.add("is-open");
           trigger.setAttribute("aria-expanded", "true");
         }
@@ -560,6 +574,7 @@
         if (window.matchMedia("(hover: hover) and (min-width: 992px)").matches) {
           cancelCloseTimer(item);
           const timer = setTimeout(() => {
+            hoverOpenedItems.delete(item);
             item.classList.remove("is-open");
             trigger.setAttribute("aria-expanded", "false");
           }, 110);
@@ -570,6 +585,7 @@
       item.addEventListener("focusout", (e) => {
         if (e.relatedTarget && !item.contains(e.relatedTarget)) {
           cancelCloseTimer(item);
+          hoverOpenedItems.delete(item);
           item.classList.remove("is-open");
           trigger.setAttribute("aria-expanded", "false");
         }
@@ -1111,7 +1127,7 @@
 
         const targetSpeed = shouldPause ? 0 : baseSpeed;
 
-        if (isPointerDown) {
+        if (isPointerDown || isHovered || isFocusPaused) {
           currentSpeed = 0;
         } else if (targetSpeed === 0) {
           const decel = 1 - Math.exp(-dt * 0.022);
@@ -1157,11 +1173,17 @@
       marquee.addEventListener("pointerenter", (e) => {
         if (e.pointerType === "touch") return;
         isHovered = true;
+        currentSpeed = 0;
+        inertiaVx = 0;
       });
 
       marquee.addEventListener("pointermove", (e) => {
         if (e.pointerType === "touch") return;
-        if (!isHovered) isHovered = true;
+        if (!isHovered) {
+          isHovered = true;
+          currentSpeed = 0;
+          inertiaVx = 0;
+        }
       });
 
       marquee.addEventListener("pointerleave", (e) => {

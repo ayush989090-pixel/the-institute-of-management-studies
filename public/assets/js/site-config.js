@@ -8,9 +8,9 @@ window.TIMS_CONFIG = {
     shortName: "TIMS India",
     fullName: "The Institute of Management Studies",
     tagline: "Learn To Lead Tomorrow",
-    logoUrl: "https://timsindia.com/cdn/logo.webp",
-    logoFallbackUrl: "/assets/images/logo.webp",
-    faviconUrl: "https://timsindia.com/cdn/favicon.png",
+    logoUrl: "/assets/images/logo.webp",
+    logoFallbackUrl: "https://timsindia.com/cdn/logo.webp",
+    faviconUrl: "/assets/images/favicon.png",
   },
 
   contact: {

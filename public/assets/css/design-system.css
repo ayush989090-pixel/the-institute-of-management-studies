@@ -163,7 +163,7 @@ a {
   color: var(--primary);
   text-decoration: none;
   transition: color var(--transition);
-  overflow-wrap: break-word;
+  overflow-wrap: anywhere;
 }
 
 a:hover {

@@ -2646,9 +2646,14 @@ body.is-marquee-dragging {
     gap: 40px;
   }
 
-  .site-footer__backtop-inner,
-  .site-footer__inner {
+  .site-footer__backtop-inner {
     padding-inline: var(--container-pad);
+  }
+
+  .site-footer__inner {
+    padding-left: var(--container-pad);
+    /* Preserve right-side clearance for the fixed bottom-right WhatsApp pill across desktop widths */
+    padding-right: max(var(--container-pad), calc(176px - max(0px, (100vw - 1240px) / 2)));
   }
 
   .site-footer__bottom {
